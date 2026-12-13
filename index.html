@@ -41,6 +41,9 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;font-fam
 #results small{display:block;color:#555;font-size:13px;margin-top:2px}
 .fabs{position:absolute;z-index:1000;right:10px;display:flex;flex-direction:column;gap:10px;bottom:calc(24px + env(safe-area-inset-bottom,0));transition:bottom .2s}
 .fab{width:48px;height:48px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);font-size:26px;line-height:1;color:#222;display:flex;align-items:center;justify-content:center;padding:0}
+.compass{width:48px;height:48px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);padding:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .25s,transform .25s;margin-bottom:-58px}
+.compass.on{opacity:1;transform:scale(1);pointer-events:auto;margin-bottom:0}
+.compass svg{display:block;transition:transform .08s linear}
 .zoom{display:flex;flex-direction:column;background:#fff;border-radius:24px;box-shadow:0 2px 8px rgba(0,0,0,.3);overflow:hidden}
 .zoom button{width:48px;height:46px;border:0;background:#fff;font-size:26px;color:#222;padding:0}
 .zoom button+button{border-top:1px solid #e3e3e3}
@@ -165,12 +168,14 @@ body.stats-open #stats{display:block}
 </div>
 <div id="cnt"></div>
 <div class="fabs" id="fabs">
+  <button class="compass" id="compass" aria-label="Reset map to north" aria-hidden="true" tabindex="-1"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#e3e8f0" stroke-width="1.5"/><path d="M17 3.5 L21.2 17 L12.8 17 Z" fill="#e03131"/><path d="M17 30.5 L21.2 17 L12.8 17 Z" fill="#063687"/><circle cx="17" cy="17" r="2.2" fill="#fff" stroke="#063687" stroke-width="1.2"/></svg></button>
   <button class="fab" id="loc" aria-label="My location"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#063687" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
   <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button></div>
 </div>
 <div id="sheet"><div id="grab"></div><button id="cl" aria-label="Close">&times;</button><div id="sc"></div></div>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="vendor/leaflet-rotate.js"></script>
 <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
@@ -184,13 +189,13 @@ var GLYPH = {
   shops:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg>',
   restaurants:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M7 7h4"/><path d="M17 3c-2 2-2 6 0 8v10"/></svg>'
 };
-var lmap = L.map("map", {zoomControl:false, minZoom:6, maxZoom:19, tap:true, attributionControl:true, zoomSnap:0.5, zoomDelta:1, wheelPxPerZoomLevel:90}).setView([36.4,127.8], 7);
+var lmap = L.map("map", {zoomControl:false, minZoom:6, maxZoom:19, tap:true, attributionControl:true, zoomSnap:0.5, zoomDelta:1, wheelPxPerZoomLevel:90, rotate:true, touchRotate:true, rotateControl:false, shiftKeyRotate:false}).setView([36.4,127.8], 7);
 L.control.attribution({prefix:false, position:"bottomright"}).addTo(lmap);
 (function(){
   var osm = function(){ return L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:"&copy; OpenStreetMap contributors"}).addTo(lmap); };
   try {
     if (!window.maplibregl || !L.maplibreGL) throw new Error("no maplibre");
-    var gl = L.maplibreGL({style:"https://tiles.openfreemap.org/styles/positron", attribution:"&copy; OpenMapTiles &copy; OpenStreetMap contributors &middot; OpenFreeMap"}).addTo(lmap);
+    var gl = L.maplibreGL({padding:0.8, style:"https://tiles.openfreemap.org/styles/positron", attribution:"&copy; OpenMapTiles &copy; OpenStreetMap contributors &middot; OpenFreeMap"}).addTo(lmap);
     var m = gl.getMaplibreMap && gl.getMaplibreMap(); 
     if (m) m.on("error", function(e){ if (e && e.error && /Failed to fetch|NetworkError|Unauthorized/.test(String(e.error.message||e.error))) { if(!window.__fallback){window.__fallback=1; lmap.removeLayer(gl); osm();} } });
   } catch(e) { osm(); }
@@ -200,6 +205,52 @@ var cluster = L.markerClusterGroup({showCoverageOnHover:false, maxClusterRadius:
     var bg = (xx&&hh) ? "linear-gradient(135deg,#063687 50%,#7b2cbf 50%)" : (xx ? COLORS.cis : COLORS[layerKey]);
     return L.divIcon({className:"", html:'<div class="cl" style="width:'+s+'px;height:'+s+'px;font-size:'+(s>44?17:15)+'px;background:'+bg+'">'+n+'</div>', iconSize:[s,s]});}});
 lmap.addLayer(cluster);
+/* Rotation support (leaflet-rotate): the MapLibre base-map canvas lives in the rotated tile pane.
+   The GL layer positions its container from the screen's top-left corner, which moves in layer space
+   once the view is rotated, so re-centre it on the map centre (whose layer point does not change with bearing). */
+window.__glLayer = null;
+lmap.eachLayer(function(l){ if (l instanceof L.MaplibreGL) window.__glLayer = l; });
+(function(){
+  var g = window.__glLayer; if (!g) return;
+  function fix(){
+    if (!g._map || g._zooming || !lmap.getBearing || !lmap.getBearing()) return;
+    var half = g.getSize().multiplyBy(0.5);
+    var tl = lmap.latLngToLayerPoint(lmap.getCenter()).subtract(half);
+    L.DomUtil.setPosition(g._container, g._roundPoint(tl));
+  }
+  // the layer throttles a copy of its original _update, so hook the instance and re-throttle
+  var orig = g._update;
+  g._update = function(e){ orig.call(this, e); fix(); };
+  g._throttledUpdate = L.Util.throttle(g._update, g.options.updateInterval, g);
+  g.off("move"); g.on("move", g._throttledUpdate, g);
+  lmap.on("rotate zoomend moveend", fix);
+  // after a two-finger gesture ends, the GL layer resets its canvas with screen-space offsets that are
+  // wrong while rotated; clear that leftover offset once the gesture has settled (north-up keeps default behaviour)
+  function settle(){
+    if (!lmap.getBearing || !lmap.getBearing() || g._zooming) return;
+    var cv = g._glMap && g._glMap._actualCanvas; if (!cv) return;
+    var s = lmap.getZoomScale(lmap.getZoom());
+    L.DomUtil.setTransform(cv, null, s);
+    g._update();
+  }
+  lmap.on("zoomend moveend", function(){ setTimeout(settle, 60); setTimeout(settle, 400); });
+  window.__glSettle = settle;
+  window.__glFix = fix;
+})();
+/* Compass button: needle shows north; tap resets the map to north. Hidden while the map faces north. */
+(function(){
+  var btn = document.getElementById("compass"), svg = btn.querySelector("svg");
+  function upd(){
+    var b = lmap.getBearing ? lmap.getBearing() : 0, n = ((b % 360) + 360) % 360, north = n < 0.5 || n > 359.5;
+    svg.style.transform = "rotate(" + (-b) + "deg)";
+    btn.classList.toggle("on", !north);
+    btn.setAttribute("aria-hidden", north ? "true" : "false");
+    btn.tabIndex = north ? -1 : 0;
+  }
+  btn.onclick = function(){ if (lmap.resetNorth) lmap.resetNorth({ animate: true, duration: 0.4 }); };
+  lmap.on("rotate", upd); upd();
+  lmap.on("rotate", function(){ setTimeout(declutter, 30); });
+})();
 var byId = {}, listNow = [];
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function initials(n){ var w=String(n).replace(/[^A-Za-z0-9\u0400-\u04FF\uAC00-\uD7A3 ]/g,"").trim().split(/\s+/); return ((w[0]||"?").charAt(0)+(w[1]?w[1].charAt(0):"")).toUpperCase(); }
