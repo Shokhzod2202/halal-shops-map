@@ -1,7 +1,15 @@
 {
  "sources": {
-  "shops": {},
-  "restaurants": {}
+  "shops": {
+   "last_attempt": "2026-12-14T06:48:47+09:00",
+   "last_result": "crawl failed: forced failure (test)",
+   "ok": false
+  },
+  "restaurants": {
+   "last_attempt": "2026-12-14T06:48:47+09:00",
+   "last_result": "crawl failed: forced failure (test)",
+   "ok": false
+  }
  },
  "site_data_updated": "2026-12-14T01:41:29+09:00",
  "pages": {
@@ -16,6 +24,6 @@
    "cis": 56
   }
  },
- "last_run": "2026-12-14T06:38:19+09:00",
+ "last_run": "2026-12-14T06:48:47+09:00",
  "note": "Written by automation/build_site.py on every run (also keeps the scheduled workflows active)."
 }
