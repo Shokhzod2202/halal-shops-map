@@ -1,0 +1,63 @@
+# Monthly check of the official statistics behind the /v2/ research layers.
+# Records the newest release of each source in snapshots/official_status.json (shown in /v2/'s stats panel).
+# It never changes the layer data itself. Also keeps the weekly workflow enabled.
+name: Monthly official statistics check
+
+on:
+  schedule:
+    - cron: "23 0 3 * *"    # 3rd of every month, 09:23 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-update
+  cancel-in-progress: false
+
+env:
+  ISSUE_TITLE: "Automatic check failed (official statistics watcher)"
+
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 5
+      - name: Check each publisher for newer releases (each source independent)
+        id: w
+        run: |
+          python3 automation/official_watch.py
+          echo "failed=$(cat snapshots/.official_failed)" >> "$GITHUB_OUTPUT"
+      - name: Save the result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add snapshots/official_status.json
+          if git diff --cached --quiet; then echo "no change"; else
+            git commit -q -m "Official statistics check $(TZ=Asia/Seoul date '+%Y-%m-%d KST')"
+            for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 15; done
+          fi
+      - name: Keep the scheduled workflows enabled
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: for w in update-site.yml official-stats.yml; do gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$w/enable" && echo "enabled $w"; done
+      - name: Open / update / close the tracking issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "${{ steps.w.outputs.failed }}" ] && [ "${{ job.status }}" = "success" ]; then
+            bash automation/issue.sh ok "$ISSUE_TITLE" "Recovered: the official statistics check works again ($RUN_URL)."
+          else
+            bash automation/issue.sh fail "$ISSUE_TITLE" "The monthly official statistics check could not read these publishers for 2 runs in a row: ${{ steps.w.outputs.failed || 'see run' }}. Their page layout may have changed. The site is not affected (layer data is a fixed snapshot). Run: $RUN_URL"
+            [ -z "${{ steps.w.outputs.failed }}" ] || exit 1
+          fi

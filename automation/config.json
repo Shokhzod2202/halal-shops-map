@@ -1,0 +1,216 @@
+{
+  "_comment": "Central settings for the automatic updater. pages.main / pages.v2: switch restaurants and research layers on or off per page (main stays shops-only until approved). pause_publishing: true = workflows still run and test, but never publish.",
+  "pages": {
+    "main": {
+      "restaurants": false,
+      "layers": false
+    },
+    "v2": {
+      "restaurants": true,
+      "layers": true
+    }
+  },
+  "api": {
+    "base": "https://vegukin-api.duckdns.org",
+    "nearby_path": "/api/places/nearby",
+    "stats_path": "/api/stats",
+    "photo_base": "https://vegukin-api.duckdns.org/",
+    "results_per_query": 10,
+    "interval_seconds": 24,
+    "timeout_seconds": 40,
+    "retries": 5,
+    "max_requests_per_run": 700,
+    "max_minutes": 300,
+    "user_agent": "HaydarBusinessStatistics-updater/1.0 (+https://shokhzod2202.github.io/halal-shops-map/; weekly read-only refresh)",
+    "seeds": [
+      [
+        "Seoul Itaewon",
+        37.5333,
+        126.9971
+      ],
+      [
+        "Ansan",
+        37.3219,
+        126.8309
+      ],
+      [
+        "Hwaseong Hyangnam",
+        37.1319,
+        126.9165
+      ],
+      [
+        "Siheung",
+        37.38,
+        126.803
+      ],
+      [
+        "Incheon",
+        37.4563,
+        126.7052
+      ],
+      [
+        "Suwon",
+        37.2636,
+        127.0286
+      ],
+      [
+        "Gimpo",
+        37.6153,
+        126.7156
+      ],
+      [
+        "Pyeongtaek",
+        36.9921,
+        127.1129
+      ],
+      [
+        "Cheonan",
+        36.8151,
+        127.1139
+      ],
+      [
+        "Daegu",
+        35.8714,
+        128.6014
+      ],
+      [
+        "Gimhae",
+        35.2285,
+        128.8894
+      ],
+      [
+        "Busan",
+        35.1796,
+        129.0756
+      ],
+      [
+        "Gwangju",
+        35.1595,
+        126.8526
+      ],
+      [
+        "Daejeon",
+        36.3504,
+        127.3845
+      ],
+      [
+        "Ulsan",
+        35.5384,
+        129.3114
+      ],
+      [
+        "Jeonju",
+        35.8242,
+        127.148
+      ],
+      [
+        "Cheongju",
+        36.6424,
+        127.489
+      ],
+      [
+        "Gumi",
+        36.1195,
+        128.3446
+      ],
+      [
+        "Seoul Dongdaemun",
+        37.5744,
+        127.0396
+      ],
+      [
+        "Seoul Guro",
+        37.4954,
+        126.8874
+      ],
+      [
+        "Uijeongbu",
+        37.7381,
+        127.0337
+      ],
+      [
+        "Gwangju-si Gyeonggi",
+        37.4294,
+        127.255
+      ],
+      [
+        "Jeju",
+        33.4996,
+        126.5312
+      ],
+      [
+        "Chuncheon",
+        37.8813,
+        127.7298
+      ],
+      [
+        "Gangneung",
+        37.7519,
+        128.8761
+      ],
+      [
+        "Changwon",
+        35.228,
+        128.6811
+      ],
+      [
+        "Pohang",
+        36.019,
+        129.3435
+      ],
+      [
+        "Mokpo",
+        34.8118,
+        126.3922
+      ],
+      [
+        "Suncheon",
+        34.9506,
+        127.4875
+      ],
+      [
+        "Andong",
+        36.5684,
+        128.7294
+      ],
+      [
+        "Wonju",
+        37.3422,
+        127.9202
+      ],
+      [
+        "Gunsan",
+        35.9676,
+        126.7369
+      ]
+    ]
+  },
+  "sources": {
+    "shops": {
+      "building_type": "Do'kon",
+      "label": "Halal shops (Muslim Vegukin app)",
+      "category": "Shop",
+      "photos": true
+    },
+    "restaurants": {
+      "building_type": "Oshxona",
+      "label": "Restaurants (Muslim Vegukin app)",
+      "category": "Restaurant",
+      "photos": false
+    }
+  },
+  "gates": {
+    "max_drop_fraction": 0.15,
+    "max_growth_factor": 3,
+    "min_fraction_of_app_total": 0.9,
+    "max_bad_record_fraction": 0.05,
+    "korea_bbox": {
+      "lat_min": 33,
+      "lat_max": 38.7,
+      "lon_min": 124.5,
+      "lon_max": 131
+    }
+  },
+  "timezone_label": "KST",
+  "pause_publishing": false
+}

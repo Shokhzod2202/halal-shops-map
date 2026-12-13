@@ -1,0 +1,197 @@
+# Weekly automatic refresh of Haydar Business Statistics (shops on /, preview on /v2/).
+# Every source is crawled in its own job; a failed or suspicious crawl never replaces good data.
+# The site is published only when the built pages pass the headless-browser smoke test, and the
+# live site is checked again after publishing (automatic revert if it is broken).
+name: Weekly data update
+
+on:
+  schedule:
+    - cron: "17 18 * * 0"   # Sundays 18:17 UTC = Mondays 03:17 KST
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build and test only, do not publish"
+        type: boolean
+        default: false
+      skip_crawl:
+        description: "Skip crawling (rebuild pages from the saved snapshots)"
+        type: boolean
+        default: false
+      force_fail:
+        description: "Testing: pretend these crawls failed (comma list: shops,restaurants)"
+        type: string
+        default: ""
+      crawl_max_requests:
+        description: "Testing: cap requests per crawl (blank = automation/config.json)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-update
+  cancel-in-progress: false
+
+env:
+  ISSUE_TITLE: "Automatic site update failed (weekly data update)"
+
+jobs:
+  crawl:
+    if: ${{ github.event_name == 'schedule' || !inputs.skip_crawl }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1          # one crawl at a time: stays well under the API's 200 requests/hour limit
+      matrix:
+        source: [shops, restaurants]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Crawl ${{ matrix.source }} (read-only, polite)
+        env:
+          CRAWL_MAX_REQUESTS: ${{ inputs.crawl_max_requests }}
+        run: python3 automation/crawl.py ${{ matrix.source }} cand/${{ matrix.source }}.result.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: crawl-${{ matrix.source }}
+          path: cand/
+          retention-days: 30
+          if-no-files-found: ignore
+
+  publish:
+    needs: crawl
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      pages: write
+      actions: write
+    outputs:
+      failed_sources: ${{ steps.build.outputs.failed_sources }}
+      published: ${{ steps.push.outputs.published }}
+      tag: ${{ steps.push.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 20
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        continue-on-error: true   # the runner's own python3 is used if this ever breaks
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        continue-on-error: true
+        with:
+          node-version: "22"
+      - name: Install pinned tools (photos + headless browser)
+        working-directory: automation
+        run: |
+          python3 -m pip install --disable-pip-version-check -q -r requirements.txt || echo "::warning::Pillow not installed; new photos will be skipped"
+          npm ci --no-audit --no-fund
+          (google-chrome --version || npx playwright install --with-deps chromium) 2>&1 | tail -2
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          pattern: crawl-*
+          merge-multiple: true
+          path: cand/
+      - name: Build pages from templates + checked data
+        id: build
+        run: |
+          ff=""; for s in $(echo "${{ inputs.force_fail }}" | tr ',' ' '); do ff="$ff --force-fail $s"; done
+          mkdir -p cand
+          if [ "${{ inputs.skip_crawl }}" = "true" ]; then python3 automation/build_site.py; else python3 automation/build_site.py --candidates cand $ff; fi
+          echo "failed_sources=$(cat snapshots/.failed_sources)" >> "$GITHUB_OUTPUT"
+          python3 -c "import json,glob; [json.load(open(f,encoding='utf-8')) for f in glob.glob('snapshots/*.json')+glob.glob('v2/data/*.json')]; print('json ok')"
+          if grep -l "__DATA__\|__META__" index.html v2/index.html; then echo "::error::template placeholder left in output"; exit 1; fi
+          git status --short | head -30
+      - name: Smoke test the built site (phone viewport)
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 2
+          node automation/smoke.mjs http://127.0.0.1:8765/ smoke-local
+      - name: Publish (commit + tag)
+        id: push
+        if: ${{ !inputs.dry_run }}
+        run: |
+          if python3 -c "import json,sys; sys.exit(0 if json.load(open('automation/config.json'))['pause_publishing'] else 1)"; then echo "::notice::pause_publishing is on"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html v2/index.html snapshots img
+          tag="site-$(TZ=Asia/Seoul date +%Y%m%d-%H%M)"
+          git commit -q -m "Auto-update data $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST') [$tag]" -m "Failed sources (kept last good data): ${{ steps.build.outputs.failed_sources || 'none' }}"
+          pushed=0; for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && { pushed=1; break; }; sleep 15; done
+          [ $pushed = 1 ] || { echo "::error::could not push"; exit 1; }
+          git tag "$tag" && git push -q origin "$tag" || true
+          echo "published=true" >> "$GITHUB_OUTPUT"; echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Deploy to GitHub Pages and verify the live site
+        if: steps.push.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.push.outputs.sha }}
+        run: |
+          bash automation/pages_deploy.sh "$SHA"
+          export EXPECT_UPDATED_ISO=$(python3 -c "import json;print(json.load(open('snapshots/status.json'))['site_data_updated'])")
+          ok=0; for i in 1 2 3 4; do node automation/smoke.mjs "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/" smoke-live && { ok=1; break; }; sleep 60; done
+          if [ $ok = 0 ]; then
+            echo "::error::Live site failed the smoke test after publishing - reverting"
+            git revert --no-edit HEAD && git push -q origin HEAD:main && bash automation/pages_deploy.sh "$(git rev-parse HEAD)" || true
+            exit 1
+          fi
+      - name: Keep the scheduled workflows enabled
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for w in update-site.yml official-stats.yml; do gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$w/enable" && echo "enabled $w"; done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: smoke-screenshots
+          path: |
+            smoke-local/
+            smoke-live/
+          retention-days: 30
+          if-no-files-found: ignore
+      - name: Fail the run if a source could not be refreshed (good data was kept)
+        if: steps.build.outputs.failed_sources != ''
+        run: |
+          echo "::error::These sources failed their checks and kept their last good data: ${{ steps.build.outputs.failed_sources }}"
+          python3 -c "import json;[print(k,'->',v.get('last_result')) for k,v in json.load(open('snapshots/status.json'))['sources'].items()]"
+          exit 1
+
+  report:
+    needs: [crawl, publish]
+    if: always() && (github.event_name == 'schedule' || !inputs.dry_run)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      issues: write
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Open / update / close the tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "${{ needs.publish.result }}" = "success" ] && [ "${{ needs.crawl.result }}" != "failure" ]; then
+            bash automation/issue.sh ok "$ISSUE_TITLE" "Recovered: the weekly update succeeded again ($RUN_URL). Published: ${{ needs.publish.outputs.tag || 'no change' }}."
+          else
+            bash automation/issue.sh fail "$ISSUE_TITLE" "The weekly data update had a problem on $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST').
+
+          - Run: $RUN_URL
+          - Crawl jobs: ${{ needs.crawl.result }}
+          - Build/publish job: ${{ needs.publish.result }}
+          - Sources that kept their last good data: ${{ needs.publish.outputs.failed_sources || 'none reported' }}
+
+          The live site keeps showing the last good data, so nothing is broken for visitors. Details are in the run log and in snapshots/status.json. This issue closes itself when a later run succeeds."
+          fi

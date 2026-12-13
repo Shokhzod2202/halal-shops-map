@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+
+<title>Haydar Business Statistics</title>
+<meta name="description" content="Haydar Inc: map and statistics of halal shops and Russian/Uzbek (CIS) shops across South Korea.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Haydar Inc">
+<meta property="og:title" content="Haydar Business Statistics">
+<meta property="og:description" content="Map and statistics of halal shops and Russian/Uzbek (CIS) shops across South Korea.">
+<meta property="og:image" content="https://shokhzod2202.github.io/halal-shops-map/img/brand/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://shokhzod2202.github.io/halal-shops-map/v2/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Haydar Business Statistics"><meta name="twitter:description" content="Map and statistics of halal shops and Russian/Uzbek (CIS) shops across South Korea."><meta name="twitter:image" content="https://shokhzod2202.github.io/halal-shops-map/img/brand/og.png">
+<meta name="apple-mobile-web-app-title" content="Haydar Statistics"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" sizes="180x180" href="../img/brand/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/brand/favicon-32.png"><link rel="icon" type="image/png" sizes="48x48" href="../img/brand/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="../img/brand/icon-192.png">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:#111;background:#e9edf1}
+#map{position:absolute;inset:0;background:#e9edf1}
+#top{position:absolute;z-index:1000;top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top,0)) 10px 0;pointer-events:none}
+#top>*{pointer-events:auto}
+#bar{display:flex;align-items:center;height:50px;background:#fff;border-radius:25px;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:0 6px 0 16px;gap:8px}
+#bar svg{flex:none}
+#q{flex:1;min-width:0;height:48px;border:0;outline:0;font-size:16px;background:transparent;color:#111}
+#clr{display:none;width:40px;height:40px;border:0;border-radius:20px;background:transparent;font-size:22px;color:#555}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;padding:0 14px;border-radius:19px;border:0;background:#fff;color:#111;font-size:14px;font-weight:600;box-shadow:0 1px 6px rgba(0,0,0,.22);white-space:nowrap}
+.chip.on{background:#063687;color:#fff}
+.chip small{font-weight:500;opacity:.7;margin-left:3px}
+#layers{display:none;gap:8px;padding:2px 2px 0}
+#results{display:none;margin-top:8px;max-height:46vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+#results .it{padding:12px 16px;border-bottom:1px solid #eee;min-height:52px}
+#results .it:last-child{border:0}
+#results b{font-size:15px}
+#results small{display:block;color:#555;font-size:13px;margin-top:2px}
+.fabs{position:absolute;z-index:1000;right:10px;display:flex;flex-direction:column;gap:10px;bottom:calc(24px + env(safe-area-inset-bottom,0));transition:bottom .2s}
+.fab{width:48px;height:48px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);font-size:26px;line-height:1;color:#222;display:flex;align-items:center;justify-content:center;padding:0}
+.zoom{display:flex;flex-direction:column;background:#fff;border-radius:24px;box-shadow:0 2px 8px rgba(0,0,0,.3);overflow:hidden}
+.zoom button{width:48px;height:46px;border:0;background:#fff;font-size:26px;color:#222;padding:0}
+.zoom button+button{border-top:1px solid #e3e3e3}
+#cnt{position:absolute;z-index:900;left:10px;bottom:calc(14px + env(safe-area-inset-bottom,0));background:rgba(255,255,255,.92);border-radius:12px;padding:5px 10px;font-size:12px;color:#333;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+body.sheet-open #cnt{display:none}
+#sheet{position:absolute;z-index:1100;left:0;right:0;bottom:0;max-height:64vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.3);padding:8px 18px calc(18px + env(safe-area-inset-bottom,0));transform:translateY(110%);transition:transform .22s ease;-webkit-overflow-scrolling:touch}
+#sheet.open{transform:none}
+#grab{width:42px;height:5px;border-radius:3px;background:#ccc;margin:2px auto 10px}
+#sheet h2{margin:0 44px 2px 0;font-size:22px;line-height:1.25}
+#sheet .sub{color:#555;font-size:14px}
+#cl{position:absolute;top:10px;right:10px;width:42px;height:42px;border:0;border-radius:21px;background:#f0f0f0;font-size:22px;color:#333}
+.k{color:#666;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-top:14px}
+.v{font-size:16px;line-height:1.45;word-break:break-word;margin-top:2px}
+.v a{color:#063687;font-weight:600}
+.acts{display:flex;gap:8px;margin-top:14px}
+.acts a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid #063687;color:#063687;background:#fff;text-align:center}
+.acts a.pri{background:#063687;color:#fff}
+.maps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.maps a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:1px solid #c5c5c5;color:#111;text-decoration:none;font-size:13px;font-weight:600;text-align:center;padding:0 4px;background:#fafafa}
+.pill{display:inline-block;padding:10px 14px;margin:6px 8px 0 0;border-radius:12px;border:1px solid #ddd;background:#f7f7f7;color:#063687;font-weight:600;text-decoration:none;font-size:15px}
+/* pins */
+.pinw{position:relative;width:34px;height:34px}
+.pinw .dot{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+.pinw .dot svg{width:18px;height:18px}
+.pinw .tail{position:absolute;left:50%;bottom:-6px;width:10px;height:10px;transform:translateX(-50%) rotate(45deg);background:inherit;z-index:-1}
+.pinw .lbl{position:absolute;left:50%;top:38px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#111;font-size:12px;font-weight:700;padding:3px 8px;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.35);max-width:150px;overflow:hidden;text-overflow:ellipsis;display:none}
+.showlbl .pinw .lbl{display:block}
+.pinw.nolbl .lbl{display:none!important}
+.pinw.sel .dot{transform:scale(1.25);box-shadow:0 0 0 4px rgba(6,54,135,.35),0 2px 6px rgba(0,0,0,.4)}
+.pinw.sel .lbl{display:block!important;z-index:5}
+.cl{background:#063687;color:#fff;border:3px solid #fff;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-weight:800}
+.me{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 5px rgba(26,115,232,.3)}
+.leaflet-control-attribution{font-size:9px!important;background:rgba(255,255,255,.7)!important;margin-bottom:0!important}
+.leaflet-bottom.leaflet-right{bottom:0}
+
+/* photo pins */
+.pinw{width:44px;height:44px}
+.pinw .dot{width:44px;height:44px;border:3px solid #fff;overflow:hidden;position:relative;box-shadow:0 2px 8px rgba(0,0,0,.5);background:#063687}
+.pinw .dot .ini{color:#fff;font-weight:800;font-size:15px;letter-spacing:.02em}
+.pinw .dot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:50%;background:#e8e8e8}
+.pinw .lbl{top:48px}
+.pinw.sel .dot{transform:scale(1.18);box-shadow:0 0 0 4px rgba(6,54,135,.4),0 2px 8px rgba(0,0,0,.5)}
+.hero{margin:0 -18px 12px;height:210px;background:#e6e6e6 url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4=);overflow:hidden;position:relative}
+.hero img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s}
+.hero.ok img{opacity:1}
+.hero.zoom{position:fixed;inset:0;z-index:2000;height:auto;margin:0;background:#000}
+.hero.zoom img{object-fit:contain}
+#cl{z-index:5;background:rgba(255,255,255,.95);box-shadow:0 1px 5px rgba(0,0,0,.4)}
+
+/* Russian/Uzbek shops */
+#layers{display:flex;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#layers::-webkit-scrollbar{display:none}
+#layers .chip{padding:0 12px;font-size:13.5px}
+.chip i.sw{display:inline-block;width:11px;height:11px;border-radius:50%;background:#063687;margin-right:7px;vertical-align:-1px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.chip i.sw.sq{border-radius:4px;background:#7b2cbf}
+.chip.on.cis{background:#7b2cbf}
+.chip.on.hal{background:#063687}
+.chip.on.all{background:#1b2a4a}
+.pinw.cis .dot{border-radius:13px;background:linear-gradient(145deg,#9b4ddb,#6a1fb0);border:3px solid #fff}
+.pinw.cis.apx .dot{border:3px dashed #fff;box-shadow:0 0 0 2px #7b2cbf,0 2px 8px rgba(0,0,0,.5)}
+.pinw.cis.sel .dot{box-shadow:0 0 0 4px rgba(123,44,191,.45),0 2px 8px rgba(0,0,0,.5)}
+.pinw.cis .dot svg{width:22px;height:22px}
+.badge{display:inline-block;padding:5px 11px;border-radius:10px;font-size:12px;font-weight:800;letter-spacing:.03em;color:#fff;background:#7b2cbf;margin:2px 0 8px}
+.badge.wh{background:#b45309}
+.warn{background:#fff4e0;border:1px solid #f0c987;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;margin-top:12px;color:#6b4200}
+.warn.wh{background:#fde8d0;border-color:#e9a463;color:#6b2d00}
+.warn.info{background:#f1e9fb;border-color:#d3bdef;color:#41156b}
+.desc{font-size:15px;line-height:1.55;margin-top:12px;color:#222}
+#sheet.cis .acts a{border-color:#7b2cbf;color:#7b2cbf}
+#sheet.cis .acts a.pri{background:#7b2cbf;color:#fff}
+#sheet.cis .v a,#sheet.cis .pill{color:#6a1fb0}
+
+/* Haydar branding */
+#brandbar{display:flex;align-items:center;gap:10px;height:58px;background:#fff;border-radius:18px;box-shadow:0 2px 10px rgba(0,0,0,.22);padding:0 8px 0 10px;margin-bottom:8px;overflow:hidden;background:linear-gradient(#063687,#063687) bottom/100% 3px no-repeat #fff}
+#brandbar .blogo{height:42px;width:auto;flex:none;display:block}
+#brandbar .bt{flex:1;min-width:0;line-height:1.15}
+#brandbar .bt b{display:block;font-size:16.5px;font-weight:800;color:#063687;letter-spacing:-.01em;white-space:nowrap}
+#brandbar .bt span{display:block;font-size:11.5px;color:#5b6577;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#statsBtn{flex:none;height:38px;padding:0 14px;border:0;border-radius:19px;background:#063687;color:#fff;font-size:14px;font-weight:700}
+#statsBtn svg{vertical-align:-3px;margin-right:5px}
+body.stats-open #fabs,body.stats-open #cnt,body.stats-open #bar,body.stats-open #layers,body.stats-open #chips,body.stats-open #results{display:none!important}
+#stats{display:none;background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.3);padding:14px 14px 12px;max-height:calc(100vh - 110px - env(safe-area-inset-top,0));overflow:auto;-webkit-overflow-scrolling:touch}
+body.stats-open #stats{display:block}
+.kpis{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px}
+.kpi{border-radius:14px;padding:10px 10px 9px;background:#eef3fb;color:#063687}
+.kpi b{display:block;font-size:26px;line-height:1.1;font-weight:800}
+.kpi span{display:block;font-size:12px;font-weight:600;margin-top:3px}
+.kpi.tot{background:#063687;color:#fff}
+.kpi.cis{background:#f1e9fb;color:#5b1a95}
+.kpi i.sw{display:inline-block;width:10px;height:10px;border-radius:50%;background:#063687;margin-right:5px}
+.kpi.cis i.sw{border-radius:3px;background:#7b2cbf}
+#stats h3{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#5b6577;margin:14px 2px 6px}
+.ptab{width:100%;border-collapse:collapse;font-size:14px}
+.ptab th{font-size:11.5px;color:#5b6577;font-weight:700;text-align:right;padding:4px 6px;border-bottom:2px solid #063687}
+.ptab th:first-child,.ptab td:first-child{text-align:left}
+.ptab td{padding:10px 6px;border-bottom:1px solid #eceff4;text-align:right;font-variant-numeric:tabular-nums}
+.ptab tr.pr{cursor:pointer}
+.ptab tr.pr td:first-child{font-weight:600;color:#111}
+.ptab td.h{color:#063687;font-weight:700}.ptab td.c{color:#7b2cbf;font-weight:700}
+.ptab tr.tt td{font-weight:800;border-bottom:0;border-top:2px solid #063687}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#333;margin-top:12px}
+.legend i{display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-2px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.legend i.r{border-radius:50%;background:#063687}.legend i.s{border-radius:4px;background:#7b2cbf}
+.brandfoot{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #e5e8ee}
+.brandfoot img{height:62px;width:auto;display:block}
+.brandfoot div{font-size:12px;color:#5b6577;line-height:1.4}
+.dupd{font-size:12px;color:#5b6577;margin:10px 2px 2px}
+.srcs{margin-top:14px;font-size:12px;color:#5b6577;line-height:1.45}
+.srcs h3{margin-bottom:6px}
+.srcs div{padding:3px 0;border-bottom:1px solid #eef0f4}
+.srcs b{color:#2b3445;font-weight:600}
+.srcs .warn{color:#b45309}
+.closestats{display:block;width:100%;height:44px;margin-top:12px;border:0;border-radius:14px;background:#eef3fb;color:#063687;font-weight:700;font-size:15px}
+.compass{width:48px;height:48px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);padding:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .25s,transform .25s;margin-bottom:-58px}
+.compass.on{opacity:1;transform:scale(1);pointer-events:auto;margin-bottom:0}
+.compass svg{display:block}
+.mk{width:44px;height:44px;cursor:pointer}
+.mk .cl{transform:translate(-50%,-50%);position:absolute;left:50%;top:50%}
+.maplibregl-ctrl-attrib{font-size:9px!important;background:rgba(255,255,255,.7)!important}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl{margin:0!important}
+.maplibregl-canvas{outline:none}
+#factors{display:flex;gap:6px;overflow-x:auto;margin-top:6px}
+
+/* ---- Research layers ---- */
+#layersBtn svg{display:block}
+#lp{position:absolute;left:0;right:0;bottom:0;z-index:1500;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.25);max-height:74vh;overflow:auto;-webkit-overflow-scrolling:touch;transform:translateY(105%);transition:transform .25s ease;padding:6px 16px calc(16px + env(safe-area-inset-bottom,0))}
+#lp.open{transform:none}
+#lp .lph{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;padding:10px 0 6px;z-index:2}
+#lp .lph b{font-size:18px;color:#063687}
+#lp .lpx{width:36px;height:36px;border-radius:50%;border:0;background:#eef3fb;color:#063687;font-size:22px;line-height:1}
+#lp h4{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#5b6577;margin:14px 0 4px}
+.lrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #eef0f4}
+.lrow .li{width:30px;height:30px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center}
+.lrow .lt{flex:1;min-width:0}
+.lrow .lt b{display:block;font-size:15px;color:#111}
+.lrow .lt span{display:block;font-size:12px;color:#5b6577;margin-top:1px}
+.sw2{position:relative;width:48px;height:28px;flex:none}
+.sw2 input{opacity:0;width:0;height:0;position:absolute}
+.sw2 i{position:absolute;inset:0;border-radius:14px;background:#cfd6e0;transition:background .2s}
+.sw2 i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.sw2 input:checked+i{background:#063687}
+.sw2 input:checked+i:after{transform:translateX(20px)}
+.lopts{padding:4px 0 10px 42px;display:none}
+.lopts.on{display:block}
+.seg{display:flex;background:#eef3fb;border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;border-radius:8px;height:32px;font-size:13px;font-weight:600;color:#063687}
+.seg button.on{background:#063687;color:#fff}
+.lopts select{width:100%;height:38px;margin-bottom:6px;border:1px solid #d5dbe5;border-radius:10px;padding:0 10px;font-size:14px;background:#fff;color:#111}
+.lnote{font-size:12px;color:#5b6577;line-height:1.45;margin:12px 0 2px}
+.lnote b{color:#333}
+.loading:after{content:" · loading…";color:#063687}
+#legend{position:absolute;left:10px;bottom:calc(52px + env(safe-area-inset-bottom,0));z-index:900;background:rgba(255,255,255,.96);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:8px 10px;max-width:210px;font-size:11.5px;color:#222;display:none}
+#legend.on{display:block}
+#legend .lg+.lg{margin-top:8px;padding-top:8px;border-top:1px solid #eceff4}
+#legend .lgt{font-weight:700;margin-bottom:4px;color:#063687}
+#legend .ramp{display:flex;height:10px;border-radius:3px;overflow:hidden}
+#legend .ramp i{flex:1}
+#legend .lbls{display:flex;justify-content:space-between;font-size:10px;color:#555;margin-top:2px}
+#legend .pt{display:flex;align-items:center;gap:6px;margin-top:3px}
+#legend .pt i{width:12px;height:12px;border-radius:50%;flex:none}
+body.sheet-open #legend,body.stats-open #legend,body.lp-open #legend{display:none}
+.fx h2{margin:6px 0 2px}
+.fx .badge2{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:#fff;background:#063687;border-radius:8px;padding:4px 9px}
+.fx .badge2.g{background:#12936f}.fx .badge2.z{background:#b85e00}.fx .badge2.p{background:#d6336c}.fx .badge2.d{background:#2b8cbe}
+.fx .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.fx .kp div{background:#eef3fb;border-radius:12px;padding:9px 8px}
+.fx .kp b{display:block;font-size:19px;color:#063687;line-height:1.1}
+.fx .kp span{display:block;font-size:11px;color:#4a5466;margin-top:3px}
+.fx table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 8px}
+.fx td{padding:7px 4px;border-bottom:1px solid #eef0f4}
+.fx td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.fx .sec{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:#5b6577;margin:14px 0 4px;font-weight:700}
+.fx .sec em{text-transform:none;letter-spacing:0;font-style:normal;color:#b85e00;font-weight:600}
+.fx .src{font-size:12px;color:#5b6577;line-height:1.45;margin-top:12px}
+.fx .bar{height:6px;border-radius:3px;background:#eef3fb;margin-top:3px;overflow:hidden}.fx .bar i{display:block;height:100%;background:#063687}
+#legend .ramp2{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}#legend .ramp2 i{display:block;height:10px}#legend .ramp2 div:first-child i{border-radius:3px 0 0 3px}#legend .ramp2 div:last-child i{border-radius:0 3px 3px 0}#legend .ramp2 span{display:block;font-size:9.5px;color:#444;margin-top:2px;white-space:nowrap}
+</style></head>
+<body>
+<div id="map"></div>
+<div id="top">
+  <div id="brandbar"><img class="blogo" src="../img/brand/haydar-mark-168.png" alt="Haydar Inc logo" width="46" height="42"><div class="bt"><b>Haydar Business Statistics</b><span>Halal &amp; Russian/Uzbek shops in Korea</span></div><button id="statsBtn" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-7"/></svg>Stats</button></div>
+  <div id="stats"></div>
+  <div id="bar">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#063687" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" enterkeyhint="search" placeholder="Search shop name or address" autocomplete="off">
+    <button id="clr" aria-label="Clear">&times;</button>
+  </div>
+  <div id="layers"><button class="chip on all" id="bAll">All</button><button class="chip hal" id="bHalal"><i class="sw"></i>Halal</button><button class="chip cis" id="bCis"><i class="sw sq"></i>Russian/Uzbek</button><button class="chip" id="bRest" style="display:none">Restaurants</button></div>
+  <div id="chips"></div>
+  <div id="factors" style="display:none"></div>
+  <div id="results"></div>
+</div>
+<div id="cnt"></div>
+<div class="fabs" id="fabs">
+<button class="compass" id="compass" aria-label="Reset map to north" aria-hidden="true" tabindex="-1"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#e3e8f0" stroke-width="1.5"/><path d="M17 3.5 L21.2 17 L12.8 17 Z" fill="#e03131"/><path d="M17 30.5 L21.2 17 L12.8 17 Z" fill="#063687"/><circle cx="17" cy="17" r="2.2" fill="#fff" stroke="#063687" stroke-width="1.2"/></svg></button>
+  <button class="fab" id="layersBtn" aria-label="Map layers"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#063687" stroke-width="2.1" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+  <button class="fab" id="loc" aria-label="My location"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#063687" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button></div>
+</div>
+<div id="legend"></div>
+<div id="lp" aria-hidden="true">
+  <div class="lph"><b>Map layers</b><button class="lpx" id="lpClose" aria-label="Close">&times;</button></div>
+  <h4>Foreign residents</h4>
+  <div class="lrow"><div class="li" style="background:linear-gradient(135deg,#fee391,#cc4c02)"></div><div class="lt"><b>Neighborhood density</b><span>3,559 neighborhoods (dong) · MOIS 2025-11</span></div><label class="sw2"><input type="checkbox" id="tg-dong"><i></i></label></div>
+  <div class="lopts" id="op-dong"><div class="seg" id="seg-dong"><button data-v="fd" class="on">Per km²</button><button data-v="f">Total</button><button data-v="fs">% of pop.</button></div></div>
+  <div class="lrow"><div class="li" style="background:linear-gradient(135deg,#ccebc5,#08589e)"></div><div class="lt"><b>Nationality by district</b><span>256 districts (si/gun/gu) · MOJ 2026-09</span></div><label class="sw2"><input type="checkbox" id="tg-dist"><i></i></label></div>
+  <div class="lopts" id="op-dist"><select id="sel-nat">
+    <option value="t">All foreigners</option><option value="cis">CIS total (Uz+Kz+Kg+Ru+Tj+Tm)</option><option value="uz">Uzbekistan</option><option value="kz">Kazakhstan</option><option value="ru">Russia (incl. Koryo-saram)</option><option value="kg">Kyrgyzstan</option><option value="tj">Tajikistan</option><option value="kc">Korean-Chinese</option><option value="vn">Vietnam</option><option value="np">Nepal</option><option value="id_">Indonesia</option><option value="pk">Pakistan</option><option value="bd">Bangladesh</option><option value="mus">Muslim-majority countries (all)</option><option value="mx">Muslim-majority excl. Central Asia</option></select>
+    <div class="seg" id="seg-dist"><button data-v="n" class="on">Total</button><button data-v="d">Per km²</button><button data-v="s">% share</button></div></div>
+  <h4>Places</h4>
+  <div class="lrow"><div class="li" style="background:#12936f"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><div class="lt"><b>Universities</b><span>163 campuses with 300+ foreign students · MOE 2025-04</span></div><label class="sw2"><input type="checkbox" id="tg-univ"><i></i></label></div>
+  <div class="lrow"><div class="li" style="background:#d9822b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V6l6 3v12z"/></svg></div><div class="lt"><b>Industrial zones</b><span>94 complexes · KICOX 2026 Q2</span></div><label class="sw2"><input type="checkbox" id="tg-zone"><i></i></label></div>
+  <div class="lrow"><div class="li" style="background:#d6336c"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="#fff"/></svg></div><div class="lt"><b>New store gaps</b><span>306 dense areas with no shop within 2 km · 71 priority</span></div><label class="sw2"><input type="checkbox" id="tg-gap"><i></i></label></div>
+  <p class="lnote"><b>How precise is this?</b> Neighborhood (dong) totals are the smallest public foreigner counts in Korea. Nationality is only published per district, so nationality numbers are district-level. Tap any area or icon on the map for its numbers.</p>
+</div>
+<div id="sheet"><div id="grab"></div><button id="cl" aria-label="Close">&times;</button><div id="sc"></div></div>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/supercluster.min.js"></script>
+<script>
+var DATA = __DATA__;
+var META = __META__;
+var LABEL_ZOOM = 10;
+var layerKey = "shops", mode = "all", province = "All", selectedId = null;
+var COLORS = {shops:"#063687", restaurants:"#d9480f", cis:"#7b2cbf"};
+var CISGLYPH = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-2 11H5L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/><path d="M9 13v4M15 13v4"/></svg>';
+function cur(){ if (mode==="restaurants") return DATA.restaurants||[]; var a=[]; if (mode!=="cis") a=a.concat(DATA.shops||[]); if (mode!=="halal") a=a.concat(DATA.cis||[]); return a; }
+var GLYPH = {
+  shops:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg>',
+  restaurants:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M7 7h4"/><path d="M17 3c-2 2-2 6 0 8v10"/></svg>'
+};
+var OFM_STYLE = "https://tiles.openfreemap.org/styles/positron";
+var OSM_STYLE = {version:8, sources:{osm:{type:"raster", tiles:["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize:256, maxzoom:19, attribution:"&copy; OpenStreetMap contributors"}}, layers:[{id:"osm", type:"raster", source:"osm"}]};
+/* Native MapLibre GL map: pan, pinch-zoom and two-finger rotate are handled on the GPU. Pitch is off. */
+var lmap = new maplibregl.Map({container:"map", style:OFM_STYLE, center:[127.8,36.4], zoom:6, minZoom:5, maxZoom:19,
+  maxPitch:0, pitchWithRotate:false, touchPitch:false, dragRotate:true, attributionControl:false, fadeDuration:0, renderWorldCopies:false, cooperativeGestures:false});
+lmap.addControl(new maplibregl.AttributionControl({compact:true}), "bottom-right");
+if (lmap.touchPitch) lmap.touchPitch.disable();
+if (lmap.keyboard) lmap.keyboard.disable();
+/* Free, key-less basemaps with automatic fallback: OpenFreeMap vector -> OpenStreetMap raster -> CARTO raster */
+var CARTO_STYLE = {version:8, sources:{carto:{type:"raster", tiles:["https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png","https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png","https://c.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png"], tileSize:256, maxzoom:19, attribution:"&copy; OpenStreetMap contributors &copy; CARTO"}}, layers:[{id:"carto", type:"raster", source:"carto"}]};
+var BASEMAPS = [OSM_STYLE, CARTO_STYLE], __bmErr = 0, __bmOk = 0, __bmT0 = Date.now();
+function nextBasemap(){ var s = BASEMAPS[window.__fallback||0]; if (!s) return; window.__fallback = (window.__fallback||0)+1; __bmErr = 0; __bmOk = 0; __bmT0 = Date.now(); try { lmap.setStyle(s); } catch(_){} }
+lmap.on("error", function(e){ var msg = String(e && e.error && (e.error.message||e.error));
+  if (!/Failed to fetch|NetworkError|style|40\d|50\d|load/i.test(msg)) return;
+  if (!lmap.isStyleLoaded()) { nextBasemap(); return; }
+  if (e.sourceId || e.tile) { __bmErr++; if (__bmErr >= 12 && __bmOk < 3 && Date.now()-__bmT0 < 20000) nextBasemap(); } });
+lmap.on("data", function(e){ if (e && e.dataType==="source" && e.tile) __bmOk++; });
+setTimeout(function(){ if (!window.__fallback && !lmap.isStyleLoaded()) nextBasemap(); }, 12000);
+/* Clustering on the main thread with Supercluster (only clusters/points inside the view become DOM markers) */
+var SC_MAXZOOM = 10;
+var sc = null, markers = {}, byId = {}, listNow = [], lastMarkerTap = 0;
+function clusterEl(n, cis){
+  var hal = n - cis, s = n<10?40:n<30?46:52;
+  var bg = (cis&&hal) ? "linear-gradient(135deg,#063687 50%,#7b2cbf 50%)" : (cis ? COLORS.cis : COLORS[layerKey]);
+  var el = document.createElement("div");
+  el.innerHTML = '<div class="cl" style="width:'+s+'px;height:'+s+'px;font-size:'+(s>44?17:15)+'px;background:'+bg+'">'+n+'</div>';
+  return el;
+}
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function initials(n){ var w=String(n).replace(/[^A-Za-z0-9\u0400-\u04FF\uAC00-\uD7A3 ]/g,"").trim().split(/\s+/); return ((w[0]||"?").charAt(0)+(w[1]?w[1].charAt(0):"")).toUpperCase(); }
+function mkEl(p){
+  var el = document.createElement("div"); el.className = "mk";
+  if (p.t==="cis") el.innerHTML = '<div class="pinw cis'+(p.apx?" apx":"")+'" data-id="'+esc(p.id)+'"><div class="dot">'+CISGLYPH+'</div><span class="lbl">'+esc(p.name)+'</span></div>';
+  else { var inner = '<span class="ini">'+esc(initials(p.name))+'</span>' + (p.ph ? '<img src="../img/t/'+esc(p.id)+'.webp" alt="" decoding="async" onerror="this.remove()">' : '');
+    el.innerHTML = '<div class="pinw" data-id="'+esc(p.id)+'"><div class="dot" style="'+(p.ph?'':'background:'+COLORS[layerKey])+'">'+inner+'</div><span class="lbl">'+esc(p.name)+'</span></div>'; }
+  el.addEventListener("click", function(e){ e.stopPropagation(); lastMarkerTap = Date.now(); openSheet(p); });
+  return el;
+}
+function filtered(){
+  var q = document.getElementById("q").value.trim().toLowerCase();
+  return cur().filter(function(p){
+    return (province==="All"||p.province===province) && (!q || (p.name+" "+(p.address||"")+" "+p.province+" "+(p.biz||"")+" "+(p.chain||"")).toLowerCase().indexOf(q)>=0);
+  });
+}
+function updateMarkers(){
+  if (!sc) return;
+  var b = lmap.getBounds(), z = Math.floor(lmap.getZoom());
+  var dx = (b.getEast()-b.getWest())*0.35, dy = (b.getNorth()-b.getSouth())*0.35;
+  var feats = sc.getClusters([b.getWest()-dx, Math.max(-85,b.getSouth()-dy), b.getEast()+dx, Math.min(85,b.getNorth()+dy)], z);
+  var keep = {};
+  feats.forEach(function(f){
+    var c = f.geometry.coordinates, key, m;
+    if (f.properties.cluster) {
+      key = "c"+f.properties.cluster_id;
+      if (!markers[key]) { var el = clusterEl(f.properties.point_count, f.properties.cis||0), cid = f.properties.cluster_id;
+        el.addEventListener("click", function(e){ e.stopPropagation(); lastMarkerTap = Date.now();
+          var ez = Math.min(sc.getClusterExpansionZoom(cid), 19); lmap.easeTo({center:c, zoom:Math.max(ez, lmap.getZoom()+1), duration:450}); });
+        markers[key] = new maplibregl.Marker({element:el, anchor:"center"}).setLngLat(c).addTo(lmap); }
+    } else {
+      var p = byId[f.properties.id].p; key = "p"+p.id;
+      if (!markers[key]) { markers[key] = new maplibregl.Marker({element:mkEl(p), anchor:"center"}).setLngLat(c).addTo(lmap);
+        if (p.id===selectedId) markSel(p.id, true); }
+    }
+    keep[key] = 1;
+  });
+  Object.keys(markers).forEach(function(k){ if (!keep[k]) { markers[k].remove(); delete markers[k]; } });
+  window.__markerCount = Object.keys(markers).length;
+  declutter();
+}
+function render(fit){
+  Object.keys(markers).forEach(function(k){ markers[k].remove(); }); markers = {}; byId = {};
+  listNow = filtered();
+  var pts = [];
+  var features = listNow.map(function(p){ byId[p.id] = {p:p}; pts.push([p.lon,p.lat]);
+    return {type:"Feature", properties:{id:p.id, t:p.t||"h"}, geometry:{type:"Point", coordinates:[p.lon,p.lat]}}; });
+  sc = new Supercluster({radius:52, maxZoom:SC_MAXZOOM, minPoints:2,
+    map:function(pr){ return {cis: pr.t==="cis" ? 1 : 0}; }, reduce:function(a,b){ a.cis += b.cis; }});
+  sc.load(features);
+  var nc = listNow.filter(function(p){return p.t==="cis"}).length;
+  document.getElementById("cnt").textContent = mode==="restaurants" ? listNow.length+" restaurants" : (mode==="all" ? listNow.length+" shops ("+(listNow.length-nc)+" halal, "+nc+" Russian/Uzbek)" : listNow.length+(mode==="cis"?" Russian/Uzbek shops":" halal shops"));
+  if (fit && pts.length) {
+    var bb = pts.reduce(function(a,q){ return [[Math.min(a[0][0],q[0]),Math.min(a[0][1],q[1])],[Math.max(a[1][0],q[0]),Math.max(a[1][1],q[1])]]; }, [[999,999],[-999,-999]]);
+    lmap.fitBounds(bb, {padding:{top:215, bottom:40, left:30, right:70}, maxZoom:12, bearing:lmap.getBearing(), duration:600});
+  }
+  updateMarkers();
+}
+function buildChips(){
+  var seen = {}, order = [];
+  cur().forEach(function(p){ if(!seen[p.province]){seen[p.province]=0; order.push(p.province);} seen[p.province]++; });
+  order.sort(function(a,b){return seen[b]-seen[a]});
+  var h = '<button class="chip'+(province==="All"?" on":"")+'" data-p="All">All<small>'+cur().length+'</small></button>';
+  order.forEach(function(k){ h += '<button class="chip'+(province===k?" on":"")+'" data-p="'+esc(k)+'">'+esc(k)+'<small>'+seen[k]+'</small></button>'; });
+  var c = document.getElementById("chips"); c.innerHTML = h;
+  Array.prototype.forEach.call(c.querySelectorAll(".chip"), function(b){ b.onclick=function(){ province=b.getAttribute("data-p"); closeSheet(); buildChips(); render(true); }; });
+}
+/* hide overlapping name labels so the map stays readable */
+function declutter(){
+  var z = lmap.getZoom(), cont = document.getElementById("map");
+  cont.classList.toggle("showlbl", z>=LABEL_ZOOM);
+  var els = cont.querySelectorAll(".pinw");
+  if (z<LABEL_ZOOM){ return; }
+  var items=[], size = {x:cont.clientWidth, y:cont.clientHeight};
+  Array.prototype.forEach.call(els, function(el){
+    el.classList.remove("nolbl");
+    var d = el.querySelector(".dot").getBoundingClientRect(), root = cont.getBoundingClientRect();
+    var x = d.left-root.left+22, y = d.top-root.top;
+    if (x<-40||x>size.x+40||y<-40||y>size.y+40) return;
+    var name = el.querySelector(".lbl").textContent, w = Math.min(150, name.length*7.2+18);
+    items.push({el:el, sel:el.classList.contains("sel"), box:[x-w/2, y+48, x+w/2, y+68], dot:[x-22,y,x+22,y+44]});
+  });
+  items.sort(function(a,b){return (b.sel?1:0)-(a.sel?1:0)});
+  var placed=[];
+  items.forEach(function(it){
+    var hit=false;
+    for (var i=0;i<placed.length;i++){ var b=placed[i];
+      if (it.box[0]<b[2]&&it.box[2]>b[0]&&it.box[1]<b[3]&&it.box[3]>b[1]){hit=true;break;} }
+    if (hit && !it.sel) it.el.classList.add("nolbl"); else { placed.push(it.box); placed.push(it.dot); }
+  });
+}
+function markSel(id, on){ var m = markers["p"+id]; if (!m) return; var el = m.getElement(), pw = el.querySelector(".pinw"); if (pw) pw.classList.toggle("sel", on); el.style.zIndex = on ? 10 : ""; }
+function setSel(id){
+  if (selectedId) markSel(selectedId, false);
+  selectedId = id;
+  if (id) markSel(id, true);
+  setTimeout(declutter, 30);
+}
+function row(k,v){ return v ? '<div class="k">'+k+'</div><div class="v">'+v+'</div>' : ""; }
+function hostOf(u){ try{ return new URL(u).hostname.replace(/^www\./,""); }catch(e){ return "link"; } }
+function cisHtml(p, phLinks, firstTel, kakao, google){
+  var wh = /^Wholesale/i.test(p.biz||"");
+  var naver = "https://map.naver.com/p/search/"+encodeURIComponent((!p.apx && p.address) ? p.address : p.name);
+  var srcs = (p.src||"").split(" ; ").filter(function(s){return s}).map(function(u){ return '<a class="pill" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(hostOf(u))+'</a>'; });
+  if (p.kk) srcs.push('<a class="pill" href="'+esc(p.kk)+'" target="_blank" rel="noopener">Kakao place page</a>');
+  return '<span class="badge'+(wh?' wh':'')+'">'+(wh?'RUSSIAN/UZBEK &middot; WHOLESALE':'RUSSIAN/UZBEK SHOP')+'</span>' +
+    '<h2>'+esc(p.name)+'</h2><div class="sub">'+esc(p.biz)+' &middot; '+esc(p.province)+'</div>' +
+    (wh?'<div class="warn wh"><b>Wholesale office (not a retail shop).</b> Importer and wholesale distributor; its sources describe supplying shops, not selling to the public.</div>':'') +
+    (p.apx?'<div class="warn info"><b>Approximate location.</b> This place has no street address in the sources, so the pin is only an area-level point.</div>':'') +
+    (p.unv?'<div class="warn"><b>Unverified / old source.</b> '+esc(p.unv)+'</div>':'') +
+    '<div class="acts">'+(firstTel?'<a class="pri" href="tel:'+esc(firstTel)+'">Call</a>':'')+'<a href="'+esc(google)+'" target="_blank" rel="noopener">Directions</a></div>' +
+    '<div class="desc">'+esc(p.desc)+'</div>' +
+    row("Type", esc(p.biz)) + row("Chain", esc(p.chain)) + row("Address", esc(p.address)) + (phLinks?'<div class="k">Phone</div><div>'+phLinks+'</div>':'') +
+    row("Hours", esc(p.hours)) + row("Province", esc(p.province)) +
+    row("Coordinates", p.lat.toFixed(5)+", "+p.lon.toFixed(5)+(p.apx?" (approximate)":"")) +
+    (srcs.length?'<div class="k">Source</div><div>'+srcs.join("")+'</div>':'') +
+    '<div class="k">Open in</div><div class="maps"><a href="'+esc(naver)+'" target="_blank" rel="noopener">Naver Map</a><a href="'+esc(kakao)+'" target="_blank" rel="noopener">Kakao Map</a><a href="'+esc(google)+'" target="_blank" rel="noopener">Google Maps</a></div>';
+}
+function openSheet(p){
+  var ph = (p.phone||"").split(/[,;]/).map(function(s){return s.trim()}).filter(function(s){return s});
+  var phLinks = ph.map(function(s){return '<a class="pill" href="tel:'+esc(s.replace(/[^0-9+]/g,""))+'">'+esc(s)+'</a>'}).join("");
+  var soc = [];
+  if (p.telegram) soc.push('<a class="pill" href="'+esc(p.telegram)+'" target="_blank" rel="noopener">Telegram</a>');
+  if (p.instagram) soc.push('<a class="pill" href="'+esc(p.instagram)+'" target="_blank" rel="noopener">Instagram</a>');
+  if (p.tiktok) soc.push('<a class="pill" href="'+esc(p.tiktok)+'" target="_blank" rel="noopener">TikTok</a>');
+  if (p.menu_url) soc.push('<a class="pill" href="'+esc(p.menu_url)+'" target="_blank" rel="noopener">Menu</a>');
+  var rating = p.review_count ? ("&#9733; "+p.rating+" / 5 &middot; "+p.review_count+" review"+(p.review_count==1?"":"s")) : "";
+  var kakao = "https://map.kakao.com/link/map/"+encodeURIComponent(p.name)+","+p.lat+","+p.lon;
+  var google = "https://www.google.com/maps/dir/?api=1&destination="+p.lat+","+p.lon;
+  var firstTel = ph.length ? ph[0].replace(/[^0-9+]/g,"") : "";
+  var hero = p.ph ? '<div class="hero" id="hero"><img loading="lazy" decoding="async" src="../img/l/'+esc(p.id)+'.webp" alt="'+esc(p.name)+'" onload="this.parentNode.classList.add(&quot;ok&quot;)" onerror="this.parentNode.style.display=&quot;none&quot;"></div>' : '';
+  var htmlH = hero +
+    '<h2>'+esc(p.name)+'</h2><div class="sub">'+esc(p.category)+' &middot; '+esc(p.province)+(rating?' &middot; '+rating:'')+'</div>' +
+    '<div class="acts">'+(firstTel?'<a class="pri" href="tel:'+esc(firstTel)+'">Call</a>':'')+'<a href="'+esc(p.naver_map||google)+'" target="_blank" rel="noopener">Directions</a></div>' +
+    row("Address", esc(p.address)) + (phLinks?'<div class="k">Phone</div><div>'+phLinks+'</div>':'') + (soc.length?'<div class="k">Links</div><div>'+soc.join("")+'</div>':'') +
+    row("Hours / notes", esc(p.hours_or_note).replace(/\n/g,"<br>")) +
+    row("Province", esc(p.province)) + row("Coordinates", p.lat.toFixed(5)+", "+p.lon.toFixed(5)) +
+    '<div class="k">Open in</div><div class="maps"><a href="'+esc(p.naver_map||"#")+'" target="_blank" rel="noopener">Naver Map</a><a href="'+esc(kakao)+'" target="_blank" rel="noopener">Kakao Map</a><a href="'+esc(google)+'" target="_blank" rel="noopener">Google Maps</a></div>';
+  document.getElementById("sc").innerHTML = p.t==="cis" ? cisHtml(p, phLinks, firstTel, kakao, google) : htmlH;
+  document.getElementById("sheet").className = "open"+(p.t==="cis"?" cis":""); document.getElementById("sheet").scrollTop = 0;
+  document.body.classList.add("sheet-open");
+  document.getElementById("fabs").style.bottom = "calc(" + Math.min(document.getElementById("sheet").offsetHeight, window.innerHeight*0.64) + "px + 14px)";
+  setSel(p.id);
+  // keep the pin visible above the sheet
+  var pt = lmap.project([p.lon,p.lat]), sTop = window.innerHeight - Math.min(document.getElementById("sheet").offsetHeight, window.innerHeight*0.64), bTop = 205, tgt = (bTop + sTop)/2;
+  if (pt.y > sTop - 30 || pt.y < bTop + 10) lmap.panBy([0, pt.y - tgt], {duration:300});
+}
+function closeSheet(){ if (window.clearFactorSel) clearFactorSel(); document.getElementById("sheet").className=""; document.body.classList.remove("sheet-open"); document.getElementById("fabs").style.bottom=""; setSel(null); }
+document.getElementById("cl").onclick = closeSheet;
+document.getElementById("sc").addEventListener("click", function(e){ var h=document.getElementById("hero"); if (h && h.contains(e.target)) h.classList.toggle("zoom"); });
+lmap.on("click", function(e){ if (Date.now()-lastMarkerTap < 450) return; if (window.factorClick && factorClick(e)) return; closeSheet(); document.getElementById("results").style.display="none"; document.getElementById("q").blur(); });
+document.getElementById("zin").onclick = function(){lmap.zoomIn()};
+document.getElementById("zout").onclick = function(){lmap.zoomOut()};
+var meMarker=null;
+document.getElementById("loc").onclick = function(){
+  if (!navigator.geolocation){alert("Location is not available in this browser."); return;}
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var ll=[pos.coords.latitude,pos.coords.longitude];
+    if (meMarker) meMarker.remove();
+    var me = document.createElement("div"); me.className = "me"; me.style.pointerEvents = "none";
+    meMarker = new maplibregl.Marker({element:me}).setLngLat([ll[1],ll[0]]).addTo(lmap);
+    lmap.flyTo({center:[ll[1],ll[0]], zoom:13, duration:800});
+  }, function(){alert("Could not get your location. Allow location access for this page in your browser settings.");}, {enableHighAccuracy:true, timeout:10000});
+};
+var qEl = document.getElementById("q"), clr = document.getElementById("clr");
+function goTo(p){
+  document.getElementById("results").style.display="none"; qEl.blur();
+  var ent = byId[p.id];
+  if (!ent){ province="All"; qEl.value=""; clr.style.display="none"; buildChips(); render(false); ent = byId[p.id]; }
+  lmap.flyTo({center:[p.lon,p.lat], zoom:15, duration:900});
+  setTimeout(function(){ openSheet(p); }, 1000);
+}
+qEl.oninput = function(){
+  var box = document.getElementById("results"), v = qEl.value.trim();
+  clr.style.display = v ? "block" : "none";
+  render(false);
+  if (!v){ box.style.display="none"; return; }
+  var list = listNow.slice(0,8);
+  box.innerHTML = list.map(function(p,i){return '<div class="it" data-i="'+i+'"><b>'+esc(p.name)+'</b><small>'+esc(p.address)+'</small></div>'}).join("") || '<div class="it">No match</div>';
+  box.style.display="block";
+  Array.prototype.forEach.call(box.querySelectorAll("[data-i]"), function(el){ el.onclick=function(){ goTo(list[+el.getAttribute("data-i")]); }; });
+};
+clr.onclick = function(){ qEl.value=""; clr.style.display="none"; document.getElementById("results").style.display="none"; render(true); };
+function setMode(m){ mode=m; layerKey = m==="restaurants" ? "restaurants" : "shops"; province="All";
+  [["bAll","all"],["bHalal","halal"],["bCis","cis"],["bRest","restaurants"]].forEach(function(x){ var el=document.getElementById(x[0]); el.className=el.className.replace(/\bon\b/g,"").replace(/\s+/g," ").trim()+(x[1]===m?" on":""); });
+  qEl.value=""; clr.style.display="none"; document.getElementById("results").style.display="none"; closeSheet(); buildChips(); render(true); }
+document.getElementById("bAll").innerHTML = "All<small>"+((DATA.shops||[]).length+(DATA.cis||[]).length)+"</small>";
+document.getElementById("bHalal").innerHTML = '<i class="sw"></i>Halal<small>'+(DATA.shops||[]).length+"</small>";
+document.getElementById("bCis").innerHTML = '<i class="sw sq"></i>Russian/Uzbek<small>'+(DATA.cis||[]).length+"</small>";
+document.getElementById("bAll").onclick=function(){setMode("all")}; document.getElementById("bHalal").onclick=function(){setMode("halal")}; document.getElementById("bCis").onclick=function(){setMode("cis")};
+if ((DATA.restaurants||[]).length) { var br=document.getElementById("bRest"); br.style.display=""; br.textContent="Restaurants ("+DATA.restaurants.length+")"; br.onclick=function(){setMode("restaurants")}; }
+
+/* Haydar Business Statistics panel (real counts from the data) */
+function metaNote(){ return (typeof META!=="undefined" && META && META.updated) ? '<div class="dupd">Data updated: '+esc(META.updated)+'</div>' : ""; }
+function metaSources(){ if (typeof META==="undefined" || !META || !META.sources || !META.sources.length) return "";
+  return '<div class="srcs"><h3>Data sources &middot; dates</h3>'+META.sources.map(function(s){ return '<div><b>'+esc(s.name)+'</b>: '+esc(s.date||"")+(s.note?' <span class="'+(s.warn?"warn":"")+'">('+esc(s.note)+')</span>':'')+'</div>'; }).join("")+'</div>'; }
+function buildStats(){
+  var H=DATA.shops||[], C=DATA.cis||[], by={};
+  H.forEach(function(p){ var o=by[p.province]||(by[p.province]={h:0,c:0}); o.h++; });
+  C.forEach(function(p){ var o=by[p.province]||(by[p.province]={h:0,c:0}); o.c++; });
+  var names=Object.keys(by).sort(function(a,b){ return (by[b].h+by[b].c)-(by[a].h+by[a].c) || a.localeCompare(b); });
+  var rows=names.map(function(k){ var o=by[k]; return '<tr class="pr" data-p="'+esc(k)+'"><td>'+esc(k)+'</td><td class="h">'+(o.h||"&ndash;")+'</td><td class="c">'+(o.c||"&ndash;")+'</td><td>'+(o.h+o.c)+'</td></tr>'; }).join("");
+  document.getElementById("stats").innerHTML =
+    '<div class="kpis"><div class="kpi tot"><b>'+(H.length+C.length)+'</b><span>Total shops</span></div><div class="kpi"><b>'+H.length+'</b><span><i class="sw"></i>Halal</span></div><div class="kpi cis"><b>'+C.length+'</b><span><i class="sw"></i>Russian/Uzbek</span></div></div>' +
+    metaNote() + '<h3>By province &middot; tap to show on map</h3><table class="ptab"><thead><tr><th>Province</th><th>Halal</th><th>Rus/Uzb</th><th>Total</th></tr></thead><tbody>'+rows+
+    '<tr class="tt"><td>All Korea</td><td class="h">'+H.length+'</td><td class="c">'+C.length+'</td><td>'+(H.length+C.length)+'</td></tr></tbody></table>' +
+    '<div class="legend"><span><i class="r"></i>Halal shop (round pin, photo)</span><span><i class="s"></i>Russian/Uzbek shop (purple square pin)</span></div>' +
+    metaSources() + '<div class="brandfoot"><img src="../img/brand/haydar-logo-520.png" alt="Haydar Inc"><div><b style="color:#063687">Haydar Inc</b><br>Business statistics for shops in Korea</div></div>' +
+    '<button class="closestats" id="closeStats">Back to map</button>';
+  Array.prototype.forEach.call(document.querySelectorAll("#stats tr.pr"), function(tr){ tr.onclick=function(){ var pv=tr.getAttribute("data-p"); toggleStats(false); setMode("all"); province=pv; buildChips(); render(true); }; });
+  document.getElementById("closeStats").onclick=function(){ toggleStats(false); };
+}
+function toggleStats(on){ if (on && window.toggleLP && document.getElementById("lp").classList.contains("open")) toggleLP(false); document.body.classList.toggle("stats-open", on); document.getElementById("statsBtn").setAttribute("aria-expanded", on?"true":"false"); if(on){ closeSheet(); document.getElementById("stats").scrollTop=0; } }
+buildStats();
+document.getElementById("statsBtn").onclick=function(){ toggleStats(!document.body.classList.contains("stats-open")); };
+/* Compass: needle shows north; hidden while the map faces north; tap resets to north */
+(function(){
+  var btn = document.getElementById("compass"), svg = btn.querySelector("svg");
+  function upd(){ var b = lmap.getBearing(), n = ((b%360)+360)%360, north = n < 0.5 || n > 359.5;
+    svg.style.transform = "rotate("+(-b)+"deg)"; btn.classList.toggle("on", !north); btn.setAttribute("aria-hidden", north?"true":"false"); btn.tabIndex = north ? -1 : 0; }
+  btn.onclick = function(){ lmap.resetNorth({duration:400}); };
+  lmap.on("rotate", upd); upd();
+})();
+/* Future toggleable factor layers (universities, industrial zones, foreign residents) register here:
+   FACTOR_LAYERS.push({id, label, color, geojson}); buildFactorToggles(); */
+var FACTOR_LAYERS = [];
+function buildFactorToggles(){
+  var box = document.getElementById("factors"); if (!box) return;
+  box.style.display = FACTOR_LAYERS.length ? "" : "none";
+  box.innerHTML = FACTOR_LAYERS.map(function(f){ return '<button class="chip" data-f="'+esc(f.id)+'"><i class="sw" style="background:'+esc(f.color)+'"></i>'+esc(f.label)+'</button>'; }).join("");
+}
+lmap.on("moveend", updateMarkers);
+
+/* ================= Research layers (lazy-loaded MapLibre GeoJSON layers) ================= */
+var LYR = {dong:{on:false,metric:"fd"}, dist:{on:false,nat:"t",metric:"n"}, univ:{on:false}, zone:{on:false}, gap:{on:false}};
+var LDATA = {}, LLOAD = {};
+var RAMP_DONG = ["#fff7d1","#fee391","#fec44f","#fe9929","#ec7014","#cc4c02","#8c2d04"];
+var RAMP_DIST = ["#f0f9e8","#ccebc5","#a8ddb5","#7bccc4","#4eb3d3","#2b8cbe","#08589e"];
+var DONG_BREAKS = {fd:[25,100,300,1000,3000,10000], f:[100,300,1000,2000,5000,10000], fs:[2,5,10,20,35,50]};
+var DONG_LABEL = {fd:"Foreign residents per km²", f:"Foreign residents (total)", fs:"Foreign residents, % of population"};
+var NAT_LABEL = {t:"All foreigners",cis:"CIS total",uz:"Uzbekistan",kz:"Kazakhstan",ru:"Russia (incl. Koryo-saram)",kg:"Kyrgyzstan",tj:"Tajikistan",kc:"Korean-Chinese",vn:"Vietnam",np:"Nepal",id_:"Indonesia",pk:"Pakistan",bd:"Bangladesh",mus:"Muslim-majority (all)",mx:"Muslim-majority excl. C. Asia"};
+function fmt(n, d){ if (n==null || n==="" || isNaN(n)) return "–"; n=+n; return n.toLocaleString("en-US",{maximumFractionDigits:d==null?(Math.abs(n)<10?1:0):d}); }
+function loadData(name){
+  if (LDATA[name]) return Promise.resolve(LDATA[name]);
+  if (!LLOAD[name]) LLOAD[name] = fetch("data/"+name+".json").then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){ LDATA[name]=j; return j; });
+  return LLOAD[name];
+}
+function firstSymbolId(){ var ls = lmap.getStyle().layers || []; for (var i=0;i<ls.length;i++) if (ls[i].type==="symbol") return ls[i].id; return undefined; }
+function zoomPx(base){ return ["interpolate",["linear"],["zoom"],5,["*",0.55,base],9,base,14,["*",1.6,base]]; }
+function shopRadius(){ return ["interpolate",["exponential",2],["zoom"],5,1.02,15,1041]; }
+function niceNum(v){ if (v<=0) return 0; var p=Math.pow(10,Math.floor(Math.log10(v))), m=v/p; m = m<1.5?1:m<2.25?2:m<3.5?3:m<7.5?5:10; return m*p; }
+function distExpr(){ var k=LYR.dist.nat, m=LYR.dist.metric;
+  if (m==="d") return ["/",["to-number",["get",k],0],["max",0.01,["to-number",["get","a"],1]]];
+  if (m==="s") return k==="t" ? ["to-number",["get","s"],0] : ["*",100,["/",["to-number",["get",k],0],["max",1,["to-number",["get","t"],1]]]];
+  return ["to-number",["get",k],0]; }
+function distVal(p){ var k=LYR.dist.nat, m=LYR.dist.metric, v=+p[k]||0;
+  if (m==="d") return v/Math.max(0.01,+p.a||1); if (m==="s") return k==="t" ? (+p.s||0) : 100*v/Math.max(1,+p.t||1); return v; }
+function distBreaks(){ var vals=(LDATA.district?LDATA.district.features:[]).map(function(f){return distVal(f.properties)}).filter(function(v){return v>0}).sort(function(a,b){return a-b});
+  if (!vals.length) return [1,2,3,4,5,6]; var out=[];
+  [0.3,0.5,0.65,0.78,0.88,0.95].forEach(function(q){ var v=niceNum(vals[Math.min(vals.length-1,Math.floor(q*vals.length))]); if (LYR.dist.metric==="s" && v<1) v=+vals[Math.floor(q*vals.length)].toFixed(1); if (!out.length || v>out[out.length-1]) out.push(v); });
+  while (out.length<6) out.push(out[out.length-1]*2||1); return out; }
+function stepExpr(input, ramp, br){ var e=["step",input,ramp[0]]; br.forEach(function(b,i){ e.push(b, ramp[i+1]); }); return e; }
+function setVis(id, on){ if (lmap.getLayer(id)) lmap.setLayoutProperty(id,"visibility",on?"visible":"none"); }
+function addDong(){ if (lmap.getSource("dong")) return; var before=firstSymbolId();
+  lmap.addSource("dong",{type:"geojson",data:LDATA.dong,promoteId:"id",tolerance:1,buffer:32});
+  lmap.addLayer({id:"dong-fill",type:"fill",source:"dong",paint:{"fill-color":stepExpr(["to-number",["get",LYR.dong.metric],0],RAMP_DONG,DONG_BREAKS[LYR.dong.metric]),"fill-opacity":["interpolate",["linear"],["zoom"],6,0.62,13,0.5],"fill-antialias":false}}, before);
+  lmap.addLayer({id:"dong-line",type:"line",source:"dong",minzoom:11,paint:{"line-color":"#8a6d3b","line-opacity":0.3,"line-width":0.6}}, before);
+  lmap.addLayer({id:"dong-sel",type:"line",source:"dong",filter:["==",["get","id"],""],paint:{"line-color":"#063687","line-width":3}}, before); }
+function addDist(){ if (lmap.getSource("district")) return; var before=firstSymbolId();
+  lmap.addSource("district",{type:"geojson",data:LDATA.district,promoteId:"id",tolerance:1,buffer:32});
+  lmap.addLayer({id:"dist-fill",type:"fill",source:"district",paint:{"fill-color":stepExpr(distExpr(),RAMP_DIST,distBreaks()),"fill-opacity":0.6,"fill-antialias":false}}, before);
+  lmap.addLayer({id:"dist-line",type:"line",source:"district",paint:{"line-color":"#ffffff","line-width":["interpolate",["linear"],["zoom"],6,0.4,12,1.6]}}, before);
+  lmap.addLayer({id:"dist-sel",type:"line",source:"district",filter:["==",["get","id"],""],paint:{"line-color":"#063687","line-width":3}}, before); }
+function addUniv(){ if (lmap.getSource("univ")) return;
+  lmap.addSource("univ",{type:"geojson",data:LDATA.univ});
+  lmap.addLayer({id:"univ-c",type:"circle",source:"univ",paint:{"circle-color":"#12936f","circle-opacity":0.9,"circle-stroke-color":"#fff","circle-stroke-width":1.5,
+    "circle-radius":["interpolate",["linear"],["zoom"],5,["interpolate",["linear"],["sqrt",["get","s"]],17,3,84,9],10,["interpolate",["linear"],["sqrt",["get","s"]],17,6,84,17],15,["interpolate",["linear"],["sqrt",["get","s"]],17,9,84,26]]}});
+  lmap.addLayer({id:"univ-l",type:"symbol",source:"univ",minzoom:10,layout:{"text-field":["get","en"],"text-font":["Noto Sans Regular"],"text-size":11,"text-offset":[0,1.3],"text-anchor":"top","text-max-width":9,"text-optional":true},paint:{"text-color":"#0b6b51","text-halo-color":"#fff","text-halo-width":1.4}}); }
+function addZone(){ if (lmap.getSource("zone")) return;
+  lmap.addSource("zone",{type:"geojson",data:LDATA.zones});
+  var r=["interpolate",["linear"],["sqrt",["get","f"]],0,4,40,10,150,24];
+  lmap.addLayer({id:"zone-c",type:"circle",source:"zone",paint:{"circle-color":"#d9822b","circle-opacity":["case",["==",["get","apx"],1],0.14,0.3],
+    "circle-stroke-color":"#b85e00","circle-stroke-width":1.6,"circle-stroke-opacity":["case",["==",["get","apx"],1],0.35,0.9],
+    "circle-radius":["interpolate",["linear"],["zoom"],5,["*",0.5,r],9,r,14,["*",2.2,r]]}});
+  lmap.addLayer({id:"zone-l",type:"symbol",source:"zone",minzoom:10,layout:{"text-field":["get","n"],"text-font":["Noto Sans Regular"],"text-size":11,"text-optional":true},paint:{"text-color":"#8a4500","text-halo-color":"#fff","text-halo-width":1.4}}); }
+function addGap(){ if (lmap.getSource("gap")) return;
+  var shops=[].concat(DATA.shops||[],DATA.cis||[]).map(function(p){return {type:"Feature",properties:{},geometry:{type:"Point",coordinates:[p.lon,p.lat]}};});
+  lmap.addSource("cover",{type:"geojson",data:{type:"FeatureCollection",features:shops}});
+  lmap.addLayer({id:"cover-c",type:"circle",source:"cover",paint:{"circle-radius":shopRadius(),"circle-color":"#063687","circle-opacity":0.07,"circle-stroke-color":"#063687","circle-stroke-opacity":0.25,"circle-stroke-width":1,"circle-pitch-alignment":"map"}}, firstSymbolId());
+  lmap.addSource("gap",{type:"geojson",data:LDATA.gap});
+  lmap.addLayer({id:"gap-c",type:"circle",source:"gap",paint:{"circle-color":["case",["==",["get","pri"],1],"#d6336c","#ffffff"],"circle-stroke-color":"#d6336c","circle-stroke-width":["case",["==",["get","pri"],1],2,2.2],
+    "circle-radius":["interpolate",["linear"],["zoom"],5,["case",["==",["get","pri"],1],4.5,3],10,["case",["==",["get","pri"],1],9,6],15,["case",["==",["get","pri"],1],13,9]]}}); }
+var ADDERS = {dong:["dong",addDong,["dong-fill","dong-line","dong-sel"]], dist:["district",addDist,["dist-fill","dist-line","dist-sel"]], univ:["univ",addUniv,["univ-c","univ-l"]], zone:["zones",addZone,["zone-c","zone-l"]], gap:["gap",addGap,["cover-c","gap-c"]]};
+function applyLayer(k){ var a=ADDERS[k], on=LYR[k].on, row=document.getElementById("tg-"+k).closest(".lrow");
+  var op=document.getElementById("op-"+k); if (op) op.classList.toggle("on", on);
+  if (!on){ a[2].forEach(function(id){ setVis(id,false); }); updLegend(); return; }
+  row.classList.add("loading");
+  loadData(a[0]).then(function(){ row.classList.remove("loading"); if (!LYR[k].on) return;
+    var go=function(){ a[1](); a[2].forEach(function(id){ setVis(id,true); }); restyle(k); updLegend(); };
+    if (lmap.isStyleLoaded()) go(); else lmap.once("idle", go);
+  }).catch(function(e){ row.classList.remove("loading"); LYR[k].on=false; document.getElementById("tg-"+k).checked=false; alert("Could not load this layer. Check your connection and try again."); });
+}
+function restyle(k){
+  if (k==="dong" && lmap.getLayer("dong-fill")) lmap.setPaintProperty("dong-fill","fill-color",stepExpr(["to-number",["get",LYR.dong.metric],0],RAMP_DONG,DONG_BREAKS[LYR.dong.metric]));
+  if (k==="dist" && lmap.getLayer("dist-fill")) { LYR.dist.br=distBreaks(); lmap.setPaintProperty("dist-fill","fill-color",stepExpr(distExpr(),RAMP_DIST,LYR.dist.br)); }
+}
+function cfmt(v){ v=+v; if (v>=1000) return (v%1000===0? (v/1000) : (v/1000).toFixed(1))+"k"; return (v<10 && v%1) ? v.toFixed(1) : String(Math.round(v)); }
+function rampHtml(title, ramp, br, unit){ var lb=[0].concat(br); return '<div class="lg"><div class="lgt">'+esc(title)+'</div><div class="ramp2">'+ramp.map(function(c,i){ return '<div><i style="background:'+c+'"></i><span>'+cfmt(lb[i])+(i===ramp.length-1?"+":"")+(unit&&i===ramp.length-1?unit:"")+'</span></div>'; }).join("")+'</div></div>'; }
+function updLegend(){ var h="";
+  if (LYR.dong.on && lmap.getLayer("dong-fill")) h+=rampHtml(DONG_LABEL[LYR.dong.metric], RAMP_DONG, DONG_BREAKS[LYR.dong.metric], LYR.dong.metric==="fs"?"%":"");
+  if (LYR.dist.on && lmap.getLayer("dist-fill")) h+=rampHtml(NAT_LABEL[LYR.dist.nat]+({n:" (total)",d:" per km²",s:LYR.dist.nat==="t"?" % of pop.":" % of foreigners"})[LYR.dist.metric], RAMP_DIST, LYR.dist.br||distBreaks(), LYR.dist.metric==="s"?"%":"");
+  var pts="";
+  if (LYR.univ.on) pts+='<div class="pt"><i style="background:#12936f"></i>University (size = foreign students)</div>';
+  if (LYR.zone.on) pts+='<div class="pt"><i style="background:rgba(217,130,43,.35);border:1.5px solid #b85e00"></i>Industrial zone (size = firms; faint = approx. spot)</div>';
+  if (LYR.gap.on) pts+='<div class="pt"><i style="background:#d6336c"></i>Priority gap</div><div class="pt"><i style="background:#fff;border:2px solid #d6336c"></i>Other gap · blue haze = 2 km around shops</div>';
+  if (pts) h+='<div class="lg">'+pts+'</div>';
+  var el=document.getElementById("legend"); el.innerHTML=h; el.classList.toggle("on", !!h); }
+function toggleLP(on){ document.getElementById("lp").classList.toggle("open",on); document.getElementById("lp").setAttribute("aria-hidden",on?"false":"true"); document.body.classList.toggle("lp-open",on); if(on){ closeSheet(); toggleStats(false); } }
+document.getElementById("layersBtn").onclick=function(){ toggleLP(!document.getElementById("lp").classList.contains("open")); };
+document.getElementById("lpClose").onclick=function(){ toggleLP(false); };
+["dong","dist","univ","zone","gap"].forEach(function(k){ document.getElementById("tg-"+k).onchange=function(e){ LYR[k].on=e.target.checked;
+  if (LYR[k].on && k==="dong" && LYR.dist.on){ LYR.dist.on=false; document.getElementById("tg-dist").checked=false; applyLayer("dist"); }
+  if (LYR[k].on && k==="dist" && LYR.dong.on){ LYR.dong.on=false; document.getElementById("tg-dong").checked=false; applyLayer("dong"); }
+  applyLayer(k); }; });
+function segInit(id, fn){ var s=document.getElementById(id); Array.prototype.forEach.call(s.querySelectorAll("button"), function(b){ b.onclick=function(){ Array.prototype.forEach.call(s.querySelectorAll("button"),function(x){x.classList.toggle("on",x===b)}); fn(b.getAttribute("data-v")); }; }); }
+segInit("seg-dong", function(v){ LYR.dong.metric=v; restyle("dong"); updLegend(); });
+segInit("seg-dist", function(v){ LYR.dist.metric=v; restyle("dist"); updLegend(); });
+document.getElementById("sel-nat").onchange=function(e){ LYR.dist.nat=e.target.value; restyle("dist"); updLegend(); };
+lmap.on("style.load", function(){ ["dong","dist","univ","zone","gap"].forEach(function(k){ if (LYR[k].on && LDATA[ADDERS[k][0]]) { ADDERS[k][1](); restyle(k); } }); });
+/* ---- tap sheets for layer features ---- */
+function hav(a,b,c,d){ var R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,s=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)*Math.sin(y/2); return 2*R*Math.asin(Math.sqrt(s)); }
+function nearestHtml(lat, lon){ var all=[].concat(DATA.shops||[],DATA.cis||[]).map(function(p){ return {p:p,d:hav(lat,lon,p.lat,p.lon)}; }).sort(function(a,b){return a.d-b.d});
+  var n2h=all.filter(function(x){return x.d<=2&&x.p.t!=="cis"}).length, n2c=all.filter(function(x){return x.d<=2&&x.p.t==="cis"}).length;
+  return '<div class="sec">Nearest shops <em>(from the area centre)</em></div><div style="font-size:13px;color:#4a5466;margin-bottom:4px">Within 2 km: <b>'+n2h+'</b> halal · <b>'+n2c+'</b> Russian/Uzbek</div><table>'+all.slice(0,5).map(function(x){ return '<tr class="ns" data-id="'+esc(x.p.id)+'"><td><span style="display:inline-block;width:9px;height:9px;border-radius:'+(x.p.t==="cis"?"2px":"50%")+';background:'+(x.p.t==="cis"?"#7b2cbf":"#063687")+';margin-right:6px"></span>'+esc(x.p.name)+'</td><td>'+fmt(x.d,1)+' km</td></tr>'; }).join("")+'</table>'; }
+function topHtml(s, label){ if (!s) return ""; var rows=s.split("|").map(function(x){ var i=x.lastIndexOf(":"); return [x.slice(0,i), +x.slice(i+1)]; }); var mx=rows.length?rows[0][1]:1;
+  return '<div class="sec">'+label+'</div><table>'+rows.map(function(r){ return '<tr><td>'+esc(r[0])+'<div class="bar"><i style="width:'+Math.round(100*r[1]/mx)+'%"></i></div></td><td>'+fmt(r[1],0)+'</td></tr>'; }).join("")+'</table>'; }
+function rowsHtml(list){ return '<table>'+list.filter(function(r){return r[1]!=null&&r[1]!==""}).map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+(typeof r[1]==="number"?fmt(r[1],r[2]):esc(r[1]))+'</td></tr>'; }).join("")+'</table>'; }
+var fxSel=null;
+function clearFactorSel(){ fxSel=null; if (lmap.getLayer("dong-sel")) lmap.setFilter("dong-sel",["==",["get","id"],""]); if (lmap.getLayer("dist-sel")) lmap.setFilter("dist-sel",["==",["get","id"],""]); }
+function openInfo(html, lngLat){
+  setSel(null);
+  document.getElementById("sc").innerHTML='<div class="fx">'+html+'</div>';
+  var sh=document.getElementById("sheet"); sh.className="open"; sh.scrollTop=0; document.body.classList.add("sheet-open");
+  document.getElementById("fabs").style.bottom="calc("+Math.min(sh.offsetHeight, window.innerHeight*0.64)+"px + 14px)";
+  Array.prototype.forEach.call(document.querySelectorAll("#sc tr.ns"), function(tr){ tr.style.cursor="pointer"; tr.onclick=function(){ var id=tr.getAttribute("data-id"); var p=[].concat(DATA.shops||[],DATA.cis||[]).filter(function(x){return String(x.id)===id})[0]; if(p) goTo(p); }; });
+  if (lngLat){ var pt=lmap.project(lngLat), sTop=window.innerHeight-Math.min(sh.offsetHeight, window.innerHeight*0.64), bTop=205, tgt=(bTop+sTop)/2;
+    if (pt.y > sTop-30 || pt.y < bTop+10) lmap.panBy([0, pt.y-tgt], {duration:300}); }
+}
+function dname(d){ return (d.pc && String(d.n).indexOf(d.pc)!==0 ? d.pc+' ' : '')+d.n; }
+function districtTop(did){ var f=LDATA.district && LDATA.district.features.filter(function(x){return x.properties.id===did})[0]; return f ? f.properties : null; }
+function dongSheet(p, ll){
+  if (lmap.getLayer("dong-sel")) lmap.setFilter("dong-sel",["==",["get","id"],p.id]);
+  var lat=p.cy||ll.lat, lon=p.cx||ll.lng;
+  var render=function(){ var d=districtTop(p.did);
+    openInfo('<span class="badge2">NEIGHBORHOOD · DONG</span><h2>'+esc(p.n)+'</h2><div class="sub">'+esc(p.g)+' · '+esc(p.sd)+'</div>'+
+      '<div class="kp"><div><b>'+fmt(p.f,0)+'</b><span>foreign residents</span></div><div><b>'+fmt(p.fd)+'</b><span>per km²</span></div><div><b>'+fmt(p.fs)+'%</b><span>of population</span></div></div>'+
+      '<div class="sec">Who they are <em>(MOIS 2025-11)</em></div>'+rowsHtml([["Foreign workers",+p.w],["Marriage migrants",+p.mm],["International students",+p.st],["Overseas Koreans (compatriots, F-4 etc.)",+p.c],["Other foreigners",+p.o],["Naturalized Koreans",+p.nt],["Children of foreign residents",+p.ch],["Non-Korean nationals (subtotal)",+p.k]])+
+      '<div class="sec">Registered foreigners <em>(MOJ 2026-09)</em></div>'+rowsHtml([["Registered total",p.r==null?null:+p.r],["Aged 20–39",p.r2039==null?null:+p.r2039],["Registered per km²",p.rd==null?null:+p.rd]])+
+      (d ? topHtml(d.top, 'Top nationalities in '+esc(dname(d))+' <em>— district-level, not this dong</em>') + '<div style="font-size:12.5px;color:#4a5466">CIS share of the district\'s foreigners: <b>'+fmt(p.dc)+'%</b></div>' : (p.dc!=null?'<div class="sec">District context</div><div style="font-size:13px">CIS share of the district\'s foreigners: <b>'+fmt(p.dc)+'%</b> (district-level)</div>':''))+
+      nearestHtml(lat, lon)+
+      rowsHtml([["Population 2024 (SGIS)",+p.p],["Area",(+p.a).toFixed(2)+" km²"]])+
+      '<div class="src">Sources: Ministry of the Interior and Safety foreign-resident status (reference 2025-11-01); Ministry of Justice monthly statistics (2026-09-30); Statistics Korea SGIS population 2024 and boundaries (2025-06-30). Nationality is not published per dong.</div>', [lon,lat]); };
+  render(); if (!LDATA.district) loadData("district").then(render).catch(function(){});
+}
+function distSheet(p, ll){
+  if (lmap.getLayer("dist-sel")) lmap.setFilter("dist-sel",["==",["get","id"],p.id]);
+  openInfo('<span class="badge2 d">DISTRICT · SI/GUN/GU</span><h2>'+esc(dname(p))+'</h2><div class="sub">'+esc(p.sdf||p.sd)+'</div>'+
+    '<div class="kp"><div><b>'+fmt(p.t,0)+'</b><span>foreigners</span></div><div><b>'+fmt(p.d)+'</b><span>per km²</span></div><div><b>'+fmt(p.s)+'%</b><span>of population</span></div></div>'+
+    '<div class="sec">Selected nationalities <em>(MOJ 2026-09)</em></div>'+rowsHtml([["CIS total ("+fmt(p.cp)+"% of foreigners)",+p.cis],["Uzbekistan",+p.uz],["Kazakhstan",+p.kz],["Russia (incl. Koryo-saram)",+p.ru],["Kyrgyzstan",+p.kg],["Tajikistan",+p.tj],["Korean-Chinese",+p.kc],["Vietnam",+p.vn],["Nepal",+p.np],["Indonesia",+p.id_],["Pakistan",+p.pk],["Bangladesh",+p.bd],["Muslim-majority countries (all)",+p.mus],["Muslim-majority excl. Central Asia",+p.mx]])+
+    topHtml(p.top,"Top 10 nationalities")+
+    rowsHtml([["Registered only (excl. residence-reported)",+p.r],["MOIS 2025-11 total (incl. naturalized, children)",+p.m25],["Population 2024",+p.p],["Area",(+p.a).toFixed(1)+" km²"]])+
+    (p.cy?nearestHtml(+p.cy,+p.cx):'')+
+    '<div class="src">Source: Ministry of Justice monthly immigration statistics, registered + residence-reported foreigners by nationality, 2026-09-30. Population and boundaries: Statistics Korea SGIS 2024 / 2025-06-30.</div>', ll);
+}
+function univSheet(p, ll){
+  openInfo('<span class="badge2 g">UNIVERSITY</span><h2>'+esc(p.n)+'</h2><div class="sub">'+esc(p.en)+(p.cp?' · '+esc(p.cp):'')+'<br>'+esc(p.city)+'</div>'+
+    '<div class="kp"><div><b>'+fmt(p.s,0)+'</b><span>foreign students</span></div><div><b>'+fmt(p.cis,0)+'</b><span>CIS students</span></div><div><b>'+fmt(p.mus,0)+'</b><span>from Muslim-majority countries</span></div></div>'+
+    rowsHtml([["Uzbekistan",+p.uz],["Kazakhstan",+p.kz],["Kyrgyzstan",+p.kg],["Tajikistan",+p.tj],["Russia",+p.ru],["Degree students",p.deg==null?null:+p.deg],["Language trainees",p.lang==null?null:+p.lang]])+
+    topHtml(p.top,"Top nationalities")+nearestHtml(ll.lat, ll.lng)+
+    '<div class="src">Source: Ministry of Education / KEDI international students by school and nationality, reference '+esc(p.yr||"2025-04-01")+'. Location: '+esc(p.gp)+'.</div>', ll);
+}
+function zoneSheet(p, ll){
+  openInfo('<span class="badge2 z">INDUSTRIAL ZONE</span><h2>'+esc(p.n)+'</h2><div class="sub">'+esc(p.ty)+' · '+esc(p.loc)+(p.st?' · '+esc(p.st):'')+'</div>'+
+    (p.apx?'<div class="warn"><b>Approximate location.</b> The exact site was not found, so the circle sits at the centre of the host district.</div>':'')+
+    (p.sub?'<div class="warn info">Part of a larger complex; its figures are already included in the parent zone.</div>':'')+
+    '<div class="kp"><div><b>'+fmt(p.f,0)+'</b><span>registered firms</span></div><div><b>'+fmt(p.fo,0)+'</b><span>operating firms</span></div><div><b>'+(p.ar?fmt(p.ar/1000,1):"–")+'</b><span>km² designated</span></div></div>'+
+    rowsHtml([["Lots sold",p.sold==null?null:fmt(p.sold,1)+"%"]])+
+    '<div class="sec">Host district '+esc(p.hd)+' <em>— district-wide, not this zone</em></div>'+rowsHtml([["Foreigners (2026-09)",p.ht==null?null:+p.ht],["CIS total",p.hcis==null?null:+p.hcis],["Uzbekistan",p.huz==null?null:+p.huz],["Kazakhstan",p.hkz==null?null:+p.hkz],["Muslim-majority countries",p.hmus==null?null:+p.hmus],["Work visas E-9/E-7/E-8/H-2",p.wk==null?null:+p.wk],["E-9 non-professional",p.e9==null?null:+p.e9],["H-2 working visit",p.h2==null?null:+p.h2]])+
+    nearestHtml(ll.lat, ll.lng)+
+    '<div class="src">Source: KICOX national industrial complex statistics '+esc(p.yr)+'; host district figures from Ministry of Justice 2026-09-30. Employment and foreign workers per complex are not published.</div>', ll);
+}
+function gapSheet(p, ll){
+  openInfo('<span class="badge2 p">'+(p.pri?'PRIORITY ':'')+'STORE GAP</span><h2>'+esc(p.n)+'</h2><div class="sub">'+esc(p.g)+' · '+esc(p.sd)+'</div>'+
+    '<div class="kp"><div><b>'+fmt(p.f,0)+'</b><span>foreign residents</span></div><div><b>'+fmt(p.fd)+'</b><span>per km²</span></div><div><b>'+fmt(p.nk,1)+' km</b><span>to nearest shop</span></div></div>'+
+    (p.cav?'<div class="warn">Large rural area (over 15 km²): the dot is the area centre and may be far from where people live. Check the map before deciding.</div>':'')+
+    rowsHtml([["Share of population",p.fs==null?null:fmt(p.fs)+"%"],["Foreign workers",+p.w],["International students",+p.st],["Overseas Koreans",+p.c],["Registered (MOJ 2026-09)",p.r==null?null:+p.r],["Nearest shop",(p.nname||"")+" ("+(p.nkind==="cis"?"Russian/Uzbek":"halal")+")"]])+
+    '<div class="sec">District '+esc(p.pd)+' <em>— district-level</em></div>'+rowsHtml([["All foreigners",+p.ptot],["CIS total",+p.pcis],["Uzbekistan",+p.puz],["Kazakhstan",+p.pkz],["Russia (incl. Koryo-saram)",+p.pru],["Muslim-majority excl. Central Asia",+p.pmx]])+
+    nearestHtml(ll.lat, ll.lng)+
+    '<div class="src">Gap rule: 1,500+ foreign residents (MOIS 2025-11) and no halal or Russian/Uzbek shop on this map within 2 km. Priority: the district has 4,000+ CIS and Muslim-country residents making up 15%+ of its foreigners (MOJ 2026-09).</div>', ll);
+}
+var FX_ORDER=[["gap-c",gapSheet],["univ-c",univSheet],["zone-c",zoneSheet],["dong-fill",dongSheet],["dist-fill",distSheet]];
+function factorClick(e){
+  var layers=FX_ORDER.map(function(x){return x[0]}).filter(function(id){ return lmap.getLayer(id) && lmap.getLayoutProperty(id,"visibility")!=="none"; });
+  if (!layers.length) return false;
+  var bb=[[e.point.x-8,e.point.y-8],[e.point.x+8,e.point.y+8]];
+  for (var i=0;i<FX_ORDER.length;i++){ var id=FX_ORDER[i][0]; if (layers.indexOf(id)<0) continue;
+    var fs=lmap.queryRenderedFeatures(id.indexOf("fill")>0?e.point:bb,{layers:[id]});
+    if (fs.length){ var f=fs[0], ll=f.geometry.type==="Point"?{lng:f.geometry.coordinates[0],lat:f.geometry.coordinates[1]}:e.lngLat; FX_ORDER[i][1](f.properties, ll); return true; } }
+  return false;
+}
+window.__LYR=LYR;
+buildChips(); render(true);
+window.__map = lmap;
+</script></body></html>

@@ -1,0 +1,72 @@
+{
+ "_comment": "Official statistics behind the /v2/ research layers. snapshot_date = reference date of the data currently in v2/data/. The monthly watcher only checks each publisher for a newer release; it never changes v2/data/ automatically (see automation/README.md).",
+ "sources": [
+  {
+   "id": "moj_district",
+   "name": "Foreigners by nationality per district (Ministry of Justice)",
+   "snapshot_date": "2026-09-30",
+   "used_by": "v2 layers: nationality by district, industrial-zone host districts, store gaps",
+   "watch": {
+    "url": "https://www.immigration.go.kr/bbs/immigration/227/artclList.do",
+    "pattern": "지역별\\s*외국인\\s*\\(등록\\+거소\\)\\s*현황\\s*\\((\\d{4})년\\s*(\\d{1,2})월말",
+    "kind": "year_month_end"
+   }
+  },
+  {
+   "id": "moj_dong",
+   "name": "Registered foreigners per neighbourhood (Ministry of Justice)",
+   "snapshot_date": "2026-09-30",
+   "used_by": "v2 layer: neighbourhood density (registered count)",
+   "watch": {
+    "url": "https://www.immigration.go.kr/bbs/immigration/227/artclList.do",
+    "pattern": "등록외국인\\s*지역별\\s*현황\\s*\\((\\d{4})년\\s*(\\d{1,2})월말",
+    "kind": "year_month_end"
+   }
+  },
+  {
+   "id": "mois",
+   "name": "Foreign residents per neighbourhood (Ministry of Interior census)",
+   "snapshot_date": "2025-11-01",
+   "used_by": "v2 layer: neighbourhood density (main figure)",
+   "watch": {
+    "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardList.do?bbsId=BBSMSTR_000000000014",
+    "pattern": "외국인주민\\s*현황[^(]{0,20}\\(\\s*(?:&#0?39;|'|’)?(\\d{2})\\.\\s*(\\d{1,2})\\.\\s*(\\d{1,2})",
+    "kind": "yy_m_d"
+   }
+  },
+  {
+   "id": "univ",
+   "name": "International students per university (MOE / KEDI)",
+   "snapshot_date": "2025-04-01",
+   "used_by": "v2 layer: universities",
+   "watch": {
+    "url": "https://www.data.go.kr/data/15050054/fileData.do",
+    "pattern": "<title>[^<]*_(\\d{8})\\s*\\|",
+    "kind": "yyyymmdd"
+   }
+  },
+  {
+   "id": "zones",
+   "name": "Industrial complexes (KICOX)",
+   "snapshot_date": "2026-06-30",
+   "used_by": "v2 layer: industrial zones",
+   "watch": {
+    "url": "https://www.kicox.or.kr/boardList/1110",
+    "pattern": "현황통계[^(<]{0,20}\\((\\d{2})\\.\\s*(\\d)\\s*분기\\)",
+    "kind": "yy_quarter"
+   },
+   "snapshot_label": "Q2 2026"
+  },
+  {
+   "id": "boundaries",
+   "name": "Neighbourhood boundaries and population (SGIS)",
+   "snapshot_date": "2025-06-30",
+   "used_by": "v2 layers: neighbourhood polygons and shares",
+   "watch": {
+    "url": "https://www.data.go.kr/data/15129688/fileData.do",
+    "pattern": "<title>[^<]*_(\\d{8})\\s*\\|",
+    "kind": "yyyymmdd"
+   }
+  }
+ ]
+}
