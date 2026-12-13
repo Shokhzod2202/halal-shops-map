@@ -64,7 +64,7 @@ jobs:
 
   publish:
     needs: crawl
-    if: always()
+    if: ${{ !cancelled() }}   # runs even if a crawl failed (keeps last good data), but not when the run is cancelled
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     permissions:
@@ -168,7 +168,7 @@ jobs:
 
   report:
     needs: [crawl, publish]
-    if: always() && (github.event_name == 'schedule' || !inputs.dry_run)
+    if: ${{ !cancelled() && (github.event_name == 'schedule' || !inputs.dry_run) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
