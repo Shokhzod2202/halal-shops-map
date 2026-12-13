@@ -225,6 +225,11 @@ def main():
                 if o.get("newer_available"): e.update(note="newer official release: " + fmt_date(o["newer_available"]) + ", map still uses this snapshot")
                 srcs.append(e)
         return data, {"updated": fmt_date(upd), "updated_iso": upd, "sources": srcs}
+    # research-layer snapshots (v2/data): never written here, but must exist and be valid JSON
+    for f in CFG.get("layer_data_files", []):
+        fp = os.path.join(ROOT, "v2", "data", f)
+        try: json.load(open(fp, encoding="utf-8"))
+        except Exception as e: print("BUILD ERROR: layer snapshot missing or invalid:", f, e); sys.exit(2)
     try:
         for p, tpl, out in (("main", "main.html", "index.html"), ("v2", "v2.html", os.path.join("v2", "index.html"))):
             data, meta = page(p)

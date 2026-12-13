@@ -68,4 +68,8 @@ The layer files are fixed snapshots built on our own machine from official downl
 | Industrial zones | KICOX 전국산업단지 현황통계 (kicox.or.kr boardList/1110) | 2026 Q2 | xlsx attachment, anonymous |
 | Boundaries / population | SGIS via data.go.kr 15129688 | 2025-06-30 | zip download, anonymous |
 
+**Store gaps** (`v2/data/gap.json`, `v2/data/gap_area.json`) are also fixed snapshots. They were computed on our own machine against the 14 Dec 2026 shop list, using the WorldPop 100 m grid, OSM and SGIS polygons (see factors/README section 9 on the build machine). The weekly run refreshes the shop pins but does not recompute the gaps; those raw inputs are hundreds of MB and are not in this repo.
+
+Every build checks that each file listed in `config.json -> layer_data_files` exists and parses, and the smoke test checks that /v2/ can load them. The automation never writes `v2/data/`. When other v2 features change `v2/index.html` by hand, apply the same change to `automation/templates/v2.html`, or the next weekly rebuild will undo it.
+
 No API keys are needed for anything that currently runs.

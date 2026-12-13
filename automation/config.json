@@ -212,5 +212,14 @@
     }
   },
   "timezone_label": "KST",
-  "pause_publishing": false
+  "pause_publishing": false,
+  "layer_data_files": [
+    "dong.json",
+    "district.json",
+    "gap.json",
+    "gap_area.json",
+    "univ.json",
+    "zones.json"
+  ],
+  "_layer_data_note": "v2/data/* are hand-built research snapshots (last known good). The automation never writes them; every build checks they exist and parse, and the smoke test checks /v2/ can load them."
 }
