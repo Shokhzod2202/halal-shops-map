@@ -15,13 +15,15 @@
  "pages": {
   "main": {
    "shops": 114,
-   "restaurants": 0,
-   "cis": 56
+   "restaurants": 392,
+   "cis": 56,
+   "code_sha256": "f3fd55529199b34ae4d8ae331986806b893241b4d64d9817773fc7c4c8c8bee5"
   },
   "v2": {
    "shops": 114,
    "restaurants": 392,
-   "cis": 56
+   "cis": 56,
+   "code_sha256": "6b9d3385b6ab2606cbec869cafe2b919e58bc22d831729cb0c83aadd7af79d91"
   }
  },
  "last_run": "2026-12-14T06:48:47+09:00",

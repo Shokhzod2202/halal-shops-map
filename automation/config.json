@@ -1,9 +1,9 @@
 {
-  "_comment": "Central settings for the automatic updater. pages.main / pages.v2: switch restaurants and research layers on or off per page (main stays shops-only until approved). pause_publishing: true = workflows still run and test, but never publish.",
+  "_comment": "Central settings for the automatic updater. pages.main / pages.v2: switch restaurants and research layers on or off per page (2026-12-14 07:35 KST: the owner approved promoting /v2/ to the main page, so main = v2 template with restaurants + layers; the previous main page is kept at /v1b/). pause_publishing: true = workflows still run and test, but never publish.",
   "pages": {
     "main": {
-      "restaurants": false,
-      "layers": false
+      "restaurants": true,
+      "layers": true
     },
     "v2": {
       "restaurants": true,

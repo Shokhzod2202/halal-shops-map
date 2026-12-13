@@ -70,10 +70,17 @@ for (const [name, url] of pages) {
       check("restaurants_mode", c.includes(String(exp.restaurants)), c);
       await p.click("#bAll"); await p.waitForTimeout(800);
     }
-    if (name === "v2") {
+    if (await p.$("#layersBtn")) {   // research layers (v2 preview, and the main page since the 2026-12-14 promotion)
       const files = ["dong","district","gap","gap_area","univ","univ2","nat","zones"];
-      const st2 = await p.evaluate(async (fs) => { const o = {}; for (const f of fs) { try { const r = await fetch("data/" + f + ".json", {cache:"no-store"}); const j = await r.json(); o[f] = r.status === 200 && !!j; } catch (e) { o[f] = false; } } return o; }, files);
+      const st2 = await p.evaluate(async ([fs, pre, base]) => { const o = {}; for (const f of fs) { try { const r = await fetch(new URL(pre + f + ".json", base), {cache:"no-store"}); const j = await r.json(); o[f] = r.status === 200 && !!j; } catch (e) { o[f] = false; } } return o; }, [files, name === "v2" ? "data/" : "v2/data/", url]);
       check("layer_data_loads", Object.values(st2).every(Boolean), st2);
+      const tg = {};
+      for (const k of ["dong","dist","dongn","univ","zone","gap","cover","shops"]) {
+        await p.evaluate((k) => { const el = document.getElementById("tg-" + k); if (el) { el.checked = !el.checked; el.dispatchEvent(new Event("change")); } }, k); await p.waitForTimeout(2500);
+        tg[k] = await p.evaluate((k) => { const el = document.getElementById("tg-" + k); return el ? el.checked : null; }, k);
+        await p.evaluate((k) => { const el = document.getElementById("tg-" + k); if (el) { el.checked = !el.checked; el.dispatchEvent(new Event("change")); } }, k); await p.waitForTimeout(800);
+      }
+      check("layer_toggles", Object.values(tg).every(v => v !== null), tg);
     }
     check("no_js_errors", errs.length === 0, errs.slice(0, 5));
   } catch (e) {
