@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14T06:37:12+09:00",
+ "checked": "2026-12-14T07:06:55+09:00",
  "note": "Written by automation/official_watch.py. Layer data in v2/data/ is a fixed snapshot; this file only records whether newer official releases exist.",
  "sources": [
   {
@@ -8,14 +8,15 @@
    "snapshot_date": "2026-09-30",
    "used_by": "v2 layers: nationality by district, industrial-zone host districts, store gaps",
    "url": "https://www.immigration.go.kr/bbs/immigration/227/artclList.do",
-   "checked": "2026-12-14T06:37:12+09:00",
+   "checked": "2026-12-14T07:06:55+09:00",
    "ok": true,
    "latest_release": "2026-09-30",
    "error": null,
-   "last_ok": "2026-12-14T06:37:12+09:00",
+   "last_ok": "2026-12-14T07:06:55+09:00",
    "newer_available": null,
    "consecutive_failures": 0,
-   "snapshot_label": null
+   "snapshot_label": null,
+   "ci_ok_ever": true
   },
   {
    "id": "moj_dong",
@@ -23,14 +24,15 @@
    "snapshot_date": "2026-09-30",
    "used_by": "v2 layer: neighbourhood density (registered count)",
    "url": "https://www.immigration.go.kr/bbs/immigration/227/artclList.do",
-   "checked": "2026-12-14T06:37:12+09:00",
+   "checked": "2026-12-14T07:06:55+09:00",
    "ok": true,
    "latest_release": "2026-09-30",
    "error": null,
-   "last_ok": "2026-12-14T06:37:12+09:00",
+   "last_ok": "2026-12-14T07:06:55+09:00",
    "newer_available": null,
    "consecutive_failures": 0,
-   "snapshot_label": null
+   "snapshot_label": null,
+   "ci_ok_ever": true
   },
   {
    "id": "mois",
@@ -38,14 +40,15 @@
    "snapshot_date": "2025-11-01",
    "used_by": "v2 layer: neighbourhood density (main figure)",
    "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardList.do?bbsId=BBSMSTR_000000000014",
-   "checked": "2026-12-14T06:37:12+09:00",
+   "checked": "2026-12-14T07:06:55+09:00",
    "ok": true,
    "latest_release": "2025-11-01",
    "error": null,
-   "last_ok": "2026-12-14T06:37:12+09:00",
+   "last_ok": "2026-12-14T07:06:55+09:00",
    "newer_available": null,
    "consecutive_failures": 0,
-   "snapshot_label": null
+   "snapshot_label": null,
+   "ci_ok_ever": true
   },
   {
    "id": "univ",
@@ -53,14 +56,15 @@
    "snapshot_date": "2025-04-01",
    "used_by": "v2 layer: universities",
    "url": "https://www.data.go.kr/data/15050054/fileData.do",
-   "checked": "2026-12-14T06:37:12+09:00",
+   "checked": "2026-12-14T07:06:55+09:00",
    "ok": true,
    "latest_release": "2025-04-01",
    "error": null,
-   "last_ok": "2026-12-14T06:37:12+09:00",
+   "last_ok": "2026-12-14T07:06:55+09:00",
    "newer_available": null,
    "consecutive_failures": 0,
-   "snapshot_label": null
+   "snapshot_label": null,
+   "ci_ok_ever": true
   },
   {
    "id": "zones",
@@ -68,14 +72,15 @@
    "snapshot_date": "2026-06-30",
    "used_by": "v2 layer: industrial zones",
    "url": "https://www.kicox.or.kr/boardList/1110",
-   "checked": "2026-12-14T06:37:12+09:00",
+   "checked": "2026-12-14T07:06:55+09:00",
    "ok": true,
    "error": null,
    "consecutive_failures": 0,
    "latest_release": "2026-06-30",
-   "last_ok": "2026-12-14T06:37:12+09:00",
+   "last_ok": "2026-12-14T07:06:55+09:00",
    "newer_available": null,
-   "snapshot_label": "Q2 2026"
+   "snapshot_label": "Q2 2026",
+   "ci_ok_ever": true
   },
   {
    "id": "boundaries",
@@ -83,14 +88,15 @@
    "snapshot_date": "2025-06-30",
    "used_by": "v2 layers: neighbourhood polygons and shares",
    "url": "https://www.data.go.kr/data/15129688/fileData.do",
-   "checked": "2026-12-14T06:37:12+09:00",
+   "checked": "2026-12-14T07:06:55+09:00",
    "ok": true,
    "latest_release": "2025-06-30",
    "error": null,
-   "last_ok": "2026-12-14T06:37:12+09:00",
+   "last_ok": "2026-12-14T07:06:55+09:00",
    "newer_available": null,
    "consecutive_failures": 0,
-   "snapshot_label": null
+   "snapshot_label": null,
+   "ci_ok_ever": true
   }
  ]
 }
