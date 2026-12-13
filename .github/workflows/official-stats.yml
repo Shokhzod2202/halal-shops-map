@@ -21,7 +21,7 @@ env:
 jobs:
   watch:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 20
     permissions:
       contents: write
       actions: write
@@ -33,7 +33,7 @@ jobs:
       - name: Check each publisher for newer releases (each source independent)
         id: w
         run: |
-          python3 automation/official_watch.py
+          python3 -u automation/official_watch.py
           echo "failed=$(cat snapshots/.official_failed)" >> "$GITHUB_OUTPUT"
       - name: Save the result
         run: |
