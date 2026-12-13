@@ -71,7 +71,7 @@ for (const [name, url] of pages) {
       await p.click("#bAll"); await p.waitForTimeout(800);
     }
     if (name === "v2") {
-      const files = ["dong","district","gap","gap_area","univ","zones"];
+      const files = ["dong","district","gap","gap_area","univ","univ2","nat","zones"];
       const st2 = await p.evaluate(async (fs) => { const o = {}; for (const f of fs) { try { const r = await fetch("data/" + f + ".json", {cache:"no-store"}); const j = await r.json(); o[f] = r.status === 200 && !!j; } catch (e) { o[f] = false; } } return o; }, files);
       check("layer_data_loads", Object.values(st2).every(Boolean), st2);
     }

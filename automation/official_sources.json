@@ -5,7 +5,7 @@
    "id": "moj_district",
    "name": "Foreigners by nationality per district (Ministry of Justice)",
    "snapshot_date": "2026-09-30",
-   "used_by": "v2 layers: nationality by district, industrial-zone host districts, store gaps",
+   "used_by": "v2 layers: nationality by district (multi-select, v2/data/nat.json), nationality by neighbourhood estimate, industrial-zone host districts, store gaps",
    "watch": {
     "url": "https://www.immigration.go.kr/bbs/immigration/227/artclList.do",
     "pattern": "지역별\\s*외국인\\s*\\(등록\\+거소\\)\\s*현황\\s*\\((\\d{4})년\\s*(\\d{1,2})월말",
@@ -37,8 +37,8 @@
   {
    "id": "univ",
    "name": "International students per university (MOE / KEDI)",
-   "snapshot_date": "2025-04-01",
-   "used_by": "v2 layer: universities",
+   "snapshot_date": "2026-04-01",
+   "used_by": "v2 layer: universities + university finder (v2/data/univ2.json; univ.json is the older 2025-04-01 file, no longer loaded)",
    "watch": {
     "url": "https://www.data.go.kr/data/15050054/fileData.do",
     "pattern": "<title>[^<]*_(\\d{8})\\s*\\|",

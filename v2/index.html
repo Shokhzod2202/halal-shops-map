@@ -193,6 +193,39 @@ body.stats-open #stats{display:block}
 #legend{position:absolute;left:10px;bottom:calc(52px + env(safe-area-inset-bottom,0));z-index:900;background:rgba(255,255,255,.96);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:8px 10px;max-width:210px;font-size:11.5px;color:#222;display:none}
 #legend.on{display:block}
 body.noshops .maplibregl-marker:not(.me){display:none!important}
+.natbtn{width:100%;min-height:38px;margin-bottom:6px;border:1px solid #d5dbe5;border-radius:10px;padding:6px 34px 6px 10px;font-size:14px;background:#fff;color:#111;text-align:left;position:relative;line-height:1.3}
+.natbtn:after{content:"▾";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#063687}
+.natbtn b{color:#063687}
+.ulbtn{width:100%;height:38px;margin-top:6px;border:0;border-radius:10px;background:#12936f;color:#fff;font-size:14px;font-weight:700}
+#npk{position:fixed;inset:0;z-index:2100;background:rgba(10,20,40,.38);display:none;align-items:flex-end}
+#npk.open{display:flex}
+#npk .npb{background:#fff;width:100%;max-height:86vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding:0 0 env(safe-area-inset-bottom,0);box-shadow:0 -4px 20px rgba(0,0,0,.25)}
+#npk .nph{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
+#npk .nph b{font-size:17px;color:#063687}#npk .nph small{display:block;font-size:12px;color:#5b6577;font-weight:500}
+#npk .nph button{border:0;background:#063687;color:#fff;font-weight:700;border-radius:10px;height:36px;padding:0 16px;font-size:14px}
+#npk .npp{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 8px}
+#npk .npp button{border:1px solid #cfd8e6;background:#f4f7fc;color:#063687;border-radius:16px;height:32px;padding:0 12px;font-size:13px;font-weight:600}
+#npk .npp button.on{background:#063687;color:#fff;border-color:#063687}
+#npk input[type=search]{margin:0 16px 8px;height:38px;border:1px solid #d5dbe5;border-radius:10px;padding:0 12px;font-size:15px}
+#npk .npl{overflow:auto;-webkit-overflow-scrolling:touch;padding:0 16px 12px;flex:1}
+#npk .npr{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #eef1f5;font-size:14.5px}
+#npk .npr input{width:20px;height:20px;accent-color:#063687;flex:none}
+#npk .npr span{flex:1}#npk .npr b{font-weight:600;color:#5b6577;font-size:13px}
+#npk .npr em{font-style:normal;font-size:10px;font-weight:700;border-radius:6px;padding:1px 5px;margin-left:5px;background:#e6f4ee;color:#0b6b51;vertical-align:1px}
+#npk .npr em.c{background:#f1e9fb;color:#5a1f9a}
+.fx .ulist{width:100%;border-collapse:collapse}
+.fx .ulist td{padding:9px 4px;border-bottom:1px solid #eef1f5;vertical-align:top;font-size:13.5px}
+.fx .ulist td.rn{width:26px;color:#5b6577;font-weight:700}
+.fx .ulist td.uv{text-align:right;white-space:nowrap;font-weight:700;color:#0b6b51}
+.fx .ulist td.uv small{display:block;font-weight:500;color:#5b6577;font-size:11.5px}
+.fx .ulist .us{display:block;font-size:11.5px;color:#5b6577}
+.fx .ulist tr{cursor:pointer}
+.fx .nomap{display:inline-block;font-size:10px;font-weight:700;color:#8a4500;background:#fff0dc;border-radius:6px;padding:0 5px;margin-left:4px}
+.fx .more{border:0;background:#eef3fb;color:#063687;border-radius:10px;height:34px;width:100%;font-weight:600;margin-top:6px}
+#legend .grad{height:10px;border-radius:3px}
+#legend .glbl{display:flex;justify-content:space-between;font-size:9.5px;color:#444;margin-top:2px}
+#legend .gnote{font-size:9.5px;color:#666;margin-top:2px}
+
 .fx .rk{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#fff;background:#d6336c;border-radius:9px;padding:1px 7px;vertical-align:2px}
 .fx .clu{background:#fff0f5;border:1px solid #f3c1d3;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13px;color:#3d2330;line-height:1.45}
 .fx .clu b{color:#a61e4d}
@@ -253,11 +286,13 @@ body.sheet-open #legend,body.stats-open #legend,body.lp-open #legend{display:non
   <div class="lrow"><div class="li" style="background:linear-gradient(135deg,#fee391,#cc4c02)"></div><div class="lt"><b>Neighborhood density</b><span>3,559 neighborhoods (dong) · MOIS 2025-11</span></div><label class="sw2"><input type="checkbox" id="tg-dong"><i></i></label></div>
   <div class="lopts" id="op-dong"><div class="seg" id="seg-dong"><button data-v="fd" class="on">Per km²</button><button data-v="f">Total</button><button data-v="fs">% of pop.</button></div></div>
   <div class="lrow"><div class="li" style="background:linear-gradient(135deg,#ccebc5,#08589e)"></div><div class="lt"><b>Nationality by district</b><span>256 districts (si/gun/gu) · MOJ 2026-09</span></div><label class="sw2"><input type="checkbox" id="tg-dist"><i></i></label></div>
-  <div class="lopts" id="op-dist"><select id="sel-nat">
-    <option value="t">All foreigners</option><option value="cis">CIS total (Uz+Kz+Kg+Ru+Tj+Tm)</option><option value="uz">Uzbekistan</option><option value="kz">Kazakhstan</option><option value="ru">Russia (incl. Koryo-saram)</option><option value="kg">Kyrgyzstan</option><option value="tj">Tajikistan</option><option value="kc">Korean-Chinese</option><option value="vn">Vietnam</option><option value="np">Nepal</option><option value="id_">Indonesia</option><option value="pk">Pakistan</option><option value="bd">Bangladesh</option><option value="mus">Muslim-majority countries (all)</option><option value="mx">Muslim-majority excl. Central Asia</option></select>
+  <div class="lopts" id="op-dist"><button class="natbtn" id="nat-btn-dist" type="button">Nationalities</button>
     <div class="seg" id="seg-dist"><button data-v="n" class="on">Total</button><button data-v="d">Per km²</button><button data-v="s">% share</button></div></div>
+  <div class="lrow"><div class="li" style="background:linear-gradient(135deg,#fde725,#35b779,#440154)"></div><div class="lt"><b>Nationality by neighborhood <i class="est" style="font-style:normal;font-size:10.5px;font-weight:700;color:#8a5a00;background:#fff4d6;border-radius:6px;padding:0 5px">est.</i></b><span>District nationality mix × neighborhood residents · smooth colors</span></div><label class="sw2"><input type="checkbox" id="tg-dongn"><i></i></label></div>
+  <div class="lopts" id="op-dongn"><button class="natbtn" id="nat-btn-dongn" type="button">Nationalities</button><div class="seg" id="seg-dongn"><button data-v="d" class="on">Per km²</button><button data-v="n">Total</button></div></div>
   <h4>Places</h4>
-  <div class="lrow"><div class="li" style="background:#12936f"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><div class="lt"><b>Universities</b><span>163 campuses with 300+ foreign students · MOE 2025-04</span></div><label class="sw2"><input type="checkbox" id="tg-univ"><i></i></label></div>
+  <div class="lrow"><div class="li" style="background:#12936f"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><div class="lt"><b>Universities</b><span>394 campuses (239 on map) · rank by nationality · MOE/KEDI 2026-04</span></div><label class="sw2"><input type="checkbox" id="tg-univ"><i></i></label></div>
+  <div class="lopts" id="op-univ"><button class="natbtn" id="nat-btn-univ" type="button">Nationalities</button><div class="seg" id="seg-univ"><button data-v="-1" class="on">All</button><button data-v="0">Lang.</button><button data-v="1">Bach.</button><button data-v="2">Master</button><button data-v="3">PhD</button></div><button class="ulbtn" id="univ-list" type="button">Ranked list</button></div>
   <div class="lrow"><div class="li" style="background:#d9822b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V6l6 3v12z"/></svg></div><div class="lt"><b>Industrial zones</b><span>94 complexes · KICOX 2026 Q2</span></div><label class="sw2"><input type="checkbox" id="tg-zone"><i></i></label></div>
   <div class="lrow"><div class="li" style="background:#d6336c"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="#fff"/></svg></div><div class="lt"><b>New store gaps</b><span id="gapSub">300 dense areas where most residents live 2+ km from a shop · 62 priority</span></div><label class="sw2"><input type="checkbox" id="tg-gap"><i></i></label></div>
   <p class="lnote"><b>How precise is this?</b> Neighborhood (dong) totals are the smallest public foreigner counts in Korea. Nationality is only published per district, so nationality numbers are district-level. Tap any area or icon on the map for its numbers.</p>
@@ -540,7 +575,8 @@ function buildFactorToggles(){
 lmap.on("moveend", updateMarkers);
 
 /* ================= Research layers (lazy-loaded MapLibre GeoJSON layers) ================= */
-var LYR = {dong:{on:false,metric:"fd"}, dist:{on:false,nat:"t",metric:"n"}, univ:{on:false}, zone:{on:false}, gap:{on:false}, cover:{on:false}};
+var NSEL={p:"cis",idx:[]};
+var LYR = {dong:{on:false,metric:"fd"}, dist:{on:false,nat:"t",metric:"n"}, dongn:{on:false,metric:"d"}, univ:{on:false,sel:{p:"all",idx:[]},prog:-1}, zone:{on:false}, gap:{on:false}, cover:{on:false}};
 var LDATA = {}, LLOAD = {};
 var RAMP_DONG = ["#fff7d1","#fee391","#fec44f","#fe9929","#ec7014","#cc4c02","#8c2d04"];
 var RAMP_DIST = ["#f0f9e8","#ccebc5","#a8ddb5","#7bccc4","#4eb3d3","#2b8cbe","#08589e"];
@@ -558,16 +594,6 @@ function firstSymbolId(){ var ls = lmap.getStyle().layers || []; for (var i=0;i<
 function zoomPx(base){ return ["interpolate",["linear"],["zoom"],5,["*",0.55,base],9,base,14,["*",1.6,base]]; }
 function shopRadius(){ return ["interpolate",["exponential",2],["zoom"],5,1.02,15,1041]; }
 function niceNum(v){ if (v<=0) return 0; var p=Math.pow(10,Math.floor(Math.log10(v))), m=v/p; m = m<1.5?1:m<2.25?2:m<3.5?3:m<7.5?5:10; return m*p; }
-function distExpr(){ var k=LYR.dist.nat, m=LYR.dist.metric;
-  if (m==="d") return ["/",["to-number",["get",k],0],["max",0.01,["to-number",["get","a"],1]]];
-  if (m==="s") return k==="t" ? ["to-number",["get","s"],0] : ["*",100,["/",["to-number",["get",k],0],["max",1,["to-number",["get","t"],1]]]];
-  return ["to-number",["get",k],0]; }
-function distVal(p){ var k=LYR.dist.nat, m=LYR.dist.metric, v=+p[k]||0;
-  if (m==="d") return v/Math.max(0.01,+p.a||1); if (m==="s") return k==="t" ? (+p.s||0) : 100*v/Math.max(1,+p.t||1); return v; }
-function distBreaks(){ var vals=(LDATA.district?LDATA.district.features:[]).map(function(f){return distVal(f.properties)}).filter(function(v){return v>0}).sort(function(a,b){return a-b});
-  if (!vals.length) return [1,2,3,4,5,6]; var out=[];
-  [0.3,0.5,0.65,0.78,0.88,0.95].forEach(function(q){ var v=niceNum(vals[Math.min(vals.length-1,Math.floor(q*vals.length))]); if (LYR.dist.metric==="s" && v<1) v=+vals[Math.floor(q*vals.length)].toFixed(1); if (!out.length || v>out[out.length-1]) out.push(v); });
-  while (out.length<6) out.push(out[out.length-1]*2||1); return out; }
 function stepExpr(input, ramp, br){ var e=["step",input,ramp[0]]; br.forEach(function(b,i){ e.push(b, ramp[i+1]); }); return e; }
 function setVis(id, on){ if (lmap.getLayer(id)) lmap.setLayoutProperty(id,"visibility",on?"visible":"none"); }
 function addDong(){ if (lmap.getSource("dong")) return; var before=firstSymbolId();
@@ -577,14 +603,9 @@ function addDong(){ if (lmap.getSource("dong")) return; var before=firstSymbolId
   lmap.addLayer({id:"dong-sel",type:"line",source:"dong",filter:["==",["get","id"],""],paint:{"line-color":"#063687","line-width":3}}, before); }
 function addDist(){ if (lmap.getSource("district")) return; var before=firstSymbolId();
   lmap.addSource("district",{type:"geojson",data:LDATA.district,promoteId:"id",tolerance:1,buffer:32});
-  lmap.addLayer({id:"dist-fill",type:"fill",source:"district",paint:{"fill-color":stepExpr(distExpr(),RAMP_DIST,distBreaks()),"fill-opacity":0.6,"fill-antialias":false}}, before);
+  lmap.addLayer({id:"dist-fill",type:"fill",source:"district",paint:{"fill-color":"rgba(0,0,0,0)","fill-opacity":0.68,"fill-antialias":false}}, before);
   lmap.addLayer({id:"dist-line",type:"line",source:"district",paint:{"line-color":"#ffffff","line-width":["interpolate",["linear"],["zoom"],6,0.4,12,1.6]}}, before);
   lmap.addLayer({id:"dist-sel",type:"line",source:"district",filter:["==",["get","id"],""],paint:{"line-color":"#063687","line-width":3}}, before); }
-function addUniv(){ if (lmap.getSource("univ")) return;
-  lmap.addSource("univ",{type:"geojson",data:LDATA.univ});
-  lmap.addLayer({id:"univ-c",type:"circle",source:"univ",paint:{"circle-color":"#12936f","circle-opacity":0.9,"circle-stroke-color":"#fff","circle-stroke-width":1.5,
-    "circle-radius":["interpolate",["linear"],["zoom"],5,["interpolate",["linear"],["sqrt",["get","s"]],17,3,84,9],10,["interpolate",["linear"],["sqrt",["get","s"]],17,6,84,17],15,["interpolate",["linear"],["sqrt",["get","s"]],17,9,84,26]]}});
-  lmap.addLayer({id:"univ-l",type:"symbol",source:"univ",minzoom:10,layout:{"text-field":["get","en"],"text-font":["Noto Sans Regular"],"text-size":11,"text-offset":[0,1.3],"text-anchor":"top","text-max-width":9,"text-optional":true},paint:{"text-color":"#0b6b51","text-halo-color":"#fff","text-halo-width":1.4}}); }
 function addZone(){ if (lmap.getSource("zone")) return;
   lmap.addSource("zone",{type:"geojson",data:LDATA.zones});
   var r=["interpolate",["linear"],["sqrt",["get","f"]],0,4,40,10,150,24];
@@ -607,27 +628,30 @@ function addGapArea(){ if (lmap.getSource("gaparea") || !LDATA.gap_area || !lmap
   lmap.addLayer({id:"gap-area",type:"fill",source:"gaparea",filter:["==",["get","id"],""],paint:{"fill-color":"#d6336c","fill-opacity":["case",["==",["get","k"],0],0.28,0.16]}},"gap-c");
   lmap.addLayer({id:"gap-area-l",type:"line",source:"gaparea",filter:["==",["get","id"],""],paint:{"line-color":"#a61e4d","line-width":1.6,"line-dasharray":[2,1.2]}},"gap-c"); }
 function showGapArea(id){ loadData("gap_area").then(function(){ addGapArea(); if (fxSel!=="gap:"+id) return; ["gap-area","gap-area-l"].forEach(function(l){ if (lmap.getLayer(l)) lmap.setFilter(l,["==",["get","id"],id]); }); }).catch(function(){}); }
-var ADDERS = {dong:["dong",addDong,["dong-fill","dong-line","dong-sel"]], dist:["district",addDist,["dist-fill","dist-line","dist-sel"]], univ:["univ",addUniv,["univ-c","univ-l"]], zone:["zones",addZone,["zone-c","zone-l"]], gap:["gap",addGap,["gap-area","gap-area-l","gap-c"]], cover:["_none",addCover,["cover-c"]]};
+var ADDERS = {dong:["dong",addDong,["dong-fill","dong-line","dong-sel"]], dist:[["district","nat"],addDist,["dist-fill","dist-line","dist-sel"]], univ:["univ2",addUniv,["univ-c","univ-l"]], dongn:[["dong","nat"],addDongN,["dongn-fill","dong-line","dong-sel"]], zone:["zones",addZone,["zone-c","zone-l"]], gap:["gap",addGap,["gap-area","gap-area-l","gap-c"]], cover:["_none",addCover,["cover-c"]]};
 function applyLayer(k){ var a=ADDERS[k], on=LYR[k].on, row=document.getElementById("tg-"+k).closest(".lrow");
   var op=document.getElementById("op-"+k); if (op) op.classList.toggle("on", on);
   if (!on){ a[2].forEach(function(id){ setVis(id,false); }); updLegend(); return; }
   row.classList.add("loading");
-  loadData(a[0]).then(function(){ row.classList.remove("loading"); if (!LYR[k].on) return;
+  (Array.isArray(a[0])?Promise.all(a[0].map(loadData)):loadData(a[0])).then(function(){ row.classList.remove("loading"); if (!LYR[k].on) return;
     var go=function(){ a[1](); a[2].forEach(function(id){ setVis(id,true); }); restyle(k); updLegend(); };
     if (lmap.isStyleLoaded()) go(); else lmap.once("idle", go);
   }).catch(function(e){ row.classList.remove("loading"); LYR[k].on=false; document.getElementById("tg-"+k).checked=false; alert("Could not load this layer. Check your connection and try again."); });
 }
 function restyle(k){
   if (k==="dong" && lmap.getLayer("dong-fill")) lmap.setPaintProperty("dong-fill","fill-color",stepExpr(["to-number",["get",LYR.dong.metric],0],RAMP_DONG,DONG_BREAKS[LYR.dong.metric]));
-  if (k==="dist" && lmap.getLayer("dist-fill")) { LYR.dist.br=distBreaks(); lmap.setPaintProperty("dist-fill","fill-color",stepExpr(distExpr(),RAMP_DIST,LYR.dist.br)); }
+  if (k==="dist") applyDistState();
+  if (k==="dongn") applyDongNState();
+  if (k==="univ" && lmap.getSource("univ") && LDATA.univ2) lmap.getSource("univ").setData(univFC());
 }
 function cfmt(v){ v=+v; if (v>=1000) return (v%1000===0? (v/1000) : (v/1000).toFixed(1))+"k"; return (v<10 && v%1) ? v.toFixed(1) : String(Math.round(v)); }
 function rampHtml(title, ramp, br, unit){ var lb=[0].concat(br); return '<div class="lg"><div class="lgt">'+esc(title)+'</div><div class="ramp2">'+ramp.map(function(c,i){ return '<div><i style="background:'+c+'"></i><span>'+cfmt(lb[i])+(i===ramp.length-1?"+":"")+(unit&&i===ramp.length-1?unit:"")+'</span></div>'; }).join("")+'</div></div>'; }
 function updLegend(){ var h="";
   if (LYR.dong.on && lmap.getLayer("dong-fill")) h+=rampHtml(DONG_LABEL[LYR.dong.metric], RAMP_DONG, DONG_BREAKS[LYR.dong.metric], LYR.dong.metric==="fs"?"%":"");
-  if (LYR.dist.on && lmap.getLayer("dist-fill")) h+=rampHtml(NAT_LABEL[LYR.dist.nat]+({n:" (total)",d:" per km²",s:LYR.dist.nat==="t"?" % of pop.":" % of foreigners"})[LYR.dist.metric], RAMP_DIST, LYR.dist.br||distBreaks(), LYR.dist.metric==="s"?"%":"");
+  if (LYR.dist.on && lmap.getLayer("dist-fill") && LYR.dist.stops) h+=gradHtml(selLabel(NSEL,selRows("nat"))+({n:" (total)",d:" per km²",s:NSEL.p==="all"?" % of pop.":" % of foreigners"})[LYR.dist.metric], LYR.dist.stops, LYR.dist.metric==="s"?"%":"", "Log scale · MOJ 2026-09");
+  if (LYR.dongn.on && lmap.getLayer("dongn-fill") && LYR.dongn.stops) h+=gradHtml(selLabel(NSEL,selRows("nat"))+(LYR.dongn.metric==="d"?" per km² (est.)":" residents (est.)"), LYR.dongn.stops, "", "Log scale · estimate: dong residents × district mix");
   var pts="";
-  if (LYR.univ.on) pts+='<div class="pt"><i style="background:#12936f"></i>University (size = foreign students)</div>';
+  if (LYR.univ.on) pts+='<div class="pt"><i style="background:#12936f"></i>University (size = '+esc(selLabelU())+(LYR.univ.prog<0?'':' · '+PROG[LYR.univ.prog])+')</div>';
   if (LYR.zone.on) pts+='<div class="pt"><i style="background:rgba(217,130,43,.35);border:1.5px solid #b85e00"></i>Industrial zone (size = firms; faint = approx. spot)</div>';
   if (LYR.gap.on) pts+='<div class="pt"><i style="background:#d6336c"></i>Priority gap (placed where residents live)</div><div class="pt"><i style="background:#fff;border:2px solid #d6336c"></i>Other gap · tap one to see its resident cluster</div>';
   if (LYR.cover.on) pts+='<div class="pt"><i style="background:rgba(6,54,135,.15);border:1px solid rgba(6,54,135,.5)"></i>2 km around a shop</div>';
@@ -636,16 +660,14 @@ function updLegend(){ var h="";
 function toggleLP(on){ document.getElementById("lp").classList.toggle("open",on); document.getElementById("lp").setAttribute("aria-hidden",on?"false":"true"); document.body.classList.toggle("lp-open",on); if(on){ closeSheet(); toggleStats(false); } }
 document.getElementById("layersBtn").onclick=function(){ toggleLP(!document.getElementById("lp").classList.contains("open")); };
 document.getElementById("lpClose").onclick=function(){ toggleLP(false); };
-["dong","dist","univ","zone","gap","cover"].forEach(function(k){ document.getElementById("tg-"+k).onchange=function(e){ LYR[k].on=e.target.checked;
-  if (LYR[k].on && k==="dong" && LYR.dist.on){ LYR.dist.on=false; document.getElementById("tg-dist").checked=false; applyLayer("dist"); }
-  if (LYR[k].on && k==="dist" && LYR.dong.on){ LYR.dong.on=false; document.getElementById("tg-dong").checked=false; applyLayer("dong"); }
+["dong","dist","dongn","univ","zone","gap","cover"].forEach(function(k){ document.getElementById("tg-"+k).onchange=function(e){ LYR[k].on=e.target.checked;
+  if (LYR[k].on && ["dong","dist","dongn"].indexOf(k)>=0) ["dong","dist","dongn"].forEach(function(o){ if (o!==k && LYR[o].on){ LYR[o].on=false; document.getElementById("tg-"+o).checked=false; applyLayer(o); } });
   applyLayer(k); }; });
 function segInit(id, fn){ var s=document.getElementById(id); Array.prototype.forEach.call(s.querySelectorAll("button"), function(b){ b.onclick=function(){ Array.prototype.forEach.call(s.querySelectorAll("button"),function(x){x.classList.toggle("on",x===b)}); fn(b.getAttribute("data-v")); }; }); }
 segInit("seg-dong", function(v){ LYR.dong.metric=v; restyle("dong"); updLegend(); });
 segInit("seg-dist", function(v){ LYR.dist.metric=v; restyle("dist"); updLegend(); });
-document.getElementById("sel-nat").onchange=function(e){ LYR.dist.nat=e.target.value; restyle("dist"); updLegend(); };
 document.getElementById("tg-shops").onchange=function(e){ document.body.classList.toggle("noshops", !e.target.checked); if (!e.target.checked && selectedId) closeSheet(); };
-lmap.on("style.load", function(){ ["dong","dist","univ","zone","gap","cover"].forEach(function(k){ if (LYR[k].on && LDATA[ADDERS[k][0]]) { ADDERS[k][1](); restyle(k); } }); });
+lmap.on("style.load", function(){ ["dong","dist","dongn","univ","zone","gap","cover"].forEach(function(k){ if (LYR[k].on && [].concat(ADDERS[k][0]).every(function(n){ return LDATA[n]; })) { ADDERS[k][1](); restyle(k); } }); });
 /* ---- tap sheets for layer features ---- */
 function hav(a,b,c,d){ var R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,s=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)*Math.sin(y/2); return 2*R*Math.asin(Math.sqrt(s)); }
 function nearestHtml(lat, lon, from){ var all=[].concat(DATA.shops||[],DATA.cis||[]).map(function(p){ return {p:p,d:hav(lat,lon,p.lat,p.lon)}; }).sort(function(a,b){return a.d-b.d});
@@ -691,13 +713,6 @@ function distSheet(p, ll){
     (p.cy?nearestHtml(+p.cy,+p.cx):'')+
     '<div class="src">Source: Ministry of Justice monthly immigration statistics, registered + residence-reported foreigners by nationality, 2026-09-30. Population and boundaries: Statistics Korea SGIS 2024 / 2025-06-30.</div>', ll);
 }
-function univSheet(p, ll){
-  openInfo('<span class="badge2 g">UNIVERSITY</span><h2>'+esc(p.n)+'</h2><div class="sub">'+esc(p.en)+(p.cp?' · '+esc(p.cp):'')+'<br>'+esc(p.city)+'</div>'+
-    '<div class="kp"><div><b>'+fmt(p.s,0)+'</b><span>foreign students</span></div><div><b>'+fmt(p.cis,0)+'</b><span>CIS students</span></div><div><b>'+fmt(p.mus,0)+'</b><span>from Muslim-majority countries</span></div></div>'+
-    rowsHtml([["Uzbekistan",+p.uz],["Kazakhstan",+p.kz],["Kyrgyzstan",+p.kg],["Tajikistan",+p.tj],["Russia",+p.ru],["Degree students",p.deg==null?null:+p.deg],["Language trainees",p.lang==null?null:+p.lang]])+
-    topHtml(p.top,"Top nationalities")+nearestHtml(ll.lat, ll.lng)+
-    '<div class="src">Source: Ministry of Education / KEDI international students by school and nationality, reference '+esc(p.yr||"2025-04-01")+'. Location: '+esc(p.gp)+'.</div>', ll);
-}
 function zoneSheet(p, ll){
   openInfo('<span class="badge2 z">INDUSTRIAL ZONE</span><h2>'+esc(p.n)+'</h2><div class="sub">'+esc(p.ty)+' · '+esc(p.loc)+(p.st?' · '+esc(p.st):'')+'</div>'+
     (p.apx?'<div class="warn"><b>Approximate location.</b> The exact site was not found, so the circle sits at the centre of the host district.</div>':'')+
@@ -726,7 +741,7 @@ function gapSheet(p, ll){
     nearestHtml(ll.lat, ll.lng, "from the dot")+
     '<div class="src">How this is placed: the area\'s foreign residents (MOIS 2025-11) are spread over the WorldPop 2025 100 m population grid inside the neighborhood boundary (SGIS 2025-06); workers are weighted toward homes near OpenStreetMap industrial land and dormitories, students toward homes near campuses. Gap: at least half of these residents are 2+ km from every halal or Russian/Uzbek shop on this map. Nationality is published per district only, so the CIS figure here is an estimate. All "est." numbers are estimates, not counts.</div>', ll);
 }
-var FX_ORDER=[["gap-c",gapSheet],["univ-c",univSheet],["zone-c",zoneSheet],["dong-fill",dongSheet],["dist-fill",distSheet]];
+var FX_ORDER=[["gap-c",gapSheet],["univ-c",univSheet],["zone-c",zoneSheet],["dongn-fill",dongNSheet],["dong-fill",dongSheet],["dist-fill",distSheet]];
 function factorClick(e){
   var layers=FX_ORDER.map(function(x){return x[0]}).filter(function(id){ return lmap.getLayer(id) && lmap.getLayoutProperty(id,"visibility")!=="none"; });
   if (!layers.length) return false;
@@ -736,6 +751,116 @@ function factorClick(e){
     if (fs.length){ var f=fs[0], ll=f.geometry.type==="Point"?{lng:f.geometry.coordinates[0],lat:f.geometry.coordinates[1]}:e.lngLat; FX_ORDER[i][1](f.properties, ll); return true; } }
   return false;
 }
+
+/* ===== multi-nationality selection, combined neighborhood estimate, university finder ===== */
+var GRAD=["#fde725","#b5de2b","#6ece58","#35b779","#1f9e89","#26828e","#31688e","#3e4989","#482878","#440154"];
+var PROG=["Language","Bachelor","Master","Doctoral","Other"], PROGL=["Language training","Bachelor / associate","Master","Doctoral","Other training"];
+function selRows(name){ return LDATA[name] ? (name==="nat"?LDATA.nat.n:LDATA.univ2.c) : []; }
+function selSet(sel, rows){ if (sel.p==="all") return null; var s={};
+  rows.forEach(function(r,i){ if ((sel.p==="cis"&&r[3])||(sel.p==="mus"&&r[2])) s[i]=1; }); if (sel.p==null) sel.idx.forEach(function(i){ s[i]=1; }); return s; }
+function selLabel(sel, rows){ if (sel.p==="all") return "All foreigners"; if (sel.p==="cis") return "CIS total"; if (sel.p==="mus") return "Muslim-majority countries";
+  var n=sel.idx.map(function(i){ return rows[i]?rows[i][0]:""; }); return n.length<=2 ? n.join(" + ") : n.slice(0,2).join(" + ")+" +"+(n.length-2)+" more"; }
+function selLabelU(){ var s=LYR.univ.sel; return s.p==="all"?"All foreign students":selLabel(s, selRows("univ2")); }
+function updNatBtns(){ var a=document.getElementById("nat-btn-dist"), b=document.getElementById("nat-btn-dongn"), c=document.getElementById("nat-btn-univ");
+  var t='Nationalities: <b>'+esc(selLabel(NSEL, selRows("nat")))+'</b>'; if (a) a.innerHTML=t; if (b) b.innerHTML=t;
+  if (c) c.innerHTML='Nationalities: <b>'+esc(selLabelU())+'</b>'; }
+function qStops(vals){ var v=vals.filter(function(x){return x>0}).sort(function(a,b){return a-b}); if (!v.length) return [1,2,3,4,5,6,7,8,9,10];
+  var lo=v[Math.floor(0.05*(v.length-1))], hi=v[Math.floor(0.998*(v.length-1))]; if (!(hi>lo)) hi=lo*10; var out=[];
+  for (var i=0;i<10;i++) out.push(lo*Math.pow(hi/lo,i/9)); return out; }
+function gradExpr(st){ var e=["interpolate",["linear"],["to-number",["feature-state","v"],0]]; st.forEach(function(s,i){ e.push(s, GRAD[i]); });
+  return ["case",["<=",["to-number",["feature-state","v"],0],0],"rgba(0,0,0,0)",e]; }
+function gradHtml(title, st, unit, note){ var lb=[0,3,6,9].map(function(i){ return cfmt(st[i])+(i===9?"+":"")+(unit||""); });
+  return '<div class="lg"><div class="lgt">'+esc(title)+'</div><div class="grad" style="background:linear-gradient(90deg,'+GRAD.join(",")+')"></div><div class="glbl">'+lb.map(function(x){return '<span>'+x+'</span>'}).join("")+'</div><div class="gnote">'+esc(note||"Log scale")+'</div></div>'; }
+function distCount(did){ var N=LDATA.nat, d=N&&N.d[did]; if (!d) return null; var s=selSet(NSEL,N.n);
+  if (!s) return {sel:d[0], tot:d[0], list:d[1]}; var sum=0, list=[]; d[1].forEach(function(e){ if (s[e[0]]) { sum+=e[1]; list.push(e); } }); return {sel:sum, tot:d[0], list:list}; }
+function distVal(p){ var c=distCount(p.id); if (!c) return 0; var m=LYR.dist.metric;
+  if (m==="d") return c.sel/Math.max(0.01,+p.a||1); if (m==="s") return NSEL.p==="all" ? (+p.s||0) : 100*c.sel/Math.max(1,c.tot); return c.sel; }
+function applyDistState(){ if (!lmap.getLayer("dist-fill") || !LDATA.nat || !LDATA.district) return; var vals=[];
+  LDATA.district.features.forEach(function(f){ var v=distVal(f.properties); vals.push(v); lmap.setFeatureState({source:"district",id:f.properties.id},{v:v}); });
+  LYR.dist.stops=qStops(vals); lmap.setPaintProperty("dist-fill","fill-color",gradExpr(LYR.dist.stops)); }
+function dongEst(p){ var c=distCount(p.did); if (!c || !c.tot) return null; var k=+p.k||0; return {est:k*c.sel/c.tot, share:c.sel/c.tot, c:c, k:k}; }
+function applyDongNState(){ if (!lmap.getLayer("dongn-fill") || !LDATA.nat || !LDATA.dong) return; var vals=[], m=LYR.dongn.metric;
+  LDATA.dong.features.forEach(function(f){ var p=f.properties, e=dongEst(p), v=e?(m==="d"?e.est/Math.max(0.01,+p.a||1):e.est):0; vals.push(v); lmap.setFeatureState({source:"dong",id:p.id},{v:v}); });
+  LYR.dongn.stops=qStops(vals); lmap.setPaintProperty("dongn-fill","fill-color",gradExpr(LYR.dongn.stops)); }
+function addDongN(){ addDong(); setVis("dong-fill", LYR.dong.on); if (lmap.getLayer("dongn-fill")) return;
+  lmap.addLayer({id:"dongn-fill",type:"fill",source:"dong",paint:{"fill-color":"rgba(0,0,0,0)","fill-opacity":["interpolate",["linear"],["zoom"],6,0.72,13,0.6],"fill-antialias":false}}, "dong-line"); }
+/* universities (MOE/KEDI 2026-04-01) */
+function uVal(u, S, pr){ if (!S) return pr<0 ? u.s : (u.bp[pr]||0); var v=0; u.nat.forEach(function(e){ if (S[e[0]]) v+= pr<0 ? e[1] : (e[2]?e[2][pr]:0); }); return v; }
+function uBase(u, pr){ return pr<0 ? u.s : (u.bp[pr]||0); }
+function uRanked(){ var U=LDATA.univ2; if (!U) return []; var S=selSet(LYR.univ.sel,U.c), pr=LYR.univ.prog;
+  return U.u.map(function(u){ var v=uVal(u,S,pr), b=uBase(u,pr); return {u:u, v:v, sh:b?v/b:0}; }).filter(function(x){return x.v>0}).sort(function(a,b){return b.v-a.v||b.sh-a.sh}); }
+function univFC(){ var R=uRanked(), mx=R.length?R[0].v:1, feats=[]; R.forEach(function(x,i){ var u=x.u; if (u.lat==null) return;
+  feats.push({type:"Feature",properties:{uid:u.id,en:u.en||u.n,v:x.v,rel:Math.sqrt(x.v/mx),rk:i+1},geometry:{type:"Point",coordinates:[u.lng,u.lat]}}); });
+  return {type:"FeatureCollection",features:feats}; }
+function addUniv(){ if (lmap.getSource("univ")) return;
+  lmap.addSource("univ",{type:"geojson",data:univFC()});
+  lmap.addLayer({id:"univ-c",type:"circle",source:"univ",paint:{"circle-color":"#12936f","circle-opacity":0.88,"circle-stroke-color":"#fff","circle-stroke-width":1.5,
+    "circle-radius":["interpolate",["linear"],["zoom"],5,["+",2.5,["*",7,["get","rel"]]],10,["+",4,["*",16,["get","rel"]]],15,["+",6,["*",24,["get","rel"]]]]}});
+  lmap.addLayer({id:"univ-l",type:"symbol",source:"univ",minzoom:10,layout:{"text-field":["get","en"],"text-font":["Noto Sans Regular"],"text-size":11,"text-offset":[0,1.3],"text-anchor":"top","text-max-width":9,"text-optional":true},paint:{"text-color":"#0b6b51","text-halo-color":"#fff","text-halo-width":1.4}}); }
+function uById(id){ var U=LDATA.univ2; if (!U) return null; for (var i=0;i<U.u.length;i++) if (U.u[i].id===id) return U.u[i]; return null; }
+function pctS(x){ return (x*100<1&&x>0) ? (x*100).toFixed(1)+"%" : Math.round(x*100)+"%"; }
+function openUnivList(){ loadData("univ2").then(function(){ var R=uRanked(), pr=LYR.univ.prog;
+  var hdr='<span class="badge2 g">UNIVERSITY RANKING</span><h2>'+esc(selLabelU())+'</h2><div class="sub">'+(pr<0?'All programmes':esc(PROGL[pr]))+' · '+fmt(R.length,0)+' campuses · tap a row to open it</div>';
+  var rows=R.map(function(x,i){ var u=x.u; return '<tr data-uid="'+esc(u.id)+'"><td class="rn">'+(i+1)+'</td><td>'+esc(u.en||u.n)+(u.lat==null?'<span class="nomap">not on map</span>':'')+'<span class="us">'+esc(u.n)+(u.cp&&u.cp.indexOf("본교")<0?' · '+esc(u.cp):'')+' · '+esc(u.city||u.sd)+'</span></td><td class="uv">'+fmt(x.v,0)+'<small>'+pctS(x.sh)+' of '+(pr<0?'its foreign students':esc(PROG[pr].toLowerCase())+' students')+'</small></td></tr>'; }).join("");
+  openInfo(hdr+'<table class="ulist">'+rows+'</table><div class="src">Source: Ministry of Education / KEDI, international students by campus, nationality and programme, reference date '+esc(LDATA.univ2.meta.ref)+'. Muslim-majority = students from 46 OIC countries with a Muslim-majority population (a nationality proxy, not religion). CIS = '+esc(LDATA.univ2.meta.cis_def)+'.</div>', null);
+  Array.prototype.forEach.call(document.querySelectorAll("#sc .ulist tr"), function(tr){ tr.onclick=function(){ var u=uById(tr.getAttribute("data-uid")); if (!u) return;
+    if (u.lat!=null){ closeSheet(); lmap.flyTo({center:[u.lng,u.lat],zoom:Math.max(lmap.getZoom(),13),duration:800}); setTimeout(function(){ univSheetU(u); },850); } else univSheetU(u); }; });
+}).catch(function(){}); }
+function univSheet(p, ll){ var u=uById(p.uid); if (u) univSheetU(u); }
+function univSheetU(u){ var U=LDATA.univ2, S=selSet(LYR.univ.sel,U.c), pr=LYR.univ.prog, v=uVal(u,S,pr), b=uBase(u,pr), R=uRanked(), rk=0;
+  for (var i=0;i<R.length;i++) if (R[i].u===u){ rk=i+1; break; }
+  var natRows=u.nat.map(function(e){ var c=U.c[e[0]]; return '<tr><td>'+esc(c[0])+(c[2]?' <span class="est" style="background:#e6f4ee;color:#0b6b51">M</span>':'')+'</td><td>'+fmt(e[1],0)+' · '+pctS(e[1]/u.s)+'</td></tr>'; });
+  var selRowsH=S ? u.nat.filter(function(e){return S[e[0]]}).map(function(e){ var c=U.c[e[0]], val=pr<0?e[1]:(e[2]?e[2][pr]:0); return [esc(c[0]), fmt(val,0)+' · '+pctS(b?val/b:0)]; }) : [];
+  var progRows=PROGL.map(function(n,i){ var sv=S?u.nat.reduce(function(a,e){ return a+(S[e[0]]&&e[2]?e[2][i]:0); },0):null; return [n, fmt(u.bp[i],0)+(S?' · selected '+fmt(sv,0):'')]; });
+  var html='<span class="badge2 g">UNIVERSITY</span>'+(rk?'<span class="rk" style="background:#12936f">#'+rk+' for '+esc(selLabelU())+'</span>':'')+'<h2>'+esc(u.en||u.n)+'</h2><div class="sub">'+esc(u.n)+(u.cp?' · '+esc(u.cp):'')+'<br>'+esc(u.city||u.sd)+(u.ty?' · '+esc(u.ty):'')+'</div>'+
+    (u.lat==null?'<div class="warn">Not on map: the campus location was not found, so it appears only in the ranking.</div>':'')+
+    '<div class="kp"><div><b>'+fmt(v,0)+'</b><span>'+esc(selLabelU())+(pr<0?'':' · '+esc(PROG[pr]))+'</span></div><div><b>'+pctS(b?v/b:0)+'</b><span>of '+(pr<0?'its foreign students':esc(PROG[pr].toLowerCase())+' students')+'</span></div><div><b>'+fmt(u.s,0)+'</b><span>foreign students</span></div></div>'+
+    rowsHtml([["From Muslim-majority countries",u.mm!=null?fmt(u.mm,0)+" · "+pctS(u.mm/u.s):null],["Foreign students a year earlier (2025-04)",u.pv!=null?+u.pv:null],["Nationalities",u.nat.length]])+
+    (selRowsH.length?'<div class="sec">Selected nationalities <em>'+(pr<0?'':esc(PROGL[pr])+' · ')+'count · share</em></div>'+rowsHtml(selRowsH):'')+
+    '<div class="sec">Programmes <em>all foreign students'+(S?' · selected nationalities':'')+'</em></div>'+rowsHtml(progRows)+
+    '<div class="sec">All nationalities <em>count · share of the campus</em></div><table class="unat">'+natRows.slice(0,15).join("")+'</table>'+
+    (natRows.length>15?'<table class="unat" id="unat-more" style="display:none">'+natRows.slice(15).join("")+'</table><button class="more" onclick="document.getElementById(\'unat-more\').style.display=\'\';this.remove()">Show all '+natRows.length+' nationalities</button>':'')+
+    (u.lat!=null?nearestHtml(u.lat,u.lng,"from the campus"):'')+
+    '<div class="src">Source: Ministry of Education / KEDI, international students in higher education by campus, nationality and programme (2026 edition, reference date '+esc(U.meta.ref)+'). Location: '+esc(u.gp||"not found")+'.'+(u.ens?' English name: common name, not verified.':'')+' "M" = Muslim-majority country (46 OIC countries; nationality proxy, not religion).</div>';
+  openInfo(html, u.lat!=null?{lng:u.lng,lat:u.lat}:null); }
+function dongNSheet(p, ll){
+  if (lmap.getLayer("dong-sel")) lmap.setFilter("dong-sel",["==",["get","id"],p.id]);
+  var e=dongEst(p), N=LDATA.nat, lat=p.cy||ll.lat, lon=p.cx||ll.lng, d=districtTop(p.did), E='<i class="est">est.</i>';
+  if (!e){ dongSheet(p, ll); return; }
+  var rows=(NSEL.p==="all" ? N.d[p.did][1] : e.c.list).slice(0,15).map(function(x){ var r=N.n[x[0]]; return [esc(r[0])+' '+E, fmt(e.k*x[1]/e.c.tot,0)+' <span style="color:#5b6577;font-weight:500">(district '+fmt(x[1],0)+')</span>']; });
+  var tb='<table>'+rows.map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'; }).join("")+'</table>';
+  openInfo('<span class="badge2">NEIGHBORHOOD · NATIONALITY ESTIMATE</span><h2>'+esc(p.n)+'</h2><div class="sub">'+esc(p.g)+' · '+esc(p.sd)+'</div>'+
+    '<div class="kp"><div><b>'+fmt(e.est,0)+'</b><span>'+esc(selLabel(NSEL,N.n))+' '+E+'</span></div><div><b>'+fmt(e.est/Math.max(0.01,+p.a||1),0)+'</b><span>per km² '+E+'</span></div><div><b>'+pctS(e.share)+'</b><span>of foreigners in the district</span></div></div>'+
+    '<div class="warn info"><b>Estimate.</b> '+fmt(e.k,0)+' foreign nationals live here (MOIS 2025-11). Nationality is published only per district, so each is split by the district mix (MOJ 2026-09): residents × district share. The real mix in this neighborhood can differ.</div>'+
+    '<div class="sec">By nationality <em>estimate here (district actual)</em></div>'+tb+
+    '<div class="sec">District '+esc(d?dname(d):(p.did||""))+' <em>— actual counts, MOJ 2026-09</em></div>'+rowsHtml([["All foreigners",e.c.tot],[esc(selLabel(NSEL,N.n)),e.c.sel]])+
+    rowsHtml([["Foreign residents (MOIS, incl. naturalized)",+p.f],["Foreign nationals (MOIS)",+p.k],["Area",(+p.a).toFixed(2)+" km²"]])+
+    nearestHtml(lat, lon)+
+    '<div class="src">Sources: Ministry of the Interior and Safety foreign-resident status by neighborhood (reference 2025-11-01); Ministry of Justice registered + residence-reported foreigners by nationality per district (2026-09-30); SGIS boundaries 2025-06-30. Colours use a logarithmic scale of the estimate.</div>', [lon,lat]); }
+function openNatPicker(o){ var el=document.getElementById("npk"); if (!el){ el=document.createElement("div"); el.id="npk"; document.body.appendChild(el); }
+  var rows=o.rows, cur={p:o.sel.p, idx:o.sel.idx.slice()};
+  var inSet=function(i){ var r=rows[i]; return cur.p==="all"||(cur.p==="cis"&&r[3])||(cur.p==="mus"&&r[2])||(cur.p==null&&cur.idx.indexOf(i)>=0); };
+  el.innerHTML='<div class="npb"><div class="nph"><div><b>'+esc(o.title)+'</b><small id="npc"></small></div><button id="npDone">Done</button></div><div class="npp">'+
+    [["all","All"],["cis","CIS total"],["mus","Muslim-majority"]].map(function(x){ return '<button data-p="'+x[0]+'">'+x[1]+'</button>'; }).join("")+'<button data-p="none">Clear</button></div>'+
+    '<input type="search" id="npq" placeholder="Search a country" autocomplete="off"><div class="npl">'+rows.map(function(r,i){ return '<label class="npr" data-s="'+esc((r[0]+" "+r[1]).toLowerCase())+'"><input type="checkbox" data-i="'+i+'"><span>'+esc(r[0])+(r[2]?'<em>Muslim-maj.</em>':'')+(r[3]?'<em class="c">CIS</em>':'')+'</span><b>'+fmt(r[4],0)+'</b></label>'; }).join("")+'</div></div>';
+  var boxes=el.querySelectorAll(".npl input");
+  var sync=function(){ Array.prototype.forEach.call(boxes,function(b){ b.checked=inSet(+b.getAttribute("data-i")); });
+    Array.prototype.forEach.call(el.querySelectorAll(".npp button"),function(b){ b.classList.toggle("on", b.getAttribute("data-p")===cur.p); });
+    var n=0; for (var i=0;i<rows.length;i++) if (inSet(i)) n++; document.getElementById("npc").textContent=(cur.p==="all"?"All":n)+" selected · "+o.unit; };
+  Array.prototype.forEach.call(boxes,function(b){ b.onchange=function(){ if (cur.p!=null){ var a=[]; for (var i=0;i<rows.length;i++) if (inSet(i)) a.push(i); cur.idx=a; cur.p=null; }
+    var i=+b.getAttribute("data-i"), k=cur.idx.indexOf(i); if (b.checked && k<0) cur.idx.push(i); if (!b.checked && k>=0) cur.idx.splice(k,1); sync(); }; });
+  Array.prototype.forEach.call(el.querySelectorAll(".npp button"),function(b){ b.onclick=function(){ var p=b.getAttribute("data-p"); if (p==="none"){ cur.p=null; cur.idx=[]; } else { cur.p=p; cur.idx=[]; } sync(); }; });
+  document.getElementById("npq").oninput=function(e){ var q=e.target.value.trim().toLowerCase(); Array.prototype.forEach.call(el.querySelectorAll(".npr"),function(l){ l.style.display=(!q||l.getAttribute("data-s").indexOf(q)>=0)?"":"none"; }); };
+  var done=function(){ if (cur.p==null && !cur.idx.length) cur.p="all"; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); el.classList.remove("open"); window.scrollTo(0,0); o.onDone(cur); };
+  document.getElementById("npDone").onclick=done; el.onclick=function(e){ if (e.target===el) done(); };
+  sync(); el.classList.add("open"); }
+function pickResidents(){ loadData("nat").then(function(){ openNatPicker({title:"Nationalities · residents", unit:"MOJ 2026-09, residents by nationality", rows:LDATA.nat.n, sel:NSEL, onDone:function(s){ NSEL=s; updNatBtns(); restyle("dist"); restyle("dongn"); updLegend(); }}); }).catch(function(){}); }
+function pickUniv(){ loadData("univ2").then(function(){ openNatPicker({title:"Nationalities · students", unit:"MOE/KEDI 2026-04, students by nationality", rows:LDATA.univ2.c, sel:LYR.univ.sel, onDone:function(s){ LYR.univ.sel=s; updNatBtns(); restyle("univ"); updLegend(); }}); }).catch(function(){}); }
+document.getElementById("nat-btn-dist").onclick=pickResidents; document.getElementById("nat-btn-dongn").onclick=pickResidents; document.getElementById("nat-btn-univ").onclick=pickUniv;
+document.getElementById("univ-list").onclick=function(){ toggleLP(false); openUnivList(); };
+segInit("seg-univ", function(v){ LYR.univ.prog=+v; restyle("univ"); updLegend(); });
+segInit("seg-dongn", function(v){ LYR.dongn.metric=v; restyle("dongn"); updLegend(); });
+updNatBtns();
 window.__LYR=LYR;
 buildChips(); render(true);
 window.__map = lmap;

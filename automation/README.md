@@ -64,7 +64,9 @@ The layer files are fixed snapshots built on our own machine from official downl
 |---|---|---|---|
 | Nationality by district | MOJ monthly statistics "지역별 외국인(등록+거소) 현황" (immigration.go.kr board 227) | 2026-09-30 | xlsx attachment on the board post, anonymous |
 | Neighbourhood density | MOIS "지방자치단체 외국인주민 현황" (mois.go.kr board BBSMSTR_000000000014) + MOJ "등록외국인 지역별 현황" (file 2.5) | 2025-11-01 / 2026-09-30 | xlsx attachments, anonymous |
-| Universities | MOE/KEDI international students (data.go.kr 15050054) | 2025-04-01 | data.go.kr file download, anonymous |
+| Universities (finder, v2/data/univ2.json) | MOE/KEDI "국내 고등교육기관 내 외국인 유학생 현황" (moe.go.kr board 350; campus x nationality x programme) | 2026-04-01 | xlsx attachment, anonymous; parsed by factors/fetch_univ_nationality.py, packed by factors/build_v2_natuniv.py |
+| Nationality multi-select (v2/data/nat.json) | same MOJ district table as above, all ~205 nationalities | 2026-09-30 | packed by factors/build_v2_natuniv.py |
+| Store gaps (v2/data/gap.json, gap_area.json) | MOIS dong totals + WorldPop 2025 100 m grid + OSM (Geofabrik) | 2025-11-01 / 2025 / 2026-12-12 | factors/build_gaps_precise.py (see factors/README.md section 9) |
 | Industrial zones | KICOX 전국산업단지 현황통계 (kicox.or.kr boardList/1110) | 2026 Q2 | xlsx attachment, anonymous |
 | Boundaries / population | SGIS via data.go.kr 15129688 | 2025-06-30 | zip download, anonymous |
 
