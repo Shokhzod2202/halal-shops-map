@@ -143,6 +143,14 @@ def fmt_date(iso):
     try: return datetime.datetime.fromisoformat(iso).astimezone(KST).strftime("%-d %b %Y")
     except Exception: return iso or ""
 
+import hashlib
+def code_sha(path_or_text, is_text=False):
+    """sha256 of a page without its DATA/META JSON: detects hand edits that the template does not have."""
+    try: t = path_or_text if is_text else open(path_or_text, encoding="utf-8").read()
+    except Exception: return None
+    t = re.sub(r"var DATA = .*?;\nvar META = .*?;\n", "", t, count=1, flags=re.S)
+    return hashlib.sha256(t.encode("utf-8")).hexdigest()
+
 def render(tpl_name, data, meta, out_path, rewrite_main=False):
     t = open(os.path.join(HERE, "templates", tpl_name), encoding="utf-8").read()
     assert t.count("__DATA__") == 1 and t.count("__META__") == 1, "template placeholders missing"
@@ -160,6 +168,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--candidates", default=None); ap.add_argument("--no-photos", action="store_true")
     ap.add_argument("--force-fail", action="append", default=[], help="treat this source's crawl as failed (testing)")
+    ap.add_argument("--accept-hand-edits", action="store_true", help="overwrite pages even if they were edited by hand")
     ap.add_argument("--keep-dates", action="store_true", help="do not touch heartbeat (used for the reproduction check)")
     a = ap.parse_args()
     status = jload(os.path.join(SNAP, "status.json"), {}) or {}
@@ -233,10 +242,21 @@ def main():
     try:
         for p, tpl, out in (("main", "main.html", "index.html"), ("v2", "v2.html", os.path.join("v2", "index.html"))):
             data, meta = page(p)
+            out_abs = os.path.join(ROOT, out)
+            rec = (status.get("pages") or {}).get(p, {}).get("code_sha256")
+            try: before = open(out_abs, encoding="utf-8").read()
+            except Exception: before = None
+            cur = code_sha(before, True) if before is not None else None
             use_tpl = "v2.html" if (p == "main" and CFG["pages"]["main"]["layers"]) else tpl
             n = render(use_tpl, data, meta, os.path.join(ROOT, out), rewrite_main=(p == "main" and use_tpl == "v2.html"))
+            new_sha = code_sha(out_abs)
+            if rec and cur and cur != rec and cur != new_sha and not a.accept_hand_edits:
+                if before is not None: open(out_abs, "w", encoding="utf-8").write(before)   # put the hand-edited page back
+                print("BUILD ERROR: %s was edited by hand since the last automatic build (its code no longer matches automation/templates). "
+                      "Copy the change into automation/templates/%s (or run with --accept-hand-edits), otherwise this rebuild would undo it." % (out, "v2.html" if p == "v2" else "main.html"))
+                sys.exit(3)
             print("built %-14s %7d bytes  shops=%d restaurants=%d cis=%d" % (out, n, len(data["shops"]), len(data["restaurants"]), len(data["cis"])))
-            status.setdefault("pages", {})[p] = {"shops": len(data["shops"]), "restaurants": len(data["restaurants"]), "cis": len(data["cis"])}
+            status.setdefault("pages", {})[p] = {"shops": len(data["shops"]), "restaurants": len(data["restaurants"]), "cis": len(data["cis"]), "code_sha256": code_sha(out_abs)}
     except Exception as e:
         print("BUILD ERROR:", type(e).__name__, e); sys.exit(2)
     if not a.keep_dates: status["last_run"] = run_iso
