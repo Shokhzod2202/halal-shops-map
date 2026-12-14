@@ -5,7 +5,7 @@
  "app_stated_total": 401,
  "by_province": {
   "Seoul": 43,
-  "Gyeonggi": 97,
+  "Gyeonggi": 94,
   "Incheon": 26,
   "Gangwon": 14,
   "Chungcheongbuk-do": 31,
@@ -13,15 +13,18 @@
   "Daejeon": 12,
   "Sejong": 3,
   "Jeonbuk": 26,
-  "Jeollanam-do": 14,
+  "Jeollanam-do": 13,
   "Gwangju": 11,
   "Gyeongsangbuk-do": 27,
   "Daegu": 9,
   "Gyeongsangnam-do": 38,
   "Ulsan": 4,
   "Busan": 10,
-  "Jeju": 2
+  "Jeju": 2,
+  "Unknown": 4
  },
+ "fetched": "2026-12-14T02:36:08+0000",
+ "requests": 419,
  "records": [
   {
    "id": "753",
@@ -44,10 +47,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/753",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/753",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/753"
   },
   {
    "id": "818",
@@ -70,10 +70,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/818",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/818",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/818"
   },
   {
    "id": "784",
@@ -96,36 +93,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/784",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/784",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
-  },
-  {
-   "id": "826",
-   "name": "Amir Kebab",
-   "address": "서울시 강서구 화곡로 143",
-   "province": "Seoul",
-   "city_as_listed": "Seoul",
-   "phone": "02-2693-3395",
-   "telegram": "",
-   "instagram": "",
-   "tiktok": "",
-   "menu_url": "",
-   "naver_map": "https://naver.me/xsZigKQ0",
-   "kakao_map": "https://kko.to/lBHGj4bmE4",
-   "google_maps": "https://www.google.com/maps/search/?api=1&query=37.5411467043016,126.83762776249",
-   "lat": 37.5411467043016,
-   "lon": 126.83762776249,
-   "hours_or_note": "Ish vaqti 10:30 - 02:30",
-   "rating": 4.7,
-   "review_count": 3,
-   "category": "Restaurant",
-   "photo_url": "https://vegukin-api.duckdns.org/Photos/826",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/826",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/784"
   },
   {
    "id": "535",
@@ -148,10 +116,30 @@
    "review_count": 7,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/535",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/535",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/535"
+  },
+  {
+   "id": "826",
+   "name": "Amir Kebab",
+   "address": "서울시 강서구 화곡로 143",
+   "province": "Seoul",
+   "city_as_listed": "Seoul",
+   "phone": "02-2693-3395",
+   "telegram": "",
+   "instagram": "",
+   "tiktok": "",
+   "menu_url": "",
+   "naver_map": "https://naver.me/xsZigKQ0",
+   "kakao_map": "https://kko.to/lBHGj4bmE4",
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=37.5411467043016,126.83762776249",
+   "lat": 37.5411467043016,
+   "lon": 126.83762776249,
+   "hours_or_note": "Ish vaqti 10:30 - 02:30",
+   "rating": 4.7,
+   "review_count": 3,
+   "category": "Restaurant",
+   "photo_url": "https://vegukin-api.duckdns.org/Photos/826",
+   "source_record": "https://vegukin-api.duckdns.org/api/place/826"
   },
   {
    "id": "701",
@@ -174,36 +162,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/701",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/701",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
-  },
-  {
-   "id": "666",
-   "name": "Best Kebab",
-   "address": "서울 송파구 오금로11길 43 1층",
-   "province": "Seoul",
-   "city_as_listed": "Seoul",
-   "phone": "010-3555-3870",
-   "telegram": "",
-   "instagram": "",
-   "tiktok": "",
-   "menu_url": "",
-   "naver_map": "https://naver.me/5mhV5kO2",
-   "kakao_map": "https://kko.kakao.com/K9uJYmANZO",
-   "google_maps": "https://www.google.com/maps/search/?api=1&query=37.5159046190612,127.111848762276",
-   "lat": 37.5159046190612,
-   "lon": 127.111848762276,
-   "hours_or_note": "",
-   "rating": 4.6,
-   "review_count": 9,
-   "category": "Restaurant",
-   "photo_url": "https://vegukin-api.duckdns.org/Photos/666",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/666",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/701"
   },
   {
    "id": "423",
@@ -226,10 +185,30 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/423",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/423",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/423"
+  },
+  {
+   "id": "666",
+   "name": "Best Kebab",
+   "address": "서울 송파구 오금로11길 43 1층",
+   "province": "Seoul",
+   "city_as_listed": "Seoul",
+   "phone": "010-3555-3870",
+   "telegram": "",
+   "instagram": "",
+   "tiktok": "",
+   "menu_url": "",
+   "naver_map": "https://naver.me/5mhV5kO2",
+   "kakao_map": "https://kko.kakao.com/K9uJYmANZO",
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=37.5159046190612,127.111848762276",
+   "lat": 37.5159046190612,
+   "lon": 127.111848762276,
+   "hours_or_note": "",
+   "rating": 4.6,
+   "review_count": 9,
+   "category": "Restaurant",
+   "photo_url": "https://vegukin-api.duckdns.org/Photos/666",
+   "source_record": "https://vegukin-api.duckdns.org/api/place/666"
   },
   {
    "id": "37",
@@ -252,10 +231,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/37",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/37",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/37"
   },
   {
    "id": "827",
@@ -278,10 +254,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/827",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/827",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/827"
   },
   {
    "id": "520",
@@ -304,10 +277,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/520",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/520",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/520"
   },
   {
    "id": "346",
@@ -330,10 +300,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/346",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/346",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/346"
   },
   {
    "id": "104",
@@ -356,10 +323,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/104",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/104",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/104"
   },
   {
    "id": "801",
@@ -382,10 +346,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/801",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/801",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/801"
   },
   {
    "id": "155",
@@ -408,10 +369,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/155",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/155",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/155"
   },
   {
    "id": "358",
@@ -434,10 +392,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/358",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/358",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/358"
   },
   {
    "id": "650",
@@ -460,10 +415,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/650",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/650",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": "Same address and coordinates as #192 'Kervan oshxonasi' (different name and phone)."
+   "source_record": "https://vegukin-api.duckdns.org/api/place/650"
   },
   {
    "id": "192",
@@ -486,10 +438,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/192",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/192",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": "Same address and coordinates as #650 'Kervan Cafe' (different name and phone)."
+   "source_record": "https://vegukin-api.duckdns.org/api/place/192"
   },
   {
    "id": "146",
@@ -512,10 +461,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/146",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/146",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/146"
   },
   {
    "id": "185",
@@ -538,10 +484,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/185",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/185",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/185"
   },
   {
    "id": "769",
@@ -564,10 +507,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/769",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/769",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/769"
   },
   {
    "id": "693",
@@ -590,10 +530,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/693",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/693",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/693"
   },
   {
    "id": "20",
@@ -616,10 +553,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/20",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/20",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/20"
   },
   {
    "id": "406",
@@ -642,14 +576,11 @@
    "review_count": 4,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/406",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/406",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/406"
   },
   {
    "id": "110",
-   "name": "Star Samarqand",
+   "name": "Star Samarqand ",
    "address": "서울 중구 을지로42길 14 1층 (을지로6가)",
    "province": "Seoul",
    "city_as_listed": "Seoul",
@@ -668,10 +599,7 @@
    "review_count": 6,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/110",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/110",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/110"
   },
   {
    "id": "164",
@@ -694,36 +622,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/164",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/164",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
-  },
-  {
-   "id": "822",
-   "name": "Taksim Kebab",
-   "address": "서울특별시 서대문구 연세로 29-1",
-   "province": "Seoul",
-   "city_as_listed": "Seoul",
-   "phone": "02-336-0291",
-   "telegram": "",
-   "instagram": "",
-   "tiktok": "",
-   "menu_url": "",
-   "naver_map": "https://naver.me/x52YrGPm",
-   "kakao_map": "https://kko.to/v_dH08BM97",
-   "google_maps": "https://www.google.com/maps/search/?api=1&query=37.5583362186341,126.936748253264",
-   "lat": 37.5583362186341,
-   "lon": 126.936748253264,
-   "hours_or_note": "",
-   "rating": 5.0,
-   "review_count": 1,
-   "category": "Restaurant",
-   "photo_url": "https://vegukin-api.duckdns.org/Photos/822",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/822",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/164"
   },
   {
    "id": "371",
@@ -746,10 +645,30 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/371",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/371",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/371"
+  },
+  {
+   "id": "822",
+   "name": "Taksim Kebab",
+   "address": "서울특별시 서대문구 연세로 29-1",
+   "province": "Seoul",
+   "city_as_listed": "Seoul",
+   "phone": "02-336-0291",
+   "telegram": "",
+   "instagram": "",
+   "tiktok": "",
+   "menu_url": "",
+   "naver_map": "https://naver.me/x52YrGPm",
+   "kakao_map": "https://kko.to/v_dH08BM97",
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=37.5583362186341,126.936748253264",
+   "lat": 37.5583362186341,
+   "lon": 126.936748253264,
+   "hours_or_note": "",
+   "rating": 5.0,
+   "review_count": 1,
+   "category": "Restaurant",
+   "photo_url": "https://vegukin-api.duckdns.org/Photos/822",
+   "source_record": "https://vegukin-api.duckdns.org/api/place/822"
   },
   {
    "id": "74",
@@ -772,10 +691,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/74",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/74",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/74"
   },
   {
    "id": "215",
@@ -798,10 +714,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/215",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/215",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/215"
   },
   {
    "id": "25",
@@ -824,10 +737,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/25",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/25",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/25"
   },
   {
    "id": "817",
@@ -850,10 +760,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/817",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/817",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/817"
   },
   {
    "id": "756",
@@ -876,10 +783,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/756",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/756",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/756"
   },
   {
    "id": "692",
@@ -902,10 +806,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/692",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/692",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/692"
   },
   {
    "id": "84",
@@ -928,10 +829,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/84",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/84",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/84"
   },
   {
    "id": "733",
@@ -954,10 +852,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/733",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/733",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/733"
   },
   {
    "id": "548",
@@ -980,10 +875,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/548",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/548",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/548"
   },
   {
    "id": "720",
@@ -1006,10 +898,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/720",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/720",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/720"
   },
   {
    "id": "734",
@@ -1032,10 +921,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/734",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/734",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/734"
   },
   {
    "id": "89",
@@ -1058,10 +944,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/89",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/89",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/89"
   },
   {
    "id": "728",
@@ -1084,10 +967,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/728",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/728",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/728"
   },
   {
    "id": "396",
@@ -1110,10 +990,7 @@
    "review_count": 8,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/396",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/396",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/396"
   },
   {
    "id": "71",
@@ -1136,10 +1013,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/71",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/71",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/71"
   },
   {
    "id": "161",
@@ -1162,10 +1036,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/161",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/161",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/161"
   },
   {
    "id": "200",
@@ -1188,10 +1059,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/200",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/200",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/200"
   },
   {
    "id": "236",
@@ -1214,10 +1082,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/236",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/236",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/236"
   },
   {
    "id": "10",
@@ -1240,10 +1105,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/10",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/10",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/10"
   },
   {
    "id": "674",
@@ -1266,10 +1128,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/674",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/674",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/674"
   },
   {
    "id": "455",
@@ -1292,10 +1151,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/455",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/455",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/455"
   },
   {
    "id": "745",
@@ -1318,10 +1174,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/745",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/745",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/745"
   },
   {
    "id": "232",
@@ -1344,10 +1197,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/232",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/232",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/232"
   },
   {
    "id": "66",
@@ -1370,10 +1220,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/66",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/66",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/66"
   },
   {
    "id": "24",
@@ -1396,10 +1243,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/24",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/24",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/24"
   },
   {
    "id": "102",
@@ -1422,10 +1266,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/102",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/102",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/102"
   },
   {
    "id": "3",
@@ -1448,10 +1289,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/3",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/3",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/3"
   },
   {
    "id": "360",
@@ -1474,10 +1312,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/360",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/360",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/360"
   },
   {
    "id": "57",
@@ -1500,10 +1335,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/57",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/57",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/57"
   },
   {
    "id": "670",
@@ -1526,10 +1358,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/670",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/670",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/670"
   },
   {
    "id": "691",
@@ -1552,36 +1381,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/691",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/691",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
-  },
-  {
-   "id": "545",
-   "name": "Amir Kebab",
-   "address": "안양시 만안구 장내로 149번길 50",
-   "province": "Gyeonggi",
-   "city_as_listed": "Anyang-si",
-   "phone": "0507-1358-1654",
-   "telegram": "",
-   "instagram": "",
-   "tiktok": "",
-   "menu_url": "",
-   "naver_map": "https://naver.me/5EneVtfh",
-   "kakao_map": "https://kko.kakao.com/7OC6A4Meqd",
-   "google_maps": "https://www.google.com/maps/search/?api=1&query=37.4002649904974,126.922538137801",
-   "lat": 37.4002649904974,
-   "lon": 126.922538137801,
-   "hours_or_note": "",
-   "rating": 3.0,
-   "review_count": 1,
-   "category": "Restaurant",
-   "photo_url": "https://vegukin-api.duckdns.org/Photos/545",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/545",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/691"
   },
   {
    "id": "612",
@@ -1604,10 +1404,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/612",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/612",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/612"
   },
   {
    "id": "256",
@@ -1630,10 +1427,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/256",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/256",
-   "flags": "Also listed in the Shops report as #836 'Sarbon Market'.",
-   "also_in_shops": "836",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/256"
   },
   {
    "id": "837",
@@ -1656,10 +1450,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/837",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/837",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/837"
   },
   {
    "id": "608",
@@ -1682,10 +1473,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/608",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/608",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/608"
   },
   {
    "id": "709",
@@ -1708,10 +1496,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/709",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/709",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/709"
   },
   {
    "id": "500",
@@ -1734,10 +1519,7 @@
    "review_count": 7,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/500",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/500",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/500"
   },
   {
    "id": "792",
@@ -1760,36 +1542,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/792",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/792",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
-  },
-  {
-   "id": "443",
-   "name": "KUT cafe",
-   "address": "일산서구 대산로211번길 13",
-   "province": "Gyeonggi",
-   "city_as_listed": "Goyang",
-   "phone": "010-6689-1403, 010-3054-8308",
-   "telegram": "",
-   "instagram": "",
-   "tiktok": "",
-   "menu_url": "",
-   "naver_map": "https://naver.me/5iTVrbmO",
-   "kakao_map": "https://kko.kakao.com/jQvHQBxkD0",
-   "google_maps": "https://www.google.com/maps/search/?api=1&query=37.67761661364,126.754809909785",
-   "lat": 37.67761661364,
-   "lon": 126.754809909785,
-   "hours_or_note": "",
-   "rating": 3.5,
-   "review_count": 8,
-   "category": "Restaurant",
-   "photo_url": "https://vegukin-api.duckdns.org/Photos/443",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/443",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/792"
   },
   {
    "id": "226",
@@ -1797,7 +1550,7 @@
    "address": "경기 광주시 역동 39-11",
    "province": "Gyeonggi",
    "city_as_listed": "Gwangju",
-   "phone": "010-7990-7030, 010-8441-6444",
+   "phone": "010-7990-7030,\n010-8441-6444",
    "telegram": "",
    "instagram": "",
    "tiktok": "",
@@ -1812,10 +1565,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/226",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/226",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/226"
   },
   {
    "id": "61",
@@ -1838,10 +1588,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/61",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/61",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/61"
   },
   {
    "id": "883",
@@ -1864,10 +1611,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/883",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/883",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/883"
   },
   {
    "id": "757",
@@ -1890,10 +1634,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/757",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/757",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/757"
   },
   {
    "id": "631",
@@ -1916,10 +1657,7 @@
    "review_count": 9,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/631",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/631",
-   "flags": "Also listed in the Shops report as #632 'Mazza Milliy Taomlari Do'koni'.",
-   "also_in_shops": "632",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/631"
   },
   {
    "id": "530",
@@ -1942,10 +1680,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/530",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/530",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/530"
   },
   {
    "id": "133",
@@ -1968,10 +1703,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/133",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/133",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/133"
   },
   {
    "id": "128",
@@ -1994,10 +1726,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/128",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/128",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/128"
   },
   {
    "id": "844",
@@ -2020,10 +1749,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/844",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/844",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/844"
   },
   {
    "id": "139",
@@ -2046,10 +1772,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/139",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/139",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/139"
   },
   {
    "id": "431",
@@ -2072,10 +1795,7 @@
    "review_count": 7,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/431",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/431",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/431"
   },
   {
    "id": "388",
@@ -2098,10 +1818,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/388",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/388",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/388"
   },
   {
    "id": "4",
@@ -2124,10 +1841,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/4",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/4",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/4"
   },
   {
    "id": "32",
@@ -2150,10 +1864,7 @@
    "review_count": 8,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/32",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/32",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/32"
   },
   {
    "id": "259",
@@ -2176,10 +1887,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/259",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/259",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/259"
   },
   {
    "id": "267",
@@ -2202,10 +1910,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/267",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/267",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/267"
   },
   {
    "id": "231",
@@ -2228,10 +1933,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/231",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/231",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/231"
   },
   {
    "id": "26",
@@ -2254,10 +1956,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/26",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/26",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/26"
   },
   {
    "id": "377",
@@ -2280,10 +1979,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/377",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/377",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/377"
   },
   {
    "id": "843",
@@ -2306,10 +2002,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/843",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/843",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/843"
   },
   {
    "id": "740",
@@ -2332,10 +2025,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/740",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/740",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/740"
   },
   {
    "id": "852",
@@ -2358,10 +2048,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/852",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/852",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/852"
   },
   {
    "id": "504",
@@ -2384,10 +2071,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/504",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/504",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/504"
   },
   {
    "id": "741",
@@ -2410,10 +2094,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/741",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/741",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/741"
   },
   {
    "id": "793",
@@ -2436,10 +2117,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/793",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/793",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/793"
   },
   {
    "id": "731",
@@ -2462,10 +2140,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/731",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/731",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/731"
   },
   {
    "id": "522",
@@ -2488,10 +2163,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/522",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/522",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/522"
   },
   {
    "id": "359",
@@ -2514,10 +2186,7 @@
    "review_count": 9,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/359",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/359",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/359"
   },
   {
    "id": "88",
@@ -2540,10 +2209,7 @@
    "review_count": 6,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/88",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/88",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/88"
   },
   {
    "id": "235",
@@ -2566,10 +2232,7 @@
    "review_count": 6,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/235",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/235",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/235"
   },
   {
    "id": "511",
@@ -2592,10 +2255,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/511",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/511",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/511"
   },
   {
    "id": "590",
@@ -2618,10 +2278,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/590",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/590",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/590"
   },
   {
    "id": "525",
@@ -2644,10 +2301,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/525",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/525",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/525"
   },
   {
    "id": "442",
@@ -2670,10 +2324,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/442",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/442",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/442"
   },
   {
    "id": "457",
@@ -2696,10 +2347,7 @@
    "review_count": 9,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/457",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/457",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/457"
   },
   {
    "id": "130",
@@ -2722,10 +2370,7 @@
    "review_count": 9,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/130",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/130",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/130"
   },
   {
    "id": "152",
@@ -2748,10 +2393,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/152",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/152",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/152"
   },
   {
    "id": "86",
@@ -2774,10 +2416,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/86",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/86",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/86"
   },
   {
    "id": "759",
@@ -2800,10 +2439,7 @@
    "review_count": 6,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/759",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/759",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/759"
   },
   {
    "id": "777",
@@ -2826,10 +2462,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/777",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/777",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/777"
   },
   {
    "id": "105",
@@ -2852,10 +2485,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/105",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/105",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/105"
   },
   {
    "id": "663",
@@ -2874,14 +2504,11 @@
    "lat": 37.8273012567607,
    "lon": 127.145828859681,
    "hours_or_note": "Работает без выходных с\n11ч-23ч",
-   "rating": 0,
-   "review_count": 0,
+   "rating": 5.0,
+   "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/663",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/663",
-   "flags": "Same place as shop #664 'Bazar City Market' (same address, phone and Naver link); looks like a shop.",
-   "also_in_shops": "664",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/663"
   },
   {
    "id": "208",
@@ -2904,10 +2531,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/208",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/208",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/208"
   },
   {
    "id": "171",
@@ -2930,10 +2554,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/171",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/171",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/171"
   },
   {
    "id": "203",
@@ -2956,10 +2577,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/203",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/203",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/203"
   },
   {
    "id": "107",
@@ -2982,10 +2600,7 @@
    "review_count": 6,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/107",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/107",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/107"
   },
   {
    "id": "412",
@@ -3008,10 +2623,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/412",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/412",
-   "flags": "Name says 'bread' (bakery).",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/412"
   },
   {
    "id": "696",
@@ -3034,10 +2646,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/696",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/696",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/696"
   },
   {
    "id": "513",
@@ -3060,10 +2669,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/513",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/513",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/513"
   },
   {
    "id": "661",
@@ -3086,10 +2692,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/661",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/661",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/661"
   },
   {
    "id": "882",
@@ -3112,10 +2715,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/882",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/882",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/882"
   },
   {
    "id": "117",
@@ -3138,10 +2738,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/117",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/117",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/117"
   },
   {
    "id": "512",
@@ -3164,10 +2761,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/512",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/512",
-   "flags": "Also listed in the Shops report as #779 'Muslima Cafe Market'.",
-   "also_in_shops": "779",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/512"
   },
   {
    "id": "881",
@@ -3190,10 +2784,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/881",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/881",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/881"
   },
   {
    "id": "23",
@@ -3216,10 +2807,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/23",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/23",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/23"
   },
   {
    "id": "856",
@@ -3242,10 +2830,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/856",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/856",
-   "flags": "Also listed in the Shops report as #622 'Mezana Market'.",
-   "also_in_shops": "622",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/856"
   },
   {
    "id": "847",
@@ -3268,10 +2853,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/847",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/847",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/847"
   },
   {
    "id": "399",
@@ -3294,10 +2876,7 @@
    "review_count": 6,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/399",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/399",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/399"
   },
   {
    "id": "31",
@@ -3320,10 +2899,7 @@
    "review_count": 6,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/31",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/31",
-   "flags": "Also listed in the Shops report as #559 'Food Zone'.",
-   "also_in_shops": "559",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/31"
   },
   {
    "id": "729",
@@ -3346,10 +2922,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/729",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/729",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/729"
   },
   {
    "id": "842",
@@ -3372,10 +2945,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/842",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/842",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/842"
   },
   {
    "id": "866",
@@ -3398,36 +2968,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/866",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/866",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
-  },
-  {
-   "id": "683",
-   "name": "Troy Kebab",
-   "address": "수원시 영통구 덕영대로 1689 102호",
-   "province": "Gyeonggi",
-   "city_as_listed": "Suwon-si",
-   "phone": "010-3714-9508",
-   "telegram": "",
-   "instagram": "https://www.instagram.com/troykebabsuwon/",
-   "tiktok": "",
-   "menu_url": "",
-   "naver_map": "https://naver.me/5jBXrMUN",
-   "kakao_map": "https://kko.kakao.com/umlHkVqmlZ",
-   "google_maps": "https://www.google.com/maps/search/?api=1&query=37.2479777730091,127.076031384497",
-   "lat": 37.2479777730091,
-   "lon": 127.076031384497,
-   "hours_or_note": "Ish vaqti: 10:00 - 22:00 gacha",
-   "rating": 4.3,
-   "review_count": 6,
-   "category": "Restaurant",
-   "photo_url": "https://vegukin-api.duckdns.org/Photos/683",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/683",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/866"
   },
   {
    "id": "533",
@@ -3450,10 +2991,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/533",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/533",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/533"
   },
   {
    "id": "645",
@@ -3476,10 +3014,7 @@
    "review_count": 8,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/645",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/645",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/645"
   },
   {
    "id": "450",
@@ -3502,10 +3037,7 @@
    "review_count": 14,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/450",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/450",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/450"
   },
   {
    "id": "76",
@@ -3528,10 +3060,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/76",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/76",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/76"
   },
   {
    "id": "678",
@@ -3554,10 +3083,7 @@
    "review_count": 6,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/678",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/678",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/678"
   },
   {
    "id": "687",
@@ -3580,10 +3106,7 @@
    "review_count": 9,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/687",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/687",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/687"
   },
   {
    "id": "240",
@@ -3606,10 +3129,7 @@
    "review_count": 6,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/240",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/240",
-   "flags": "Also listed in the Shops report as #638 'Oasis Food'.",
-   "also_in_shops": "638",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/240"
   },
   {
    "id": "115",
@@ -3632,10 +3152,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/115",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/115",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/115"
   },
   {
    "id": "891",
@@ -3658,10 +3175,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/891",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/891",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/891"
   },
   {
    "id": "636",
@@ -3684,10 +3198,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/636",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/636",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/636"
   },
   {
    "id": "163",
@@ -3710,10 +3221,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/163",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/163",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/163"
   },
   {
    "id": "653",
@@ -3736,10 +3244,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/653",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/653",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/653"
   },
   {
    "id": "141",
@@ -3762,10 +3267,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/141",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/141",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/141"
   },
   {
    "id": "374",
@@ -3788,10 +3290,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/374",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/374",
-   "flags": "Also listed in the Shops report as #574 'Faiz Restaurant'.",
-   "also_in_shops": "574",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/374"
   },
   {
    "id": "737",
@@ -3814,10 +3313,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/737",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/737",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/737"
   },
   {
    "id": "135",
@@ -3840,10 +3336,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/135",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/135",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/135"
   },
   {
    "id": "82",
@@ -3866,10 +3359,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/82",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/82",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/82"
   },
   {
    "id": "649",
@@ -3892,10 +3382,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/649",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/649",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/649"
   },
   {
    "id": "228",
@@ -3918,10 +3405,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/228",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/228",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/228"
   },
   {
    "id": "506",
@@ -3944,36 +3428,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/506",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/506",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
-  },
-  {
-   "id": "743",
-   "name": "Samarkand",
-   "address": "인천 연수구 함박로 22-1",
-   "province": "Incheon",
-   "city_as_listed": "Incheon",
-   "phone": "032-822-4734",
-   "telegram": "",
-   "instagram": "",
-   "tiktok": "",
-   "menu_url": "",
-   "naver_map": "https://naver.me/ID3f3Nrx",
-   "kakao_map": "https://kko.to/eS09ParkFc",
-   "google_maps": "https://www.google.com/maps/search/?api=1&query=37.4257236940802,126.679693441148",
-   "lat": 37.4257236940802,
-   "lon": 126.679693441148,
-   "hours_or_note": "",
-   "rating": 0,
-   "review_count": 0,
-   "category": "Restaurant",
-   "photo_url": "https://vegukin-api.duckdns.org/Photos/743",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/743",
-   "flags": "Also listed in the Shops report as #744 'Samarkand'.",
-   "also_in_shops": "744",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/506"
   },
   {
    "id": "145",
@@ -3996,10 +3451,30 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/145",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/145",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/145"
+  },
+  {
+   "id": "743",
+   "name": "Samarkand",
+   "address": "인천 연수구 함박로 22-1",
+   "province": "Incheon",
+   "city_as_listed": "Incheon",
+   "phone": "032-822-4734",
+   "telegram": "",
+   "instagram": "",
+   "tiktok": "",
+   "menu_url": "",
+   "naver_map": "https://naver.me/ID3f3Nrx",
+   "kakao_map": "https://kko.to/eS09ParkFc",
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=37.4257236940802,126.679693441148",
+   "lat": 37.4257236940802,
+   "lon": 126.679693441148,
+   "hours_or_note": "",
+   "rating": 0,
+   "review_count": 0,
+   "category": "Restaurant",
+   "photo_url": "https://vegukin-api.duckdns.org/Photos/743",
+   "source_record": "https://vegukin-api.duckdns.org/api/place/743"
   },
   {
    "id": "505",
@@ -4022,10 +3497,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/505",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/505",
-   "flags": "Also listed in the Shops report as #553 'Shohona Halal Mart'.",
-   "also_in_shops": "553",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/505"
   },
   {
    "id": "427",
@@ -4048,10 +3520,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/427",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/427",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/427"
   },
   {
    "id": "244",
@@ -4074,10 +3543,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/244",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/244",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/244"
   },
   {
    "id": "249",
@@ -4100,10 +3566,7 @@
    "review_count": 4,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/249",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/249",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/249"
   },
   {
    "id": "400",
@@ -4126,10 +3589,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/400",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/400",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/400"
   },
   {
    "id": "451",
@@ -4152,10 +3612,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/451",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/451",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/451"
   },
   {
    "id": "154",
@@ -4178,10 +3635,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/154",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/154",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/154"
   },
   {
    "id": "860",
@@ -4204,10 +3658,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/860",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/860",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/860"
   },
   {
    "id": "879",
@@ -4230,10 +3681,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/879",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/879",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/879"
   },
   {
    "id": "755",
@@ -4256,10 +3704,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/755",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/755",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/755"
   },
   {
    "id": "855",
@@ -4282,10 +3727,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/855",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/855",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/855"
   },
   {
    "id": "534",
@@ -4308,10 +3750,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/534",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/534",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/534"
   },
   {
    "id": "872",
@@ -4334,10 +3773,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/872",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/872",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/872"
   },
   {
    "id": "21",
@@ -4360,10 +3796,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/21",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/21",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/21"
   },
   {
    "id": "343",
@@ -4386,10 +3819,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/343",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/343",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/343"
   },
   {
    "id": "214",
@@ -4412,10 +3842,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/214",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/214",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/214"
   },
   {
    "id": "805",
@@ -4438,10 +3865,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/805",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/805",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/805"
   },
   {
    "id": "109",
@@ -4464,10 +3888,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/109",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/109",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/109"
   },
   {
    "id": "83",
@@ -4490,10 +3911,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/83",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/83",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/83"
   },
   {
    "id": "143",
@@ -4516,10 +3934,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/143",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/143",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/143"
   },
   {
    "id": "809",
@@ -4542,10 +3957,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/809",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/809",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/809"
   },
   {
    "id": "811",
@@ -4568,10 +3980,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/811",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/811",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/811"
   },
   {
    "id": "524",
@@ -4594,10 +4003,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/524",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/524",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/524"
   },
   {
    "id": "2",
@@ -4620,10 +4026,7 @@
    "review_count": 9,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/2",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/2",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/2"
   },
   {
    "id": "440",
@@ -4646,10 +4049,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/440",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/440",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/440"
   },
   {
    "id": "175",
@@ -4672,10 +4072,7 @@
    "review_count": 6,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/175",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/175",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/175"
   },
   {
    "id": "528",
@@ -4698,10 +4095,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/528",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/528",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/528"
   },
   {
    "id": "160",
@@ -4724,10 +4118,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/160",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/160",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/160"
   },
   {
    "id": "413",
@@ -4750,10 +4141,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/413",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/413",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/413"
   },
   {
    "id": "364",
@@ -4776,10 +4164,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/364",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/364",
-   "flags": "Also listed in the Shops report as #571 'Muslim Halal Market'.",
-   "also_in_shops": "571",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/364"
   },
   {
    "id": "365",
@@ -4802,10 +4187,7 @@
    "review_count": 4,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/365",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/365",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/365"
   },
   {
    "id": "220",
@@ -4828,10 +4210,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/220",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/220",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/220"
   },
   {
    "id": "849",
@@ -4854,10 +4233,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/849",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/849",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/849"
   },
   {
    "id": "635",
@@ -4880,10 +4256,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/635",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/635",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/635"
   },
   {
    "id": "850",
@@ -4906,10 +4279,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/850",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/850",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/850"
   },
   {
    "id": "36",
@@ -4932,10 +4302,7 @@
    "review_count": 10,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/36",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/36",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/36"
   },
   {
    "id": "1",
@@ -4958,10 +4325,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/1-1",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/1",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/1"
   },
   {
    "id": "63",
@@ -4984,10 +4348,7 @@
    "review_count": 4,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/63",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/63",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/63"
   },
   {
    "id": "362",
@@ -5010,10 +4371,7 @@
    "review_count": 4,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/362",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/362",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/362"
   },
   {
    "id": "237",
@@ -5036,10 +4394,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/237",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/237",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/237"
   },
   {
    "id": "87",
@@ -5062,10 +4417,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/87",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/87",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/87"
   },
   {
    "id": "95",
@@ -5088,10 +4440,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/95",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/95",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/95"
   },
   {
    "id": "867",
@@ -5114,10 +4463,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/867",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/867",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/867"
   },
   {
    "id": "173",
@@ -5140,10 +4486,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/173",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/173",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/173"
   },
   {
    "id": "72",
@@ -5151,7 +4494,7 @@
    "address": "충북 음성군 대소면 대동로 863 1층 (대소면 삼정리)",
    "province": "Chungcheongbuk-do",
    "city_as_listed": "Eumsong",
-   "phone": "010-8489-9848, 010-5888-6533",
+   "phone": "010-8489-9848,\n010-5888-6533",
    "telegram": "",
    "instagram": "",
    "tiktok": "",
@@ -5166,10 +4509,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/72",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/72",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/72"
   },
   {
    "id": "854",
@@ -5192,10 +4532,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/854",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/854",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/854"
   },
   {
    "id": "689",
@@ -5218,10 +4555,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/689",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/689",
-   "flags": "Also listed in the Shops report as #690 'Сказка'.",
-   "also_in_shops": "690",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/689"
   },
   {
    "id": "712",
@@ -5244,10 +4578,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/712",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/712",
-   "flags": "Also listed in the Shops report as #713 'Toshkent'.",
-   "also_in_shops": "713",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/712"
   },
   {
    "id": "526",
@@ -5270,10 +4601,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/526",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/526",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/526"
   },
   {
    "id": "665",
@@ -5296,10 +4624,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/665",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/665",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/665"
   },
   {
    "id": "127",
@@ -5322,10 +4647,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/127",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/127",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/127"
   },
   {
    "id": "446",
@@ -5348,36 +4670,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/446",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/446",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
-  },
-  {
-   "id": "38",
-   "name": "Halal food oshxonasi",
-   "address": "충북 진천군 진천읍 중앙서로 23-1",
-   "province": "Chungcheongbuk-do",
-   "city_as_listed": "Jincheon",
-   "phone": "010-5838-8329",
-   "telegram": "",
-   "instagram": "",
-   "tiktok": "",
-   "menu_url": "",
-   "naver_map": "https://naver.me/5Zv3Q1dA",
-   "kakao_map": "http://kko.to/COA0oPG69P",
-   "google_maps": "https://www.google.com/maps/search/?api=1&query=36.8576089757562,127.442309366192",
-   "lat": 36.8576089757562,
-   "lon": 127.442309366192,
-   "hours_or_note": "",
-   "rating": 4.0,
-   "review_count": 4,
-   "category": "Restaurant",
-   "photo_url": "https://vegukin-api.duckdns.org/Photos/38",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/38",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/446"
   },
   {
    "id": "129",
@@ -5400,10 +4693,30 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/129",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/129",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/129"
+  },
+  {
+   "id": "38",
+   "name": "Halal food oshxonasi",
+   "address": "충북 진천군 진천읍 중앙서로 23-1",
+   "province": "Chungcheongbuk-do",
+   "city_as_listed": "Jincheon",
+   "phone": "010-5838-8329",
+   "telegram": "",
+   "instagram": "",
+   "tiktok": "",
+   "menu_url": "",
+   "naver_map": "https://naver.me/5Zv3Q1dA",
+   "kakao_map": "http://kko.to/COA0oPG69P",
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=36.8576089757562,127.442309366192",
+   "lat": 36.8576089757562,
+   "lon": 127.442309366192,
+   "hours_or_note": "",
+   "rating": 4.0,
+   "review_count": 4,
+   "category": "Restaurant",
+   "photo_url": "https://vegukin-api.duckdns.org/Photos/38",
+   "source_record": "https://vegukin-api.duckdns.org/api/place/38"
   },
   {
    "id": "675",
@@ -5426,10 +4739,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/675",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/675",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/675"
   },
   {
    "id": "547",
@@ -5452,10 +4762,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/547",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/547",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/547"
   },
   {
    "id": "892",
@@ -5478,10 +4785,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/892",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/892",
-   "flags": "Also listed in the Shops report as #893 'Marhabo Market'.",
-   "also_in_shops": "893",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/892"
   },
   {
    "id": "510",
@@ -5504,10 +4808,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/510",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/510",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/510"
   },
   {
    "id": "341",
@@ -5530,10 +4831,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/341",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/341",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/341"
   },
   {
    "id": "394",
@@ -5556,10 +4854,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/394",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/394",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/394"
   },
   {
    "id": "726",
@@ -5582,10 +4877,7 @@
    "review_count": 4,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/726",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/726",
-   "flags": "Also listed in the Shops report as #727 'City Market'.",
-   "also_in_shops": "727",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/726"
   },
   {
    "id": "694",
@@ -5608,10 +4900,7 @@
    "review_count": 12,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/694",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/694",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/694"
   },
   {
    "id": "736",
@@ -5634,10 +4923,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/736",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/736",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/736"
   },
   {
    "id": "859",
@@ -5660,10 +4946,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/859",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/859",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/859"
   },
   {
    "id": "735",
@@ -5686,10 +4969,7 @@
    "review_count": 4,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/735",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/735",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/735"
   },
   {
    "id": "679",
@@ -5712,10 +4992,7 @@
    "review_count": 6,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/679",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/679",
-   "flags": "Also listed in the Shops report as #680 'Мельница'.",
-   "also_in_shops": "680",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/679"
   },
   {
    "id": "672",
@@ -5738,15 +5015,12 @@
    "review_count": 4,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/672",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/672",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/672"
   },
   {
    "id": "421",
    "name": "Amina Restaraunt",
-   "address": "충남 천안시 동남구 병천면 충절로 1608",
+   "address": "충남 천안시 동남구 병천면 충절로 1608 ",
    "province": "Chungcheongnam-do",
    "city_as_listed": "Cheonan",
    "phone": "",
@@ -5764,10 +5038,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/421",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/421",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/421"
   },
   {
    "id": "51",
@@ -5790,10 +5061,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/51",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/51",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/51"
   },
   {
    "id": "502",
@@ -5816,10 +5084,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/502",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/502",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/502"
   },
   {
    "id": "609",
@@ -5842,10 +5107,7 @@
    "review_count": 12,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/609",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/609",
-   "flags": "Also listed in the Shops report as #610 'Choyxona Khiva'.",
-   "also_in_shops": "610",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/609"
   },
   {
    "id": "702",
@@ -5868,10 +5130,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/702",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/702",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/702"
   },
   {
    "id": "94",
@@ -5894,10 +5153,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/94",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/94",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/94"
   },
   {
    "id": "58",
@@ -5920,10 +5176,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/58",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/58",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/58"
   },
   {
    "id": "875",
@@ -5946,10 +5199,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/875",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/875",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/875"
   },
   {
    "id": "630",
@@ -5972,10 +5222,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/630",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/630",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/630"
   },
   {
    "id": "69",
@@ -5998,10 +5245,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/69",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/69",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/69"
   },
   {
    "id": "370",
@@ -6024,10 +5268,7 @@
    "review_count": 7,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/370",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/370",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/370"
   },
   {
    "id": "22",
@@ -6050,10 +5291,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/22",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/22",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/22"
   },
   {
    "id": "705",
@@ -6076,14 +5314,11 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/705",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/705",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/705"
   },
   {
    "id": "807",
-   "name": "Shams Restaurant",
+   "name": "Shams Restaurant ",
    "address": "충청남도 당진시 합덕읍 미락 1안길 28",
    "province": "Chungcheongnam-do",
    "city_as_listed": "Dangjin-si",
@@ -6102,10 +5337,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/807",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/807",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/807"
   },
   {
    "id": "189",
@@ -6128,10 +5360,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/189",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/189",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/189"
   },
   {
    "id": "517",
@@ -6154,10 +5383,7 @@
    "review_count": 4,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/517",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/517",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/517"
   },
   {
    "id": "162",
@@ -6180,10 +5406,7 @@
    "review_count": 18,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/162",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/162",
-   "flags": "Also listed in the Shops report as #647 'Afiya Halal Market'.",
-   "also_in_shops": "647",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/162"
   },
   {
    "id": "334",
@@ -6206,10 +5429,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/334",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/334",
-   "flags": "Also listed in the Shops report as #560 'Chayhana Mart'.",
-   "also_in_shops": "560",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/334"
   },
   {
    "id": "177",
@@ -6232,10 +5452,7 @@
    "review_count": 4,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/177",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/177",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/177"
   },
   {
    "id": "329",
@@ -6258,10 +5475,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/329",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/329",
-   "flags": "University student cafeteria; may not be a marketing target.",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/329"
   },
   {
    "id": "230",
@@ -6284,10 +5498,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/230",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/230",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/230"
   },
   {
    "id": "30",
@@ -6310,10 +5521,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/30",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/30",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/30"
   },
   {
    "id": "604",
@@ -6336,10 +5544,7 @@
    "review_count": 7,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/604",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/604",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/604"
   },
   {
    "id": "738",
@@ -6362,10 +5567,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/738",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/738",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/738"
   },
   {
    "id": "391",
@@ -6388,10 +5590,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/391",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/391",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/391"
   },
   {
    "id": "868",
@@ -6414,10 +5613,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/868",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/868",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/868"
   },
   {
    "id": "857",
@@ -6440,10 +5636,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/857",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/857",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/857"
   },
   {
    "id": "383",
@@ -6466,10 +5659,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/383",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/383",
-   "flags": "Also listed in the Shops report as #766 'Korzinka'.",
-   "also_in_shops": "766",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/383"
   },
   {
    "id": "157",
@@ -6492,10 +5682,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/157",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/157",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/157"
   },
   {
    "id": "67",
@@ -6518,10 +5705,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/67",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/67",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/67"
   },
   {
    "id": "776",
@@ -6544,10 +5728,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/776",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/776",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/776"
   },
   {
    "id": "407",
@@ -6570,10 +5751,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/407",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/407",
-   "flags": "Also listed in the Shops report as #785 'Dunyo Mart'.",
-   "also_in_shops": "785",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/407"
   },
   {
    "id": "53",
@@ -6596,10 +5774,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/53",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/53",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/53"
   },
   {
    "id": "56",
@@ -6622,10 +5797,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/56",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/56",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/56"
   },
   {
    "id": "415",
@@ -6648,10 +5820,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/415",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/415",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/415"
   },
   {
    "id": "654",
@@ -6674,10 +5843,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/654",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/654",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/654"
   },
   {
    "id": "876",
@@ -6700,10 +5866,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/876",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/876",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/876"
   },
   {
    "id": "874",
@@ -6726,10 +5889,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/874",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/874",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/874"
   },
   {
    "id": "821",
@@ -6752,10 +5912,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/821",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/821",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/821"
   },
   {
    "id": "54",
@@ -6778,10 +5935,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/54",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/54",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/54"
   },
   {
    "id": "802",
@@ -6804,10 +5958,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/802",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/802",
-   "flags": "'Nonvoe' = bakery.",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/802"
   },
   {
    "id": "544",
@@ -6830,10 +5981,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/544",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/544",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/544"
   },
   {
    "id": "808",
@@ -6856,10 +6004,7 @@
    "review_count": 6,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/808",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/808",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/808"
   },
   {
    "id": "134",
@@ -6882,10 +6027,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/134",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/134",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/134"
   },
   {
    "id": "508",
@@ -6908,10 +6050,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/508",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/508",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/508"
   },
   {
    "id": "194",
@@ -6934,10 +6073,7 @@
    "review_count": 6,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/194",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/194",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/194"
   },
   {
    "id": "131",
@@ -6960,10 +6096,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/131",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/131",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/131"
   },
   {
    "id": "354",
@@ -6986,10 +6119,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/354",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/354",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/354"
   },
   {
    "id": "886",
@@ -7012,10 +6142,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/886",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/886",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/886"
   },
   {
    "id": "429",
@@ -7038,10 +6165,7 @@
    "review_count": 7,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/429",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/429",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/429"
   },
   {
    "id": "601",
@@ -7064,10 +6188,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/601",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/601",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/601"
   },
   {
    "id": "770",
@@ -7090,10 +6211,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/770",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/770",
-   "flags": "Also listed in the Shops report as #771 'Ibrohim Ota'.",
-   "also_in_shops": "771",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/770"
   },
   {
    "id": "404",
@@ -7116,10 +6234,7 @@
    "review_count": 4,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/404",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/404",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/404"
   },
   {
    "id": "725",
@@ -7142,10 +6257,7 @@
    "review_count": 8,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/725",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/725",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/725"
   },
   {
    "id": "101",
@@ -7168,10 +6280,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/101",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/101",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/101"
   },
   {
    "id": "685",
@@ -7194,10 +6303,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/685",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/685",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/685"
   },
   {
    "id": "602",
@@ -7220,10 +6326,7 @@
    "review_count": 4,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/602",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/602",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/602"
   },
   {
    "id": "118",
@@ -7246,10 +6349,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/118",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/118",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/118"
   },
   {
    "id": "828",
@@ -7272,10 +6372,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/828",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/828",
-   "flags": "Name says 'Bakery'.",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/828"
   },
   {
    "id": "368",
@@ -7298,10 +6395,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/368",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/368",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/368"
   },
   {
    "id": "49",
@@ -7324,10 +6418,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/49",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/49",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/49"
   },
   {
    "id": "390",
@@ -7350,10 +6441,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/390",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/390",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/390"
   },
   {
    "id": "229",
@@ -7376,10 +6464,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/229",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/229",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/229"
   },
   {
    "id": "723",
@@ -7402,10 +6487,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/723",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/723",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/723"
   },
   {
    "id": "747",
@@ -7428,10 +6510,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/747",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/747",
-   "flags": "Also listed in the Shops report as #746 'Muslim Market'.",
-   "also_in_shops": "746",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/747"
   },
   {
    "id": "681",
@@ -7454,10 +6533,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/681",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/681",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/681"
   },
   {
    "id": "682",
@@ -7480,10 +6556,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/682",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/682",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/682"
   },
   {
    "id": "812",
@@ -7506,36 +6579,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/812",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/812",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
-  },
-  {
-   "id": "424",
-   "name": "Istanbul Kebab",
-   "address": "여수시 대학로 41, 1층",
-   "province": "Jeollanam-do",
-   "city_as_listed": "Yeosu",
-   "phone": "010-7671-7174",
-   "telegram": "",
-   "instagram": "",
-   "tiktok": "",
-   "menu_url": "",
-   "naver_map": "https://naver.me/F0zUeNDr",
-   "kakao_map": "https://kko.kakao.com/nBNCTxe5-A",
-   "google_maps": "https://www.google.com/maps/search/?api=1&query=34.7731071576031,127.702219533989",
-   "lat": 34.7731071576031,
-   "lon": 127.702219533989,
-   "hours_or_note": "Ish vaqti: 11:00 - 22:00 gacha",
-   "rating": 4.0,
-   "review_count": 1,
-   "category": "Restaurant",
-   "photo_url": "https://vegukin-api.duckdns.org/Photos/424",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/424",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/812"
   },
   {
    "id": "221",
@@ -7558,10 +6602,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/221",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/221",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/221"
   },
   {
    "id": "814",
@@ -7584,10 +6625,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/814",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/814",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/814"
   },
   {
    "id": "774",
@@ -7610,10 +6648,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/774",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/774",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/774"
   },
   {
    "id": "257",
@@ -7636,10 +6671,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/257",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/257",
-   "flags": "Name says 'mart' (shop), not a restaurant; no contact listed.",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/257"
   },
   {
    "id": "119",
@@ -7662,10 +6694,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/119",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/119",
-   "flags": "Also listed in the Shops report as #658 'Muslim Cuisine Market'.",
-   "also_in_shops": "658",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/119"
   },
   {
    "id": "197",
@@ -7688,10 +6717,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/197",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/197",
-   "flags": "Also listed in the Shops report as #566 'Turkiston'.",
-   "also_in_shops": "566",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/197"
   },
   {
    "id": "212",
@@ -7714,10 +6740,7 @@
    "review_count": 6,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/212",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/212",
-   "flags": "Also listed in the Shops report as #613 'Al-Aziz Makro Market'.",
-   "also_in_shops": "613",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/212"
   },
   {
    "id": "796",
@@ -7740,10 +6763,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/796",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/796",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/796"
   },
   {
    "id": "637",
@@ -7766,10 +6786,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/637",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/637",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/637"
   },
   {
    "id": "606",
@@ -7792,10 +6809,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/606",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/606",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/606"
   },
   {
    "id": "724",
@@ -7818,10 +6832,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/724",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/724",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/724"
   },
   {
    "id": "730",
@@ -7844,10 +6855,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/730",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/730",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/730"
   },
   {
    "id": "797",
@@ -7870,10 +6878,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/797",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/797",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/797"
   },
   {
    "id": "885",
@@ -7896,10 +6901,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/885",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/885",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/885"
   },
   {
    "id": "531",
@@ -7907,7 +6909,7 @@
    "address": "경북 구미시 문화로 2",
    "province": "Gyeongsangbuk-do",
    "city_as_listed": "Gumi-si",
-   "phone": "054-456-9222",
+   "phone": "054-456-9222,",
    "telegram": "",
    "instagram": "",
    "tiktok": "",
@@ -7922,10 +6924,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/531",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/531",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/531"
   },
   {
    "id": "865",
@@ -7948,10 +6947,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/865",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/865",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/865"
   },
   {
    "id": "411",
@@ -7974,10 +6970,7 @@
    "review_count": 4,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/411",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/411",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/411"
   },
   {
    "id": "877",
@@ -8000,10 +6993,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/877",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/877",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/877"
   },
   {
    "id": "59",
@@ -8026,10 +7016,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/59",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/59",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/59"
   },
   {
    "id": "156",
@@ -8052,10 +7039,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/156",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/156",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/156"
   },
   {
    "id": "538",
@@ -8078,10 +7062,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/538",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/538",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/538"
   },
   {
    "id": "643",
@@ -8104,10 +7085,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/643",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/643",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/643"
   },
   {
    "id": "599",
@@ -8130,10 +7108,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/599",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/599",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/599"
   },
   {
    "id": "625",
@@ -8156,10 +7131,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/625",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/625",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/625"
   },
   {
    "id": "624",
@@ -8182,10 +7154,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/624",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/624",
-   "flags": "Also listed in the Shops report as #750 'Hadiya'.",
-   "also_in_shops": "750",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/624"
   },
   {
    "id": "516",
@@ -8208,10 +7177,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/516",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/516",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/516"
   },
   {
    "id": "773",
@@ -8234,10 +7200,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/773",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/773",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/773"
   },
   {
    "id": "537",
@@ -8260,10 +7223,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/537",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/537",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/537"
   },
   {
    "id": "838",
@@ -8286,10 +7246,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/838",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/838",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/838"
   },
   {
    "id": "823",
@@ -8312,10 +7269,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/823",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/823",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/823"
   },
   {
    "id": "445",
@@ -8338,10 +7292,7 @@
    "review_count": 9,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/445",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/445",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/445"
   },
   {
    "id": "716",
@@ -8364,10 +7315,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/716",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/716",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/716"
   },
   {
    "id": "546",
@@ -8390,10 +7338,7 @@
    "review_count": 10,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/546",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/546",
-   "flags": "Also listed in the Shops report as #552 'Muslim Market'.",
-   "also_in_shops": "552",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/546"
   },
   {
    "id": "798",
@@ -8416,10 +7361,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/798",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/798",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": "Same phone as #387 'Uz Samarkand', about 18 m away."
+   "source_record": "https://vegukin-api.duckdns.org/api/place/798"
   },
   {
    "id": "387",
@@ -8442,10 +7384,7 @@
    "review_count": 4,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/387",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/387",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": "Same phone as #798 'Uz Samarkand Tandir Somsa', about 18 m away."
+   "source_record": "https://vegukin-api.duckdns.org/api/place/387"
   },
   {
    "id": "148",
@@ -8468,10 +7407,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/148",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/148",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/148"
   },
   {
    "id": "79",
@@ -8494,10 +7430,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/79",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/79",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/79"
   },
   {
    "id": "106",
@@ -8520,10 +7453,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/106",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/106",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/106"
   },
   {
    "id": "889",
@@ -8546,10 +7476,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/889",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/889",
-   "flags": "Also listed in the Shops report as #890 'Choyhona'.",
-   "also_in_shops": "890",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/889"
   },
   {
    "id": "760",
@@ -8572,10 +7499,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/760",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/760",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/760"
   },
   {
    "id": "430",
@@ -8598,10 +7522,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/430",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/430",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/430"
   },
   {
    "id": "380",
@@ -8624,10 +7545,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/380",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/380",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/380"
   },
   {
    "id": "121",
@@ -8650,10 +7568,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/121",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/121",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/121"
   },
   {
    "id": "16",
@@ -8676,10 +7591,7 @@
    "review_count": 9,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/16",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/16",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/16"
   },
   {
    "id": "780",
@@ -8702,10 +7614,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/780",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/780",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/780"
   },
   {
    "id": "853",
@@ -8728,10 +7637,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/853",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/853",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/853"
   },
   {
    "id": "829",
@@ -8754,10 +7660,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/829",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/829",
-   "flags": "Name says 'Bakery'.",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/829"
   },
   {
    "id": "869",
@@ -8780,10 +7683,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/869",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/869",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/869"
   },
   {
    "id": "29",
@@ -8806,10 +7706,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/29",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/29",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/29"
   },
   {
    "id": "669",
@@ -8832,10 +7729,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/669",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/669",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/669"
   },
   {
    "id": "454",
@@ -8858,10 +7752,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/454",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/454",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/454"
   },
   {
    "id": "357",
@@ -8884,10 +7775,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/357",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/357",
-   "flags": "Also listed in the Shops report as #565 'Farg'ona'.",
-   "also_in_shops": "565",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/357"
   },
   {
    "id": "459",
@@ -8910,10 +7798,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/459",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/459",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/459"
   },
   {
    "id": "628",
@@ -8936,10 +7821,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/628",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/628",
-   "flags": "Also listed in the Shops report as #699 'Anko Market'; #629 'O'zbek Milliy Taomlar (Kebab Time)'.",
-   "also_in_shops": "699, 629",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/628"
   },
   {
    "id": "367",
@@ -8962,10 +7844,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/367",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/367",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/367"
   },
   {
    "id": "46",
@@ -8988,10 +7867,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/46",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/46",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/46"
   },
   {
    "id": "158",
@@ -9014,10 +7890,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/158",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/158",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/158"
   },
   {
    "id": "863",
@@ -9040,10 +7913,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/863",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/863",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/863"
   },
   {
    "id": "435",
@@ -9066,10 +7936,7 @@
    "review_count": 4,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/435",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/435",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/435"
   },
   {
    "id": "181",
@@ -9092,10 +7959,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/181",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/181",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/181"
   },
   {
    "id": "795",
@@ -9118,10 +7982,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/795",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/795",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/795"
   },
   {
    "id": "218",
@@ -9144,10 +8005,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/218",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/218",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/218"
   },
   {
    "id": "73",
@@ -9170,10 +8028,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/73",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/73",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/73"
   },
   {
    "id": "170",
@@ -9196,10 +8051,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/170",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/170",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/170"
   },
   {
    "id": "392",
@@ -9222,10 +8074,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/392",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/392",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/392"
   },
   {
    "id": "620",
@@ -9248,10 +8097,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/620",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/620",
-   "flags": "'Nonvoy' = bakery; same bakery name is in the shops list (#557, Hwaseong).",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/620"
   },
   {
    "id": "619",
@@ -9274,10 +8120,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/619",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/619",
-   "flags": "'Market Somsaxonasi' (somsa = pastry); kept as food place, check.",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/619"
   },
   {
    "id": "621",
@@ -9300,10 +8143,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/621",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/621",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/621"
   },
   {
    "id": "615",
@@ -9326,10 +8166,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/615",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/615",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/615"
   },
   {
    "id": "614",
@@ -9352,10 +8189,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/614",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/614",
-   "flags": "'Qassob' = butcher; same address as shop #564 'Otash Qassob'. Also listed in the Shops report as #564 'Otash Qassob'.",
-   "also_in_shops": "564",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/614"
   },
   {
    "id": "617",
@@ -9378,10 +8212,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/617",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/617",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/617"
   },
   {
    "id": "138",
@@ -9404,10 +8235,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/138",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/138",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/138"
   },
   {
    "id": "45",
@@ -9430,10 +8258,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/45",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/45",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/45"
   },
   {
    "id": "150",
@@ -9456,14 +8281,11 @@
    "review_count": 4,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/150",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/150",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/150"
   },
   {
    "id": "372",
-   "name": "Ipak yo'li 2 oshxonasi",
+   "name": "Ipak yo'li 2 oshxonasi ",
    "address": "경남 진주시 모덕로 229",
    "province": "Gyeongsangnam-do",
    "city_as_listed": "Jinju",
@@ -9482,10 +8304,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/372",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/372",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/372"
   },
   {
    "id": "519",
@@ -9508,10 +8327,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/519",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/519",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/519"
   },
   {
    "id": "611",
@@ -9534,10 +8350,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/611",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/611",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/611"
   },
   {
    "id": "452",
@@ -9560,10 +8373,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/452",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/452",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/452"
   },
   {
    "id": "77",
@@ -9586,10 +8396,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/77",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/77",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/77"
   },
   {
    "id": "378",
@@ -9612,10 +8419,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/378",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/378",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/378"
   },
   {
    "id": "345",
@@ -9638,10 +8442,7 @@
    "review_count": 2,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/345",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/345",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/345"
   },
   {
    "id": "337",
@@ -9664,10 +8465,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/337",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/337",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/337"
   },
   {
    "id": "662",
@@ -9690,10 +8488,7 @@
    "review_count": 4,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/662",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/662",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/662"
   },
   {
    "id": "437",
@@ -9716,10 +8511,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/437",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/437",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/437"
   },
   {
    "id": "384",
@@ -9742,10 +8534,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/384",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/384",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/384"
   },
   {
    "id": "426",
@@ -9768,10 +8557,7 @@
    "review_count": 9,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/426",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/426",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/426"
   },
   {
    "id": "6",
@@ -9794,10 +8580,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/6",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/6",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/6"
   },
   {
    "id": "234",
@@ -9820,10 +8603,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/234",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/234",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/234"
   },
   {
    "id": "764",
@@ -9846,10 +8626,7 @@
    "review_count": 4,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/764",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/764",
-   "flags": "Also listed in the Shops report as #763 'Baraka'.",
-   "also_in_shops": "763",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/764"
   },
   {
    "id": "761",
@@ -9872,10 +8649,7 @@
    "review_count": 7,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/761",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/761",
-   "flags": "Also listed in the Shops report as #762 'Central Cafe'.",
-   "also_in_shops": "762",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/761"
   },
   {
    "id": "656",
@@ -9898,10 +8672,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/656",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/656",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/656"
   },
   {
    "id": "521",
@@ -9924,10 +8695,7 @@
    "review_count": 13,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/521",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/521",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/521"
   },
   {
    "id": "253",
@@ -9950,10 +8718,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/253",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/253",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/253"
   },
   {
    "id": "254",
@@ -9976,10 +8741,7 @@
    "review_count": 1,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/254",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/254",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/254"
   },
   {
    "id": "667",
@@ -10002,10 +8764,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/667",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/667",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/667"
   },
   {
    "id": "116",
@@ -10028,10 +8787,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/116",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/116",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/116"
   },
   {
    "id": "603",
@@ -10054,10 +8810,7 @@
    "review_count": 3,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/603",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/603",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/603"
   },
   {
    "id": "425",
@@ -10080,10 +8833,7 @@
    "review_count": 21,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/425",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/425",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/425"
   },
   {
    "id": "848",
@@ -10106,10 +8856,7 @@
    "review_count": 5,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/848",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/848",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/848"
   },
   {
    "id": "846",
@@ -10132,10 +8879,7 @@
    "review_count": 13,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/846",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/846",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/846"
   },
   {
    "id": "845",
@@ -10158,10 +8902,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/845",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/845",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/845"
   },
   {
    "id": "715",
@@ -10184,10 +8925,7 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/715",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/715",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
+   "source_record": "https://vegukin-api.duckdns.org/api/place/715"
   },
   {
    "id": "136",
@@ -10210,37 +8948,99 @@
    "review_count": 0,
    "category": "Restaurant",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/136",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/136",
-   "flags": "",
-   "also_in_shops": "",
-   "possible_duplicate": ""
-  }
- ],
- "province_filled_from_city": [
+   "source_record": "https://vegukin-api.duckdns.org/api/place/136"
+  },
   {
    "id": "545",
    "name": "Amir Kebab",
    "address": "안양시 만안구 장내로 149번길 50",
-   "province": "Gyeonggi"
+   "province": "Unknown",
+   "city_as_listed": "Anyang-si",
+   "phone": "0507-1358-1654",
+   "telegram": "",
+   "instagram": "",
+   "tiktok": "",
+   "menu_url": "",
+   "naver_map": "https://naver.me/5EneVtfh",
+   "kakao_map": "https://kko.kakao.com/7OC6A4Meqd",
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=37.4002649904974,126.922538137801",
+   "lat": 37.4002649904974,
+   "lon": 126.922538137801,
+   "hours_or_note": "",
+   "rating": 3.0,
+   "review_count": 1,
+   "category": "Restaurant",
+   "photo_url": "https://vegukin-api.duckdns.org/Photos/545",
+   "source_record": "https://vegukin-api.duckdns.org/api/place/545"
   },
   {
    "id": "443",
    "name": "KUT cafe",
    "address": "일산서구 대산로211번길 13",
-   "province": "Gyeonggi"
+   "province": "Unknown",
+   "city_as_listed": "Goyang",
+   "phone": "010-6689-1403, 010-3054-8308",
+   "telegram": "",
+   "instagram": "",
+   "tiktok": "",
+   "menu_url": "",
+   "naver_map": "https://naver.me/5iTVrbmO",
+   "kakao_map": "https://kko.kakao.com/jQvHQBxkD0",
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=37.67761661364,126.754809909785",
+   "lat": 37.67761661364,
+   "lon": 126.754809909785,
+   "hours_or_note": "",
+   "rating": 3.5,
+   "review_count": 8,
+   "category": "Restaurant",
+   "photo_url": "https://vegukin-api.duckdns.org/Photos/443",
+   "source_record": "https://vegukin-api.duckdns.org/api/place/443"
   },
   {
    "id": "683",
    "name": "Troy Kebab",
    "address": "수원시 영통구 덕영대로 1689 102호",
-   "province": "Gyeonggi"
+   "province": "Unknown",
+   "city_as_listed": "Suwon-si",
+   "phone": "010-3714-9508",
+   "telegram": "",
+   "instagram": "https://www.instagram.com/troykebabsuwon/",
+   "tiktok": "",
+   "menu_url": "",
+   "naver_map": "https://naver.me/5jBXrMUN",
+   "kakao_map": "https://kko.kakao.com/umlHkVqmlZ",
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=37.2479777730091,127.076031384497",
+   "lat": 37.2479777730091,
+   "lon": 127.076031384497,
+   "hours_or_note": "Ish vaqti: 10:00 - 22:00 gacha",
+   "rating": 4.3,
+   "review_count": 6,
+   "category": "Restaurant",
+   "photo_url": "https://vegukin-api.duckdns.org/Photos/683",
+   "source_record": "https://vegukin-api.duckdns.org/api/place/683"
   },
   {
    "id": "424",
    "name": "Istanbul Kebab",
    "address": "여수시 대학로 41, 1층",
-   "province": "Jeollanam-do"
+   "province": "Unknown",
+   "city_as_listed": "Yeosu",
+   "phone": "010-7671-7174",
+   "telegram": "",
+   "instagram": "",
+   "tiktok": "",
+   "menu_url": "",
+   "naver_map": "https://naver.me/F0zUeNDr",
+   "kakao_map": "https://kko.kakao.com/nBNCTxe5-A",
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=34.7731071576031,127.702219533989",
+   "lat": 34.7731071576031,
+   "lon": 127.702219533989,
+   "hours_or_note": "Ish vaqti: 11:00 - 22:00 gacha",
+   "rating": 4.0,
+   "review_count": 1,
+   "category": "Restaurant",
+   "photo_url": "https://vegukin-api.duckdns.org/Photos/424",
+   "source_record": "https://vegukin-api.duckdns.org/api/place/424"
   }
- ],
- "fetched": "2026-12-14T04:54:22+09:00"
+ ]
 }

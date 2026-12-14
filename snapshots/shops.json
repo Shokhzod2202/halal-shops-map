@@ -20,6 +20,8 @@
   "Ulsan": 3,
   "Busan": 1
  },
+ "fetched": "2026-12-13T23:48:42+0000",
+ "requests": 144,
  "records": [
   {
    "id": "580",
@@ -1954,29 +1956,6 @@
    "source_record": "https://vegukin-api.duckdns.org/api/place/840"
   },
   {
-   "id": "596",
-   "name": "Storeling",
-   "address": "경북 경산시 둥지로 55-1",
-   "province": "Gyeongsangbuk-do",
-   "city_as_listed": "Gyeongsan-si",
-   "phone": "010-3143-5505",
-   "telegram": "",
-   "instagram": "",
-   "tiktok": "",
-   "menu_url": "",
-   "naver_map": "https://naver.me/xVGMSDy7",
-   "kakao_map": "https://kko.kakao.com/up07sbtloW",
-   "google_maps": "https://www.google.com/maps/search/?api=1&query=35.8420632901574,128.751682646551",
-   "lat": 35.8420632901574,
-   "lon": 128.751682646551,
-   "hours_or_note": "",
-   "rating": 0,
-   "review_count": 0,
-   "category": "Shop",
-   "photo_url": "https://vegukin-api.duckdns.org/Photos/596",
-   "source_record": "https://vegukin-api.duckdns.org/api/place/596"
-  },
-  {
    "id": "595",
    "name": "Storeling",
    "address": "경상북도 경산시 삼풍로2길 19",
@@ -1998,6 +1977,29 @@
    "category": "Shop",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/595",
    "source_record": "https://vegukin-api.duckdns.org/api/place/595"
+  },
+  {
+   "id": "596",
+   "name": "Storeling",
+   "address": "경북 경산시 둥지로 55-1",
+   "province": "Gyeongsangbuk-do",
+   "city_as_listed": "Gyeongsan-si",
+   "phone": "010-3143-5505",
+   "telegram": "",
+   "instagram": "",
+   "tiktok": "",
+   "menu_url": "",
+   "naver_map": "https://naver.me/xVGMSDy7",
+   "kakao_map": "https://kko.kakao.com/up07sbtloW",
+   "google_maps": "https://www.google.com/maps/search/?api=1&query=35.8420632901574,128.751682646551",
+   "lat": 35.8420632901574,
+   "lon": 128.751682646551,
+   "hours_or_note": "",
+   "rating": 0,
+   "review_count": 0,
+   "category": "Shop",
+   "photo_url": "https://vegukin-api.duckdns.org/Photos/596",
+   "source_record": "https://vegukin-api.duckdns.org/api/place/596"
   },
   {
    "id": "642",
@@ -2643,6 +2645,5 @@
    "photo_url": "https://vegukin-api.duckdns.org/Photos/562",
    "source_record": "https://vegukin-api.duckdns.org/api/place/562"
   }
- ],
- "fetched": "2026-12-14T01:41:29+09:00"
+ ]
 }
