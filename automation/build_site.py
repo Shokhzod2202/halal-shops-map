@@ -247,7 +247,7 @@ def main():
             try: before = open(out_abs, encoding="utf-8").read()
             except Exception: before = None
             cur = code_sha(before, True) if before is not None else None
-            use_tpl = "v2.html" if (p == "main" and CFG["pages"]["main"]["layers"]) else tpl
+            use_tpl = tpl   # main page is built from templates/main.html (new design since 2026-12-17); v2.html only builds /v2/
             n = render(use_tpl, data, meta, os.path.join(ROOT, out), rewrite_main=(p == "main" and use_tpl == "v2.html"))
             new_sha = code_sha(out_abs)
             if rec and cur and cur != rec and cur != new_sha and not a.accept_hand_edits:

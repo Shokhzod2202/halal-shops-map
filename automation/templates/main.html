@@ -161,12 +161,231 @@ body.stats-open #stats{display:block}
 .maplibregl-ctrl-bottom-right .maplibregl-ctrl{margin:0!important}
 .maplibregl-canvas{outline:none}
 #factors{display:flex;gap:6px;overflow-x:auto;margin-top:6px}
+
+/* ---- Research layers ---- */
+#layersBtn svg{display:block}
+#lp{position:absolute;left:0;right:0;bottom:0;z-index:1500;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.25);max-height:74vh;overflow:auto;-webkit-overflow-scrolling:touch;transform:translateY(105%);transition:transform .25s ease;padding:6px 16px calc(16px + env(safe-area-inset-bottom,0))}
+#lp.open{transform:none}
+#lp .lph{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;padding:10px 0 6px;z-index:2}
+#lp .lph b{font-size:18px;color:#063687}
+#lp .lpx{width:36px;height:36px;border-radius:50%;border:0;background:#eef3fb;color:#063687;font-size:22px;line-height:1}
+#lp h4{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#5b6577;margin:14px 0 4px}
+.lrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #eef0f4}
+.lrow .li{width:30px;height:30px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center}
+.lrow .lt{flex:1;min-width:0}
+.lrow .lt b{display:block;font-size:15px;color:#111}
+.lrow .lt span{display:block;font-size:12px;color:#5b6577;margin-top:1px}
+.sw2{position:relative;width:48px;height:28px;flex:none}
+.sw2 input{opacity:0;width:0;height:0;position:absolute}
+.sw2 i{position:absolute;inset:0;border-radius:14px;background:#cfd6e0;transition:background .2s}
+.sw2 i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.sw2 input:checked+i{background:#063687}
+.sw2 input:checked+i:after{transform:translateX(20px)}
+.lopts{padding:4px 0 10px 42px;display:none}
+.lopts.on{display:block}
+.seg{display:flex;background:#eef3fb;border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;border-radius:8px;height:32px;font-size:13px;font-weight:600;color:#063687}
+.seg button.on{background:#063687;color:#fff}
+.lopts select{width:100%;height:38px;margin-bottom:6px;border:1px solid #d5dbe5;border-radius:10px;padding:0 10px;font-size:14px;background:#fff;color:#111}
+.lnote{font-size:12px;color:#5b6577;line-height:1.45;margin:12px 0 2px}
+.lnote b{color:#333}
+.loading:after{content:" · loading…";color:#063687}
+#legend{position:absolute;left:10px;bottom:calc(52px + env(safe-area-inset-bottom,0));z-index:900;background:rgba(255,255,255,.96);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:8px 10px;max-width:210px;font-size:11.5px;color:#222;display:none}
+#legend.on{display:block}
+body.noshops .maplibregl-marker:not(.me){display:none!important}
+.natbtn{width:100%;min-height:38px;margin-bottom:6px;border:1px solid #d5dbe5;border-radius:10px;padding:6px 34px 6px 10px;font-size:14px;background:#fff;color:#111;text-align:left;position:relative;line-height:1.3}
+.natbtn:after{content:"▾";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#063687}
+.natbtn b{color:#063687}
+.ulbtn{width:100%;height:38px;margin-top:6px;border:0;border-radius:10px;background:#12936f;color:#fff;font-size:14px;font-weight:700}
+#npk{position:fixed;inset:0;z-index:2100;background:rgba(10,20,40,.38);display:none;align-items:flex-end}
+#npk.open{display:flex}
+#npk .npb{background:#fff;width:100%;max-height:86vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding:0 0 env(safe-area-inset-bottom,0);box-shadow:0 -4px 20px rgba(0,0,0,.25)}
+#npk .nph{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
+#npk .nph b{font-size:17px;color:#063687}#npk .nph small{display:block;font-size:12px;color:#5b6577;font-weight:500}
+#npk .nph button{border:0;background:#063687;color:#fff;font-weight:700;border-radius:10px;height:36px;padding:0 16px;font-size:14px}
+#npk .npp{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 8px}
+#npk .npp button{border:1px solid #cfd8e6;background:#f4f7fc;color:#063687;border-radius:16px;height:32px;padding:0 12px;font-size:13px;font-weight:600}
+#npk .npp button.on{background:#063687;color:#fff;border-color:#063687}
+#npk input[type=search]{margin:0 16px 8px;height:38px;border:1px solid #d5dbe5;border-radius:10px;padding:0 12px;font-size:15px}
+#npk .npl{overflow:auto;-webkit-overflow-scrolling:touch;padding:0 16px 12px;flex:1}
+#npk .npr{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #eef1f5;font-size:14.5px}
+#npk .npr input{width:20px;height:20px;accent-color:#063687;flex:none}
+#npk .npr span{flex:1}#npk .npr b{font-weight:600;color:#5b6577;font-size:13px}
+#npk .npr em{font-style:normal;font-size:10px;font-weight:700;border-radius:6px;padding:1px 5px;margin-left:5px;background:#e6f4ee;color:#0b6b51;vertical-align:1px}
+#npk .npr em.c{background:#f1e9fb;color:#5a1f9a}
+.fx .ulist{width:100%;border-collapse:collapse}
+.fx .ulist td{padding:9px 4px;border-bottom:1px solid #eef1f5;vertical-align:top;font-size:13.5px}
+.fx .ulist td.rn{width:26px;color:#5b6577;font-weight:700}
+.fx .ulist td.uv{text-align:right;white-space:nowrap;font-weight:700;color:#0b6b51}
+.fx .ulist td.uv small{display:block;font-weight:500;color:#5b6577;font-size:11.5px}
+.fx .ulist .us{display:block;font-size:11.5px;color:#5b6577}
+.fx .ulist tr{cursor:pointer}
+.fx .nomap{display:inline-block;font-size:10px;font-weight:700;color:#8a4500;background:#fff0dc;border-radius:6px;padding:0 5px;margin-left:4px}
+.fx .more{border:0;background:#eef3fb;color:#063687;border-radius:10px;height:34px;width:100%;font-weight:600;margin-top:6px}
+#legend .grad{height:10px;border-radius:3px}
+#legend .glbl{display:flex;justify-content:space-between;font-size:9.5px;color:#444;margin-top:2px}
+#legend .gnote{font-size:9.5px;color:#666;margin-top:2px}
+
+.fx .rk{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#fff;background:#d6336c;border-radius:9px;padding:1px 7px;vertical-align:2px}
+.fx .clu{background:#fff0f5;border:1px solid #f3c1d3;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13px;color:#3d2330;line-height:1.45}
+.fx .clu b{color:#a61e4d}
+.fx .est{font-style:normal;font-size:10.5px;font-weight:700;color:#8a5a00;background:#fff4d6;border-radius:6px;padding:0 5px;margin-left:4px;vertical-align:1px}
+#legend .lg+.lg{margin-top:8px;padding-top:8px;border-top:1px solid #eceff4}
+#legend .lgt{font-weight:700;margin-bottom:4px;color:#063687}
+#legend .ramp{display:flex;height:10px;border-radius:3px;overflow:hidden}
+#legend .ramp i{flex:1}
+#legend .lbls{display:flex;justify-content:space-between;font-size:10px;color:#555;margin-top:2px}
+#legend .pt{display:flex;align-items:center;gap:6px;margin-top:3px}
+#legend .pt i{width:12px;height:12px;border-radius:50%;flex:none}
+body.sheet-open #legend,body.stats-open #legend,body.lp-open #legend{display:none}
+.fx h2{margin:6px 0 2px}
+.fx .badge2{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:#fff;background:#063687;border-radius:8px;padding:4px 9px}
+.fx .badge2.g{background:#12936f}.fx .badge2.z{background:#b85e00}.fx .badge2.p{background:#d6336c}.fx .badge2.d{background:#2b8cbe}
+.fx .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.fx .kp div{background:#eef3fb;border-radius:12px;padding:9px 8px}
+.fx .kp b{display:block;font-size:19px;color:#063687;line-height:1.1}
+.fx .kp span{display:block;font-size:11px;color:#4a5466;margin-top:3px}
+.fx table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 8px}
+.fx td{padding:7px 4px;border-bottom:1px solid #eef0f4}
+.fx td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.fx .sec{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:#5b6577;margin:14px 0 4px;font-weight:700}
+.fx .sec em{text-transform:none;letter-spacing:0;font-style:normal;color:#b85e00;font-weight:600}
+.fx .src{font-size:12px;color:#5b6577;line-height:1.45;margin-top:12px}
+.fx .bar{height:6px;border-radius:3px;background:#eef3fb;margin-top:3px;overflow:hidden}.fx .bar i{display:block;height:100%;background:#063687}
+#legend .ramp2{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}#legend .ramp2 i{display:block;height:10px}#legend .ramp2 div:first-child i{border-radius:3px 0 0 3px}#legend .ramp2 div:last-child i{border-radius:0 3px 3px 0}#legend .ramp2 span{display:block;font-size:9.5px;color:#444;margin-top:2px;white-space:nowrap}
+
+/* ===================== Mobile UI redesign (preview) ===================== */
+:root{--navy:#063687;--navy-2:#0b4bb3;--ink:#14213d;--muted:#5b6577;--line:#e4e9f2;--cis:#7b2cbf;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+  --hdr:calc(54px + var(--sat));--glass:rgba(255,255,255,.95);
+  --sh-1:0 1px 2px rgba(10,25,60,.08),0 4px 14px rgba(10,25,60,.12);
+  --sh-2:0 2px 6px rgba(10,25,60,.10),0 12px 32px rgba(10,25,60,.18);
+  --ease:cubic-bezier(.2,.8,.2,1)}
+button{font-family:inherit;-webkit-appearance:none;appearance:none;cursor:pointer}
+
+/* ---- top bar: stuck to the top edge, slim ---- */
+#top{padding:0}
+#brandbar{height:var(--hdr);margin:0;padding:var(--sat) 8px 0 12px;gap:10px;border-radius:0 0 18px 18px;
+  background:var(--glass);box-shadow:0 1px 0 rgba(6,54,135,.08),0 6px 18px rgba(10,25,60,.12);position:relative;overflow:visible}
+#brandbar:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--navy),#2f6fd6 60%,var(--cis));opacity:.9;border-radius:0 0 18px 18px}
+#brandbar .blogo{height:34px;width:auto}
+#brandbar .bt b{font-size:16px;letter-spacing:-.015em;color:var(--navy);overflow:hidden;text-overflow:ellipsis}
+#brandbar .bt{flex:1 1 auto}
+#top{z-index:1001}
+#brandbar .bt span{font-size:11px;margin-top:1px;color:var(--muted)}
+#fltBtn{position:relative;flex:none;width:44px;height:44px;border-radius:14px;border:0;background:#eef3fb;color:var(--navy);display:flex;align-items:center;justify-content:center;padding:0;
+  transition:background-color .2s,color .2s,transform .12s var(--ease)}
+#fltBtn:active{transform:scale(.94)}
+#fltBtn[aria-expanded="true"]{background:var(--navy);color:#fff}
+#fltBtn .fb{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#e8590c;color:#fff;font-size:11px;font-weight:800;line-height:19px;text-align:center;box-shadow:0 0 0 2px #fff}
+#statsBtn{height:44px;padding:0 14px;border-radius:14px;font-size:14px;background:linear-gradient(180deg,#0a45a8,var(--navy));box-shadow:0 2px 6px rgba(6,54,135,.28);transition:transform .12s var(--ease)}
+#statsBtn:active{transform:scale(.96)}
+body.stats-open #fltBtn{display:none}
+body.stats-open #brandbar{border-radius:0}
+
+/* ---- collapsible filters panel (overlay; animates transform + opacity only) ---- */
+#filters{position:absolute;left:8px;right:8px;top:calc(var(--hdr) + 8px);z-index:1;pointer-events:none;
+  background:var(--glass);border-radius:20px;box-shadow:var(--sh-2);padding:10px;border:1px solid rgba(6,54,135,.06);
+  opacity:0;transform:translateY(-10px) scale(.98);transform-origin:top center;visibility:hidden;
+  transition:opacity .2s var(--ease),transform .24s var(--ease),visibility 0s linear .24s;
+  max-height:calc(100vh - var(--hdr) - 90px - var(--sab));max-height:calc(100dvh - var(--hdr) - 90px - var(--sab));overflow:auto;-webkit-overflow-scrolling:touch}
+body.filters-open #filters{pointer-events:auto;opacity:1;transform:none;visibility:visible;transition:opacity .2s var(--ease),transform .24s var(--ease),visibility 0s}
+body.stats-open #filters{display:none!important}
+#filters>*{pointer-events:auto}
+.fsum{display:none}
+#filters #bar{height:46px;border-radius:14px;background:#f1f4fa;box-shadow:none;padding:0 4px 0 14px;border:1px solid var(--line)}
+#filters #bar:focus-within{border-color:#9fb6e0;background:#fff;box-shadow:0 0 0 3px rgba(6,54,135,.10)}
+#filters #q{height:44px;font-size:16px;background:transparent}
+#filters #layers{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;padding:10px 0 0}
+#filters{display:flex;flex-direction:column}
+#filters #results{order:2}
+#filters #layers{order:3}
+#filters #chips{order:4}
+#filters #factors{order:5}
+#filters #chips{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;padding:10px 2px 2px;margin:10px -2px 0;border-top:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#filters #chips::-webkit-scrollbar{display:none}
+#filters #chips .chip{flex:none}
+#q::-webkit-search-cancel-button,#q::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+#filters #factors{padding:8px 0 0}
+#filters .chip{height:44px;min-height:44px;padding:0 14px;border-radius:22px;background:#fff;border:1px solid #d8e0ee;box-shadow:none;font-size:14px;color:var(--ink);transition:background-color .15s,color .15s,transform .12s var(--ease)}
+#filters .chip:active{transform:scale(.96)}
+#filters .chip.on{border-color:transparent;box-shadow:0 2px 6px rgba(6,54,135,.25)}
+#filters .chip.on.cis{box-shadow:0 2px 6px rgba(123,44,191,.28)}
+#filters #results{margin-top:10px;border-radius:14px;box-shadow:none;border:1px solid var(--line);max-height:38vh}
+
+/* ---- bottom-left dock: legend chip + count pill, stacked, never overlapping ---- */
+#dock{position:absolute;left:10px;bottom:calc(30px + var(--sab));z-index:900;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:calc(100% - 82px);pointer-events:none}
+#dock>*{pointer-events:auto}
+#cnt{position:static;max-width:100%;background:var(--glass);border-radius:12px;padding:6px 11px;font-size:12px;color:#2b3445;box-shadow:var(--sh-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid rgba(6,54,135,.06)}
+#lgBtn{display:none;align-items:center;gap:7px;height:44px;padding:0 12px 0 10px;border:1px solid rgba(6,54,135,.08);border-radius:14px;background:var(--glass);color:var(--navy);font-size:13.5px;font-weight:700;box-shadow:var(--sh-1);transition:transform .12s var(--ease)}
+#lgBtn:active{transform:scale(.96)}
+#lgBtn.show{display:flex}
+#lgBtn .lgsw{width:26px;height:10px;border-radius:5px;background:linear-gradient(90deg,#f7fcb9,#addd8e,#41b6c4,#253494,#4b0c6b)}
+#lgBtn .lgch{transition:transform .22s var(--ease)}
+#lgBtn[aria-expanded="true"] .lgch{transform:rotate(180deg)}
+#legend{position:static;max-width:min(280px,100%);background:var(--glass);border-radius:16px;box-shadow:var(--sh-2);padding:10px 12px;font-size:11.5px;color:#222;border:1px solid rgba(6,54,135,.06);
+  order:-1;transform-origin:bottom left}
+#legend.on{display:none}
+#legend.on.lg-open{display:block;animation:lgIn .22s var(--ease)}
+@keyframes lgIn{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+body.sheet-open #dock,body.stats-open #dock,body.lp-open #dock{display:none}
+body.sheet-open #cnt{display:block}
+
+/* ---- right-side controls ---- */
+.fabs{right:10px;gap:10px;bottom:calc(30px + var(--sab))}
+.fab,.compass{box-shadow:var(--sh-1);border:1px solid rgba(6,54,135,.06)}
+.zoom{box-shadow:var(--sh-1);border:1px solid rgba(6,54,135,.06)}
+.fab,.zoom button{color:var(--navy)}
+.maplibregl-ctrl-bottom-right{bottom:calc(var(--sab))!important}
+
+body.sheet-tall #fabs{display:none}
+#fabs.row{flex-direction:row-reverse;align-items:flex-end;gap:8px}
+#fabs.row .compass{margin-bottom:0}
+#fabs.row .zoom{flex-direction:row-reverse;border-radius:24px}
+#fabs.row .zoom button+button{border-top:0;border-right:1px solid #e3e3e3}
+/* ---- panels ---- */
+#stats{margin:8px 8px 0;border-radius:20px;box-shadow:var(--sh-2);max-height:calc(100vh - var(--hdr) - 16px - var(--sab));max-height:calc(100dvh - var(--hdr) - 16px - var(--sab))}
+#sheet{border-radius:22px 22px 0 0}
+#lp{border-radius:22px 22px 0 0}
+
+@media (max-width:359px){
+  #brandbar .bt span{display:none}
+  #brandbar .bt b{font-size:14.5px}
+  #statsBtn{padding:0 10px}
+}
+@media (min-width:900px){
+  #top{left:50%;right:auto;width:560px;margin-left:-280px}
+  #brandbar{border-radius:0 0 18px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  #filters,#lgBtn .lgch{transition:none}
+  #legend.on.lg-open{animation:none}
+}
+
+/* ===================== Info sheet sizing (preview v2) ===================== */
+/* Phones: bottom sheet capped at half the screen; content scrolls inside */
+#sheet{max-height:50vh;max-height:calc(50dvh - 0px);overscroll-behavior:contain}
+#grab{cursor:pointer;position:relative}
+#grab:before{content:"";position:absolute;left:-30px;right:-30px;top:-8px;bottom:-10px}
+body.sheet-tall #sheet{max-height:88vh;max-height:calc(100dvh - var(--hdr) - 12px)}
+#sheet{transition:transform .22s ease}
+/* Wide screens: compact floating card in the bottom-right corner */
+@media (min-width:768px){
+  #sheet{left:auto;right:16px;bottom:16px;width:400px;max-width:calc(100vw - 32px);max-height:48vh;max-height:48dvh;
+    border-radius:20px;box-shadow:0 2px 6px rgba(10,25,60,.12),0 14px 36px rgba(10,25,60,.22);padding:8px 18px 18px;
+    border:1px solid rgba(6,54,135,.06);transform:translateY(calc(100% + 24px))}
+  #sheet.open{transform:none}
+  body.sheet-tall #sheet{max-height:48vh;max-height:48dvh}
+  #sheet #grab{display:none}
+  #sheet{padding-top:14px}
+}
 </style></head>
 <body>
 <div id="map"></div>
 <div id="top">
-  <div id="brandbar"><img class="blogo" src="img/brand/haydar-mark-168.png" alt="Haydar Inc logo" width="46" height="42"><div class="bt"><b>Haydar Business Statistics</b><span>Halal &amp; Russian/Uzbek shops in Korea</span></div><button id="statsBtn" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-7"/></svg>Stats</button></div>
+  <div id="brandbar"><img class="blogo" src="img/brand/haydar-mark-168.png" alt="Haydar Inc logo" width="46" height="42"><div class="bt"><b>Haydar Business Statistics</b><span>Halal &amp; Russian/Uzbek shops in Korea</span></div><button id="fltBtn" type="button" aria-expanded="false" aria-controls="filters" aria-label="Search and filters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><span class="fb" id="fltBadge" hidden>0</span></button><button id="statsBtn" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-7"/></svg>Stats</button></div>
   <div id="stats"></div>
+  <div id="filters" aria-label="Search and filters"><div class="fsum" id="fsum"></div>
   <div id="bar">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#063687" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
     <input id="q" type="search" enterkeyhint="search" placeholder="Search shop name or address" autocomplete="off">
@@ -176,12 +395,34 @@ body.stats-open #stats{display:block}
   <div id="chips"></div>
   <div id="factors" style="display:none"></div>
   <div id="results"></div>
+  </div>
 </div>
-<div id="cnt"></div>
+<div id="dock"><button id="lgBtn" type="button" aria-expanded="false" aria-controls="legend"><span class="lgsw" aria-hidden="true"></span><span>Legend</span><svg class="lgch" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button><div id="legend"></div><div id="cnt"></div></div>
 <div class="fabs" id="fabs">
 <button class="compass" id="compass" aria-label="Reset map to north" aria-hidden="true" tabindex="-1"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#e3e8f0" stroke-width="1.5"/><path d="M17 3.5 L21.2 17 L12.8 17 Z" fill="#e03131"/><path d="M17 30.5 L21.2 17 L12.8 17 Z" fill="#063687"/><circle cx="17" cy="17" r="2.2" fill="#fff" stroke="#063687" stroke-width="1.2"/></svg></button>
+  <button class="fab" id="layersBtn" aria-label="Map layers"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#063687" stroke-width="2.1" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
   <button class="fab" id="loc" aria-label="My location"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#063687" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
   <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button></div>
+</div>
+<div id="lp" aria-hidden="true">
+  <div class="lph"><b>Map layers</b><button class="lpx" id="lpClose" aria-label="Close">&times;</button></div>
+  <h4>Shops</h4>
+  <div class="lrow"><div class="li" style="background:#063687"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9v11h16V9"/><path d="M4 9h16"/><path d="M10 20v-6h4v6"/></svg></div><div class="lt"><b>Show shops</b><span>Halal and Russian/Uzbek shop pins · turn off to see only the colors</span></div><label class="sw2"><input type="checkbox" id="tg-shops" checked><i></i></label></div>
+  <div class="lrow"><div class="li" style="background:rgba(6,54,135,.18);border:1.5px solid rgba(6,54,135,.5)"></div><div class="lt"><b>2 km shop radius</b><span>Faint blue circle 2 km around every shop</span></div><label class="sw2"><input type="checkbox" id="tg-cover"><i></i></label></div>
+  <h4>Foreign residents</h4>
+  <div class="lrow"><div class="li" style="background:linear-gradient(135deg,#fee391,#cc4c02)"></div><div class="lt"><b>Neighborhood density</b><span>3,559 neighborhoods (dong) · MOIS 2025-11</span></div><label class="sw2"><input type="checkbox" id="tg-dong"><i></i></label></div>
+  <div class="lopts" id="op-dong"><div class="seg" id="seg-dong"><button data-v="fd" class="on">Per km²</button><button data-v="f">Total</button><button data-v="fs">% of pop.</button></div></div>
+  <div class="lrow"><div class="li" style="background:linear-gradient(135deg,#ccebc5,#08589e)"></div><div class="lt"><b>Nationality by district</b><span>256 districts (si/gun/gu) · MOJ 2026-09</span></div><label class="sw2"><input type="checkbox" id="tg-dist"><i></i></label></div>
+  <div class="lopts" id="op-dist"><button class="natbtn" id="nat-btn-dist" type="button">Nationalities</button>
+    <div class="seg" id="seg-dist"><button data-v="n" class="on">Total</button><button data-v="d">Per km²</button><button data-v="s">% share</button></div></div>
+  <div class="lrow"><div class="li" style="background:linear-gradient(135deg,#fde725,#35b779,#440154)"></div><div class="lt"><b>Nationality by neighborhood <i class="est" style="font-style:normal;font-size:10.5px;font-weight:700;color:#8a5a00;background:#fff4d6;border-radius:6px;padding:0 5px">est.</i></b><span>District nationality mix × neighborhood residents · smooth colors</span></div><label class="sw2"><input type="checkbox" id="tg-dongn"><i></i></label></div>
+  <div class="lopts" id="op-dongn"><button class="natbtn" id="nat-btn-dongn" type="button">Nationalities</button><div class="seg" id="seg-dongn"><button data-v="d" class="on">Per km²</button><button data-v="n">Total</button></div></div>
+  <h4>Places</h4>
+  <div class="lrow"><div class="li" style="background:#12936f"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><div class="lt"><b>Universities</b><span>394 campuses (239 on map) · rank by nationality · MOE/KEDI 2026-04</span></div><label class="sw2"><input type="checkbox" id="tg-univ"><i></i></label></div>
+  <div class="lopts" id="op-univ"><button class="natbtn" id="nat-btn-univ" type="button">Nationalities</button><div class="seg" id="seg-univ"><button data-v="-1" class="on">All</button><button data-v="0">Lang.</button><button data-v="1">Bach.</button><button data-v="2">Master</button><button data-v="3">PhD</button></div><button class="ulbtn" id="univ-list" type="button">Ranked list</button></div>
+  <div class="lrow"><div class="li" style="background:#d9822b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V6l6 3v12z"/></svg></div><div class="lt"><b>Industrial zones</b><span>94 complexes · KICOX 2026 Q2</span></div><label class="sw2"><input type="checkbox" id="tg-zone"><i></i></label></div>
+  <div class="lrow"><div class="li" style="background:#d6336c"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="#fff"/></svg></div><div class="lt"><b>New store gaps</b><span id="gapSub">300 dense areas where most residents live 2+ km from a shop · 62 priority</span></div><label class="sw2"><input type="checkbox" id="tg-gap"><i></i></label></div>
+  <p class="lnote"><b>How precise is this?</b> Neighborhood (dong) totals are the smallest public foreigner counts in Korea. Nationality is only published per district, so nationality numbers are district-level. Tap any area or icon on the map for its numbers.</p>
 </div>
 <div id="sheet"><div id="grab"></div><button id="cl" aria-label="Close">&times;</button><div id="sc"></div></div>
 <script src="vendor/maplibre-gl.js"></script>
@@ -368,16 +609,16 @@ function openSheet(p){
   document.getElementById("sc").innerHTML = p.t==="cis" ? cisHtml(p, phLinks, firstTel, kakao, google) : htmlH;
   document.getElementById("sheet").className = "open"+(p.t==="cis"?" cis":""); document.getElementById("sheet").scrollTop = 0;
   document.body.classList.add("sheet-open");
-  document.getElementById("fabs").style.bottom = "calc(" + Math.min(document.getElementById("sheet").offsetHeight, window.innerHeight*0.64) + "px + 14px)";
+  sheetOpened(null);
   setSel(p.id);
   // keep the pin visible above the sheet
-  var pt = lmap.project([p.lon,p.lat]), sTop = window.innerHeight - Math.min(document.getElementById("sheet").offsetHeight, window.innerHeight*0.64), bTop = 205, tgt = (bTop + sTop)/2;
-  if (pt.y > sTop - 30 || pt.y < bTop + 10) lmap.panBy([0, pt.y - tgt], {duration:300});
+  var pt = lmap.project([p.lon,p.lat]);
+  keepPointVisible(pt);
 }
-function closeSheet(){ document.getElementById("sheet").className=""; document.body.classList.remove("sheet-open"); document.getElementById("fabs").style.bottom=""; setSel(null); }
+function closeSheet(){ if (window.clearFactorSel) clearFactorSel(); document.getElementById("sheet").className=""; document.body.classList.remove("sheet-open"); document.getElementById("fabs").style.bottom=""; setSel(null); }
 document.getElementById("cl").onclick = closeSheet;
 document.getElementById("sc").addEventListener("click", function(e){ var h=document.getElementById("hero"); if (h && h.contains(e.target)) h.classList.toggle("zoom"); });
-lmap.on("click", function(){ if (Date.now()-lastMarkerTap < 450) return; closeSheet(); document.getElementById("results").style.display="none"; document.getElementById("q").blur(); });
+lmap.on("click", function(e){ if (Date.now()-lastMarkerTap < 450) return; if (window.factorClick && factorClick(e)) return; closeSheet(); document.getElementById("results").style.display="none"; document.getElementById("q").blur(); });
 document.getElementById("zin").onclick = function(){lmap.zoomIn()};
 document.getElementById("zout").onclick = function(){lmap.zoomOut()};
 var meMarker=null;
@@ -439,7 +680,7 @@ function buildStats(){
   Array.prototype.forEach.call(document.querySelectorAll("#stats tr.pr"), function(tr){ tr.onclick=function(){ var pv=tr.getAttribute("data-p"); toggleStats(false); setMode("all"); province=pv; buildChips(); render(true); }; });
   document.getElementById("closeStats").onclick=function(){ toggleStats(false); };
 }
-function toggleStats(on){ document.body.classList.toggle("stats-open", on); document.getElementById("statsBtn").setAttribute("aria-expanded", on?"true":"false"); if(on){ closeSheet(); document.getElementById("stats").scrollTop=0; } }
+function toggleStats(on){ if (on && window.toggleLP && document.getElementById("lp").classList.contains("open")) toggleLP(false); document.body.classList.toggle("stats-open", on); document.getElementById("statsBtn").setAttribute("aria-expanded", on?"true":"false"); if(on){ closeSheet(); document.getElementById("stats").scrollTop=0; } }
 buildStats();
 document.getElementById("statsBtn").onclick=function(){ toggleStats(!document.body.classList.contains("stats-open")); };
 /* Compass: needle shows north; hidden while the map faces north; tap resets to north */
@@ -459,6 +700,401 @@ function buildFactorToggles(){
   box.innerHTML = FACTOR_LAYERS.map(function(f){ return '<button class="chip" data-f="'+esc(f.id)+'"><i class="sw" style="background:'+esc(f.color)+'"></i>'+esc(f.label)+'</button>'; }).join("");
 }
 lmap.on("moveend", updateMarkers);
+
+/* ================= Research layers (lazy-loaded MapLibre GeoJSON layers) ================= */
+var NSEL={p:"cis",idx:[]};
+var LYR = {dong:{on:false,metric:"fd"}, dist:{on:false,nat:"t",metric:"n"}, dongn:{on:false,metric:"d"}, univ:{on:false,sel:{p:"all",idx:[]},prog:-1}, zone:{on:false}, gap:{on:false}, cover:{on:false}};
+var LDATA = {}, LLOAD = {};
+var RAMP_DONG = ["#fff7d1","#fee391","#fec44f","#fe9929","#ec7014","#cc4c02","#8c2d04"];
+var RAMP_DIST = ["#f0f9e8","#ccebc5","#a8ddb5","#7bccc4","#4eb3d3","#2b8cbe","#08589e"];
+var DONG_BREAKS = {fd:[25,100,300,1000,3000,10000], f:[100,300,1000,2000,5000,10000], fs:[2,5,10,20,35,50]};
+var DONG_LABEL = {fd:"Foreign residents per km²", f:"Foreign residents (total)", fs:"Foreign residents, % of population"};
+var NAT_LABEL = {t:"All foreigners",cis:"CIS total",uz:"Uzbekistan",kz:"Kazakhstan",ru:"Russia (incl. Koryo-saram)",kg:"Kyrgyzstan",tj:"Tajikistan",kc:"Korean-Chinese",vn:"Vietnam",np:"Nepal",id_:"Indonesia",pk:"Pakistan",bd:"Bangladesh",mus:"Muslim-majority (all)",mx:"Muslim-majority excl. C. Asia"};
+function fmt(n, d){ if (n==null || n==="" || isNaN(n)) return "–"; n=+n; return n.toLocaleString("en-US",{maximumFractionDigits:d==null?(Math.abs(n)<10?1:0):d}); }
+function loadData(name){
+  if (name==="_none") { LDATA._none=LDATA._none||{}; return Promise.resolve(LDATA._none); }
+  if (LDATA[name]) return Promise.resolve(LDATA[name]);
+  if (!LLOAD[name]) LLOAD[name] = fetch("v2/data/"+name+".json").then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){ LDATA[name]=j; return j; });
+  return LLOAD[name];
+}
+function firstSymbolId(){ var ls = lmap.getStyle().layers || []; for (var i=0;i<ls.length;i++) if (ls[i].type==="symbol") return ls[i].id; return undefined; }
+function zoomPx(base){ return ["interpolate",["linear"],["zoom"],5,["*",0.55,base],9,base,14,["*",1.6,base]]; }
+function shopRadius(){ return ["interpolate",["exponential",2],["zoom"],5,1.02,15,1041]; }
+function niceNum(v){ if (v<=0) return 0; var p=Math.pow(10,Math.floor(Math.log10(v))), m=v/p; m = m<1.5?1:m<2.25?2:m<3.5?3:m<7.5?5:10; return m*p; }
+function stepExpr(input, ramp, br){ var e=["step",input,ramp[0]]; br.forEach(function(b,i){ e.push(b, ramp[i+1]); }); return e; }
+function setVis(id, on){ if (lmap.getLayer(id)) lmap.setLayoutProperty(id,"visibility",on?"visible":"none"); }
+function addDong(){ if (lmap.getSource("dong")) return; var before=firstSymbolId();
+  lmap.addSource("dong",{type:"geojson",data:LDATA.dong,promoteId:"id",tolerance:1,buffer:32});
+  lmap.addLayer({id:"dong-fill",type:"fill",source:"dong",paint:{"fill-color":stepExpr(["to-number",["get",LYR.dong.metric],0],RAMP_DONG,DONG_BREAKS[LYR.dong.metric]),"fill-opacity":["interpolate",["linear"],["zoom"],6,0.62,13,0.5],"fill-antialias":false}}, before);
+  lmap.addLayer({id:"dong-line",type:"line",source:"dong",minzoom:11,paint:{"line-color":"#8a6d3b","line-opacity":0.3,"line-width":0.6}}, before);
+  lmap.addLayer({id:"dong-sel",type:"line",source:"dong",filter:["==",["get","id"],""],paint:{"line-color":"#063687","line-width":3}}, before); }
+function addDist(){ if (lmap.getSource("district")) return; var before=firstSymbolId();
+  lmap.addSource("district",{type:"geojson",data:LDATA.district,promoteId:"id",tolerance:1,buffer:32});
+  lmap.addLayer({id:"dist-fill",type:"fill",source:"district",paint:{"fill-color":"rgba(0,0,0,0)","fill-opacity":0.68,"fill-antialias":false}}, before);
+  lmap.addLayer({id:"dist-line",type:"line",source:"district",paint:{"line-color":"#ffffff","line-width":["interpolate",["linear"],["zoom"],6,0.4,12,1.6]}}, before);
+  lmap.addLayer({id:"dist-sel",type:"line",source:"district",filter:["==",["get","id"],""],paint:{"line-color":"#063687","line-width":3}}, before); }
+function addZone(){ if (lmap.getSource("zone")) return;
+  lmap.addSource("zone",{type:"geojson",data:LDATA.zones});
+  var r=["interpolate",["linear"],["sqrt",["get","f"]],0,4,40,10,150,24];
+  lmap.addLayer({id:"zone-c",type:"circle",source:"zone",paint:{"circle-color":"#d9822b","circle-opacity":["case",["==",["get","apx"],1],0.14,0.3],
+    "circle-stroke-color":"#b85e00","circle-stroke-width":1.6,"circle-stroke-opacity":["case",["==",["get","apx"],1],0.35,0.9],
+    "circle-radius":["interpolate",["linear"],["zoom"],5,["*",0.5,r],9,r,14,["*",2.2,r]]}});
+  lmap.addLayer({id:"zone-l",type:"symbol",source:"zone",minzoom:10,layout:{"text-field":["get","n"],"text-font":["Noto Sans Regular"],"text-size":11,"text-optional":true},paint:{"text-color":"#8a4500","text-halo-color":"#fff","text-halo-width":1.4}}); }
+function addCover(){ if (lmap.getSource("cover")) return;
+  var shops=[].concat(DATA.shops||[],DATA.cis||[]).map(function(p){return {type:"Feature",properties:{},geometry:{type:"Point",coordinates:[p.lon,p.lat]}};});
+  lmap.addSource("cover",{type:"geojson",data:{type:"FeatureCollection",features:shops}});
+  lmap.addLayer({id:"cover-c",type:"circle",source:"cover",paint:{"circle-radius":shopRadius(),"circle-color":"#063687","circle-opacity":0.07,"circle-stroke-color":"#063687","circle-stroke-opacity":0.25,"circle-stroke-width":1,"circle-pitch-alignment":"map"}}, firstSymbolId()); }
+function addGap(){ if (lmap.getSource("gap")) return;
+  lmap.addSource("gap",{type:"geojson",data:LDATA.gap});
+  if (LDATA.gap && LDATA.gap.meta){ var m=LDATA.gap.meta, el=document.getElementById("gapSub"); if (el) el.textContent=fmt(m.n_gaps,0)+" dense areas where most residents live 2+ km from a shop · "+fmt(m.n_priority,0)+" priority"; }
+  lmap.addLayer({id:"gap-c",type:"circle",source:"gap",paint:{"circle-color":["case",["==",["get","pri"],1],"#d6336c","#ffffff"],"circle-stroke-color":"#d6336c","circle-stroke-width":["case",["==",["get","pri"],1],2,2.2],
+    "circle-radius":["interpolate",["linear"],["zoom"],5,["case",["==",["get","pri"],1],4.5,3],10,["case",["==",["get","pri"],1],9,6],15,["case",["==",["get","pri"],1],13,9]]}});
+  if (LDATA.gap_area) addGapArea(); }
+function addGapArea(){ if (lmap.getSource("gaparea") || !LDATA.gap_area || !lmap.getLayer("gap-c")) return;
+  lmap.addSource("gaparea",{type:"geojson",data:LDATA.gap_area});
+  lmap.addLayer({id:"gap-area",type:"fill",source:"gaparea",filter:["==",["get","id"],""],paint:{"fill-color":"#d6336c","fill-opacity":["case",["==",["get","k"],0],0.28,0.16]}},"gap-c");
+  lmap.addLayer({id:"gap-area-l",type:"line",source:"gaparea",filter:["==",["get","id"],""],paint:{"line-color":"#a61e4d","line-width":1.6,"line-dasharray":[2,1.2]}},"gap-c"); }
+function showGapArea(id){ loadData("gap_area").then(function(){ addGapArea(); if (fxSel!=="gap:"+id) return; ["gap-area","gap-area-l"].forEach(function(l){ if (lmap.getLayer(l)) lmap.setFilter(l,["==",["get","id"],id]); }); }).catch(function(){}); }
+var ADDERS = {dong:["dong",addDong,["dong-fill","dong-line","dong-sel"]], dist:[["district","nat"],addDist,["dist-fill","dist-line","dist-sel"]], univ:["univ2",addUniv,["univ-c","univ-l"]], dongn:[["dong","nat"],addDongN,["dongn-fill","dong-line","dong-sel"]], zone:["zones",addZone,["zone-c","zone-l"]], gap:["gap",addGap,["gap-area","gap-area-l","gap-c"]], cover:["_none",addCover,["cover-c"]]};
+function applyLayer(k){ var a=ADDERS[k], on=LYR[k].on, row=document.getElementById("tg-"+k).closest(".lrow");
+  var op=document.getElementById("op-"+k); if (op) op.classList.toggle("on", on);
+  if (!on){ a[2].forEach(function(id){ setVis(id,false); }); updLegend(); return; }
+  row.classList.add("loading");
+  (Array.isArray(a[0])?Promise.all(a[0].map(loadData)):loadData(a[0])).then(function(){ row.classList.remove("loading"); if (!LYR[k].on) return;
+    var go=function(){ a[1](); a[2].forEach(function(id){ setVis(id,true); }); restyle(k); updLegend(); };
+    if (lmap.isStyleLoaded()) go(); else lmap.once("idle", go);
+  }).catch(function(e){ row.classList.remove("loading"); LYR[k].on=false; document.getElementById("tg-"+k).checked=false; alert("Could not load this layer. Check your connection and try again."); });
+}
+function restyle(k){
+  if (k==="dong" && lmap.getLayer("dong-fill")) lmap.setPaintProperty("dong-fill","fill-color",stepExpr(["to-number",["get",LYR.dong.metric],0],RAMP_DONG,DONG_BREAKS[LYR.dong.metric]));
+  if (k==="dist") applyDistState();
+  if (k==="dongn") applyDongNState();
+  if (k==="univ" && lmap.getSource("univ") && LDATA.univ2) lmap.getSource("univ").setData(univFC());
+}
+function cfmt(v){ v=+v; if (v>=1000) return (v%1000===0? (v/1000) : (v/1000).toFixed(1))+"k"; return (v<10 && v%1) ? v.toFixed(1) : String(Math.round(v)); }
+function rampHtml(title, ramp, br, unit){ var lb=[0].concat(br); return '<div class="lg"><div class="lgt">'+esc(title)+'</div><div class="ramp2">'+ramp.map(function(c,i){ return '<div><i style="background:'+c+'"></i><span>'+cfmt(lb[i])+(i===ramp.length-1?"+":"")+(unit&&i===ramp.length-1?unit:"")+'</span></div>'; }).join("")+'</div></div>'; }
+function updLegend(){ var h="";
+  if (LYR.dong.on && lmap.getLayer("dong-fill")) h+=rampHtml(DONG_LABEL[LYR.dong.metric], RAMP_DONG, DONG_BREAKS[LYR.dong.metric], LYR.dong.metric==="fs"?"%":"");
+  if (LYR.dist.on && lmap.getLayer("dist-fill") && LYR.dist.stops) h+=gradHtml(selLabel(NSEL,selRows("nat"))+({n:" (total)",d:" per km²",s:NSEL.p==="all"?" % of pop.":" % of foreigners"})[LYR.dist.metric], LYR.dist.stops, LYR.dist.metric==="s"?"%":"", "Log scale · MOJ 2026-09");
+  if (LYR.dongn.on && lmap.getLayer("dongn-fill") && LYR.dongn.stops) h+=gradHtml(selLabel(NSEL,selRows("nat"))+(LYR.dongn.metric==="d"?" per km² (est.)":" residents (est.)"), LYR.dongn.stops, "", "Log scale · estimate: dong residents × district mix");
+  var pts="";
+  if (LYR.univ.on) pts+='<div class="pt"><i style="background:#12936f"></i>University (size = '+esc(selLabelU())+(LYR.univ.prog<0?'':' · '+PROG[LYR.univ.prog])+')</div>';
+  if (LYR.zone.on) pts+='<div class="pt"><i style="background:rgba(217,130,43,.35);border:1.5px solid #b85e00"></i>Industrial zone (size = firms; faint = approx. spot)</div>';
+  if (LYR.gap.on) pts+='<div class="pt"><i style="background:#d6336c"></i>Priority gap (placed where residents live)</div><div class="pt"><i style="background:#fff;border:2px solid #d6336c"></i>Other gap · tap one to see its resident cluster</div>';
+  if (LYR.cover.on) pts+='<div class="pt"><i style="background:rgba(6,54,135,.15);border:1px solid rgba(6,54,135,.5)"></i>2 km around a shop</div>';
+  if (pts) h+='<div class="lg">'+pts+'</div>';
+  var el=document.getElementById("legend"); el.innerHTML=h; el.classList.toggle("on", !!h); }
+function toggleLP(on){ document.getElementById("lp").classList.toggle("open",on); document.getElementById("lp").setAttribute("aria-hidden",on?"false":"true"); document.body.classList.toggle("lp-open",on); if(on){ closeSheet(); toggleStats(false); } }
+document.getElementById("layersBtn").onclick=function(){ toggleLP(!document.getElementById("lp").classList.contains("open")); };
+document.getElementById("lpClose").onclick=function(){ toggleLP(false); };
+["dong","dist","dongn","univ","zone","gap","cover"].forEach(function(k){ document.getElementById("tg-"+k).onchange=function(e){ LYR[k].on=e.target.checked;
+  if (LYR[k].on && ["dong","dist","dongn"].indexOf(k)>=0) ["dong","dist","dongn"].forEach(function(o){ if (o!==k && LYR[o].on){ LYR[o].on=false; document.getElementById("tg-"+o).checked=false; applyLayer(o); } });
+  applyLayer(k); }; });
+function segInit(id, fn){ var s=document.getElementById(id); Array.prototype.forEach.call(s.querySelectorAll("button"), function(b){ b.onclick=function(){ Array.prototype.forEach.call(s.querySelectorAll("button"),function(x){x.classList.toggle("on",x===b)}); fn(b.getAttribute("data-v")); }; }); }
+segInit("seg-dong", function(v){ LYR.dong.metric=v; restyle("dong"); updLegend(); });
+segInit("seg-dist", function(v){ LYR.dist.metric=v; restyle("dist"); updLegend(); });
+document.getElementById("tg-shops").onchange=function(e){ document.body.classList.toggle("noshops", !e.target.checked); if (!e.target.checked && selectedId) closeSheet(); };
+lmap.on("style.load", function(){ ["dong","dist","dongn","univ","zone","gap","cover"].forEach(function(k){ if (LYR[k].on && [].concat(ADDERS[k][0]).every(function(n){ return LDATA[n]; })) { ADDERS[k][1](); restyle(k); } }); });
+/* ---- tap sheets for layer features ---- */
+function hav(a,b,c,d){ var R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,s=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)*Math.sin(y/2); return 2*R*Math.asin(Math.sqrt(s)); }
+function nearestHtml(lat, lon, from){ var all=[].concat(DATA.shops||[],DATA.cis||[]).map(function(p){ return {p:p,d:hav(lat,lon,p.lat,p.lon)}; }).sort(function(a,b){return a.d-b.d});
+  var n2h=all.filter(function(x){return x.d<=2&&x.p.t!=="cis"}).length, n2c=all.filter(function(x){return x.d<=2&&x.p.t==="cis"}).length;
+  return '<div class="sec">Nearest shops <em>('+(from||"from the area centre")+')</em></div><div style="font-size:13px;color:#4a5466;margin-bottom:4px">Within 2 km: <b>'+n2h+'</b> halal · <b>'+n2c+'</b> Russian/Uzbek</div><table>'+all.slice(0,5).map(function(x){ return '<tr class="ns" data-id="'+esc(x.p.id)+'"><td><span style="display:inline-block;width:9px;height:9px;border-radius:'+(x.p.t==="cis"?"2px":"50%")+';background:'+(x.p.t==="cis"?"#7b2cbf":"#063687")+';margin-right:6px"></span>'+esc(x.p.name)+'</td><td>'+fmt(x.d,1)+' km</td></tr>'; }).join("")+'</table>'; }
+function topHtml(s, label){ if (!s) return ""; var rows=s.split("|").map(function(x){ var i=x.lastIndexOf(":"); return [x.slice(0,i), +x.slice(i+1)]; }); var mx=rows.length?rows[0][1]:1;
+  return '<div class="sec">'+label+'</div><table>'+rows.map(function(r){ return '<tr><td>'+esc(r[0])+'<div class="bar"><i style="width:'+Math.round(100*r[1]/mx)+'%"></i></div></td><td>'+fmt(r[1],0)+'</td></tr>'; }).join("")+'</table>'; }
+function rowsHtml(list){ return '<table>'+list.filter(function(r){return r[1]!=null&&r[1]!==""}).map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+(typeof r[1]==="number"?fmt(r[1],r[2]):esc(r[1]))+'</td></tr>'; }).join("")+'</table>'; }
+var fxSel=null;
+function clearFactorSel(){ fxSel=null; ["gap-area","gap-area-l"].forEach(function(l){ if (lmap.getLayer(l)) lmap.setFilter(l,["==",["get","id"],""]); }); if (lmap.getLayer("dong-sel")) lmap.setFilter("dong-sel",["==",["get","id"],""]); if (lmap.getLayer("dist-sel")) lmap.setFilter("dist-sel",["==",["get","id"],""]); }
+function openInfo(html, lngLat){
+  setSel(null);
+  document.getElementById("sc").innerHTML='<div class="fx">'+html+'</div>';
+  var sh=document.getElementById("sheet"); sh.className="open"; sh.scrollTop=0; document.body.classList.add("sheet-open");
+  sheetOpened(lngLat);
+  Array.prototype.forEach.call(document.querySelectorAll("#sc tr.ns"), function(tr){ tr.style.cursor="pointer"; tr.onclick=function(){ var id=tr.getAttribute("data-id"); var p=[].concat(DATA.shops||[],DATA.cis||[]).filter(function(x){return String(x.id)===id})[0]; if(p) goTo(p); }; });
+  if (lngLat){ var pt=lmap.project(lngLat);
+    keepPointVisible(pt); }
+}
+function dname(d){ return (d.pc && String(d.n).indexOf(d.pc)!==0 ? d.pc+' ' : '')+d.n; }
+function districtTop(did){ var f=LDATA.district && LDATA.district.features.filter(function(x){return x.properties.id===did})[0]; return f ? f.properties : null; }
+function dongSheet(p, ll){
+  if (lmap.getLayer("dong-sel")) lmap.setFilter("dong-sel",["==",["get","id"],p.id]);
+  var lat=p.cy||ll.lat, lon=p.cx||ll.lng;
+  var render=function(){ var d=districtTop(p.did);
+    openInfo('<span class="badge2">NEIGHBORHOOD · DONG</span><h2>'+esc(p.n)+'</h2><div class="sub">'+esc(p.g)+' · '+esc(p.sd)+'</div>'+
+      '<div class="kp"><div><b>'+fmt(p.f,0)+'</b><span>foreign residents</span></div><div><b>'+fmt(p.fd)+'</b><span>per km²</span></div><div><b>'+fmt(p.fs)+'%</b><span>of population</span></div></div>'+
+      '<div class="sec">Who they are <em>(MOIS 2025-11)</em></div>'+rowsHtml([["Foreign workers",+p.w],["Marriage migrants",+p.mm],["International students",+p.st],["Overseas Koreans (compatriots, F-4 etc.)",+p.c],["Other foreigners",+p.o],["Naturalized Koreans",+p.nt],["Children of foreign residents",+p.ch],["Non-Korean nationals (subtotal)",+p.k]])+
+      '<div class="sec">Registered foreigners <em>(MOJ 2026-09)</em></div>'+rowsHtml([["Registered total",p.r==null?null:+p.r],["Aged 20–39",p.r2039==null?null:+p.r2039],["Registered per km²",p.rd==null?null:+p.rd]])+
+      (d ? topHtml(d.top, 'Top nationalities in '+esc(dname(d))+' <em>— district-level, not this dong</em>') + '<div style="font-size:12.5px;color:#4a5466">CIS share of the district\'s foreigners: <b>'+fmt(p.dc)+'%</b></div>' : (p.dc!=null?'<div class="sec">District context</div><div style="font-size:13px">CIS share of the district\'s foreigners: <b>'+fmt(p.dc)+'%</b> (district-level)</div>':''))+
+      nearestHtml(lat, lon)+
+      rowsHtml([["Population 2024 (SGIS)",+p.p],["Area",(+p.a).toFixed(2)+" km²"]])+
+      '<div class="src">Sources: Ministry of the Interior and Safety foreign-resident status (reference 2025-11-01); Ministry of Justice monthly statistics (2026-09-30); Statistics Korea SGIS population 2024 and boundaries (2025-06-30). Nationality is not published per dong.</div>', [lon,lat]); };
+  render(); if (!LDATA.district) loadData("district").then(render).catch(function(){});
+}
+function distSheet(p, ll){
+  if (lmap.getLayer("dist-sel")) lmap.setFilter("dist-sel",["==",["get","id"],p.id]);
+  openInfo('<span class="badge2 d">DISTRICT · SI/GUN/GU</span><h2>'+esc(dname(p))+'</h2><div class="sub">'+esc(p.sdf||p.sd)+'</div>'+
+    '<div class="kp"><div><b>'+fmt(p.t,0)+'</b><span>foreigners</span></div><div><b>'+fmt(p.d)+'</b><span>per km²</span></div><div><b>'+fmt(p.s)+'%</b><span>of population</span></div></div>'+
+    '<div class="sec">Selected nationalities <em>(MOJ 2026-09)</em></div>'+rowsHtml([["CIS total ("+fmt(p.cp)+"% of foreigners)",+p.cis],["Uzbekistan",+p.uz],["Kazakhstan",+p.kz],["Russia (incl. Koryo-saram)",+p.ru],["Kyrgyzstan",+p.kg],["Tajikistan",+p.tj],["Korean-Chinese",+p.kc],["Vietnam",+p.vn],["Nepal",+p.np],["Indonesia",+p.id_],["Pakistan",+p.pk],["Bangladesh",+p.bd],["Muslim-majority countries (all)",+p.mus],["Muslim-majority excl. Central Asia",+p.mx]])+
+    topHtml(p.top,"Top 10 nationalities")+
+    rowsHtml([["Registered only (excl. residence-reported)",+p.r],["MOIS 2025-11 total (incl. naturalized, children)",+p.m25],["Population 2024",+p.p],["Area",(+p.a).toFixed(1)+" km²"]])+
+    (p.cy?nearestHtml(+p.cy,+p.cx):'')+
+    '<div class="src">Source: Ministry of Justice monthly immigration statistics, registered + residence-reported foreigners by nationality, 2026-09-30. Population and boundaries: Statistics Korea SGIS 2024 / 2025-06-30.</div>', ll);
+}
+function zoneSheet(p, ll){
+  openInfo('<span class="badge2 z">INDUSTRIAL ZONE</span><h2>'+esc(p.n)+'</h2><div class="sub">'+esc(p.ty)+' · '+esc(p.loc)+(p.st?' · '+esc(p.st):'')+'</div>'+
+    (p.apx?'<div class="warn"><b>Approximate location.</b> The exact site was not found, so the circle sits at the centre of the host district.</div>':'')+
+    (p.sub?'<div class="warn info">Part of a larger complex; its figures are already included in the parent zone.</div>':'')+
+    '<div class="kp"><div><b>'+fmt(p.f,0)+'</b><span>registered firms</span></div><div><b>'+fmt(p.fo,0)+'</b><span>operating firms</span></div><div><b>'+(p.ar?fmt(p.ar/1000,1):"–")+'</b><span>km² designated</span></div></div>'+
+    rowsHtml([["Lots sold",p.sold==null?null:fmt(p.sold,1)+"%"]])+
+    '<div class="sec">Host district '+esc(p.hd)+' <em>— district-wide, not this zone</em></div>'+rowsHtml([["Foreigners (2026-09)",p.ht==null?null:+p.ht],["CIS total",p.hcis==null?null:+p.hcis],["Uzbekistan",p.huz==null?null:+p.huz],["Kazakhstan",p.hkz==null?null:+p.hkz],["Muslim-majority countries",p.hmus==null?null:+p.hmus],["Work visas E-9/E-7/E-8/H-2",p.wk==null?null:+p.wk],["E-9 non-professional",p.e9==null?null:+p.e9],["H-2 working visit",p.h2==null?null:+p.h2]])+
+    nearestHtml(ll.lat, ll.lng)+
+    '<div class="src">Source: KICOX national industrial complex statistics '+esc(p.yr)+'; host district figures from Ministry of Justice 2026-09-30. Employment and foreign workers per complex are not published.</div>', ll);
+}
+function pct(v){ return v==null?null:fmt(100*v,0)+"%"; }
+function natPair(s){ if (!s) return null; var i=s.lastIndexOf(":"); return s.slice(0,i)+" · "+fmt(+s.slice(i+1),0); }
+function gapSheet(p, ll){
+  fxSel="gap:"+p.id; showGapArea(p.id);
+  var E='<i class="est">est.</i>', far=+p.far, nG=(LDATA.gap&&LDATA.gap.meta)?LDATA.gap.meta.n_gaps:null;
+  var place=p.pl?('<b>'+esc(p.pl)+'</b>'+(p.ple&&p.ple!==p.pl?' ('+esc(p.ple)+')':'')+(p.plk>0.3?', '+fmt(p.plk,1)+' km away':'')):'<b>the pink area</b>';
+  var clu = p.m ? '<div class="warn">No population grid for this area, so the dot is the area centre. Check the map before deciding.</div>' :
+    '<div class="clu">Most residents without a shop nearby live around '+place+'. This cluster holds about <b>'+pct(p.cs)+'</b> of the area\'s '+fmt(p.f,0)+' foreign residents on <b>'+fmt(p.ca,1)+' km²</b> '+E+'. The dot sits in it, '+fmt(p.sh,1)+' km from the area centre'+(p.ncl>1?'; '+p.ncl+' clusters shaded':'')+'.</div>';
+  openInfo('<span class="badge2 p">'+(p.pri?'PRIORITY ':'')+'STORE GAP</span>'+(p.rk?'<span class="rk">#'+p.rk+(nG?' of '+nG:'')+'</span>':'')+'<h2>'+esc(p.n)+'</h2><div class="sub">'+esc(p.g)+' · '+esc(p.sd)+'</div>'+
+    '<div class="kp"><div><b>'+fmt(p.f,0)+'</b><span>foreign residents</span></div><div><b>'+fmt(p.rkm!=null?p.rkm:p.fd,0)+'</b><span>per km² where they live '+E+'</span></div><div><b>'+fmt(p.wd,1)+' km</b><span>avg. to a shop '+E+'</span></div></div>'+
+    clu+
+    '<div class="sec">Distance to shops <em>(from each 100 m block of homes, straight line)</em></div>'+rowsHtml([["Residents 2+ km from any shop "+E,pct(p.far)],["Residents within 1 km of a shop "+E,pct(p.n1)],["Nearest shop from the dot",(p.nname||"")+" ("+(p.nkind==="cis"?"Russian/Uzbek":"halal")+") · "+fmt(p.nk,1)+" km"],["By road from the dot (OSRM)",p.dk!=null?fmt(p.dk,1)+" km to "+(p.ds||""):null]])+
+    '<div class="sec">Who lives here <em>(MOIS 2025-11)</em></div>'+rowsHtml([["Share of population",p.fs==null?null:fmt(p.fs)+"%"],["Foreign workers",+p.w],["International students",+p.st],["Overseas Koreans",+p.c],["Registered (MOJ 2026-09)",p.r==null?null:+p.r]])+
+    '<div class="sec">Main nationality <em>MOJ 2026-09</em></div>'+rowsHtml([["Est. CIS + Muslim-country residents in this neighborhood "+E,p.ke!=null?+p.ke:null]])+
+    (p.ke!=null?'<div style="font-size:12.5px;color:#4a5466;margin:2px 0 8px">= neighborhood foreigners '+fmt(p.f,0)+' × district share '+fmt(100*p.ks,0)+'% <span style="color:#8a94a6">(nationality is published per district only)</span></div>':'')+
+    '<div class="sec">Whole district ('+esc(p.pd||"")+') <em>actual counts</em></div>'+rowsHtml([["District CIS total",+p.pcis],["Uzbekistan",+p.puz],["Kazakhstan",+p.pkz],["Russia (incl. Koryo-saram)",+p.pru],["Muslim-majority excl. Central Asia",+p.pmx],["Largest group",natPair(p.tn)],["Largest CIS group",natPair(p.tc)]])+
+    '<div class="sec">Priority score <em>'+fmt(p.sc,1)+' / 100</em></div>'+rowsHtml([["CIS + Muslim-country residents (×40)",fmt(40*p.s1,1)],["Density where they live (×20)",fmt(20*p.s2,1)],["Distance to shops (×30)",fmt(30*p.s3,1)],["Universities / industry nearby (×10)",fmt(10*p.s4,1)],["Foreign students within 3 km",p.u3?fmt(p.u3,0)+(p.un?" · "+p.un.split("|").join(", "):""):null],["Firms in industrial complexes within 5 km",p.z5?fmt(p.z5,0)+(p.zn?" · "+p.zn.split("|").join(", "):""):null]])+
+    nearestHtml(ll.lat, ll.lng, "from the dot")+
+    '<div class="src">How this is placed: the area\'s foreign residents (MOIS 2025-11) are spread over the WorldPop 2025 100 m population grid inside the neighborhood boundary (SGIS 2025-06); workers are weighted toward homes near OpenStreetMap industrial land and dormitories, students toward homes near campuses. Gap: at least half of these residents are 2+ km from every halal or Russian/Uzbek shop on this map. Nationality is published per district only, so the CIS figure here is an estimate. All "est." numbers are estimates, not counts.</div>', ll);
+}
+var FX_ORDER=[["gap-c",gapSheet],["univ-c",univSheet],["zone-c",zoneSheet],["dongn-fill",dongNSheet],["dong-fill",dongSheet],["dist-fill",distSheet]];
+function factorClick(e){
+  var layers=FX_ORDER.map(function(x){return x[0]}).filter(function(id){ return lmap.getLayer(id) && lmap.getLayoutProperty(id,"visibility")!=="none"; });
+  if (!layers.length) return false;
+  var bb=[[e.point.x-8,e.point.y-8],[e.point.x+8,e.point.y+8]];
+  for (var i=0;i<FX_ORDER.length;i++){ var id=FX_ORDER[i][0]; if (layers.indexOf(id)<0) continue;
+    var fs=lmap.queryRenderedFeatures(id.indexOf("fill")>0?e.point:bb,{layers:[id]});
+    if (fs.length){ var f=fs[0], ll=f.geometry.type==="Point"?{lng:f.geometry.coordinates[0],lat:f.geometry.coordinates[1]}:e.lngLat; FX_ORDER[i][1](f.properties, ll); return true; } }
+  return false;
+}
+
+/* ===== multi-nationality selection, combined neighborhood estimate, university finder ===== */
+var GRAD=["#fde725","#b5de2b","#6ece58","#35b779","#1f9e89","#26828e","#31688e","#3e4989","#482878","#440154"];
+var PROG=["Language","Bachelor","Master","Doctoral","Other"], PROGL=["Language training","Bachelor / associate","Master","Doctoral","Other training"];
+function selRows(name){ return LDATA[name] ? (name==="nat"?LDATA.nat.n:LDATA.univ2.c) : []; }
+function selSet(sel, rows){ if (sel.p==="all") return null; var s={};
+  rows.forEach(function(r,i){ if ((sel.p==="cis"&&r[3])||(sel.p==="mus"&&r[2])) s[i]=1; }); if (sel.p==null) sel.idx.forEach(function(i){ s[i]=1; }); return s; }
+function selLabel(sel, rows){ if (sel.p==="all") return "All foreigners"; if (sel.p==="cis") return "CIS total"; if (sel.p==="mus") return "Muslim-majority countries";
+  var n=sel.idx.map(function(i){ return rows[i]?rows[i][0]:""; }); return n.length<=2 ? n.join(" + ") : n.slice(0,2).join(" + ")+" +"+(n.length-2)+" more"; }
+function selLabelU(){ var s=LYR.univ.sel; return s.p==="all"?"All foreign students":selLabel(s, selRows("univ2")); }
+function updNatBtns(){ var a=document.getElementById("nat-btn-dist"), b=document.getElementById("nat-btn-dongn"), c=document.getElementById("nat-btn-univ");
+  var t='Nationalities: <b>'+esc(selLabel(NSEL, selRows("nat")))+'</b>'; if (a) a.innerHTML=t; if (b) b.innerHTML=t;
+  if (c) c.innerHTML='Nationalities: <b>'+esc(selLabelU())+'</b>'; }
+function qStops(vals){ var v=vals.filter(function(x){return x>0}).sort(function(a,b){return a-b}); if (!v.length) return [1,2,3,4,5,6,7,8,9,10];
+  var lo=v[Math.floor(0.05*(v.length-1))], hi=v[Math.floor(0.998*(v.length-1))]; if (!(hi>lo)) hi=lo*10; var out=[];
+  for (var i=0;i<10;i++) out.push(lo*Math.pow(hi/lo,i/9)); return out; }
+function gradExpr(st){ var e=["interpolate",["linear"],["to-number",["feature-state","v"],0]]; st.forEach(function(s,i){ e.push(s, GRAD[i]); });
+  return ["case",["<=",["to-number",["feature-state","v"],0],0],"rgba(0,0,0,0)",e]; }
+function gradHtml(title, st, unit, note){ var lb=[0,3,6,9].map(function(i){ return cfmt(st[i])+(i===9?"+":"")+(unit||""); });
+  return '<div class="lg"><div class="lgt">'+esc(title)+'</div><div class="grad" style="background:linear-gradient(90deg,'+GRAD.join(",")+')"></div><div class="glbl">'+lb.map(function(x){return '<span>'+x+'</span>'}).join("")+'</div><div class="gnote">'+esc(note||"Log scale")+'</div></div>'; }
+function distCount(did){ var N=LDATA.nat, d=N&&N.d[did]; if (!d) return null; var s=selSet(NSEL,N.n);
+  if (!s) return {sel:d[0], tot:d[0], list:d[1]}; var sum=0, list=[]; d[1].forEach(function(e){ if (s[e[0]]) { sum+=e[1]; list.push(e); } }); return {sel:sum, tot:d[0], list:list}; }
+function distVal(p){ var c=distCount(p.id); if (!c) return 0; var m=LYR.dist.metric;
+  if (m==="d") return c.sel/Math.max(0.01,+p.a||1); if (m==="s") return NSEL.p==="all" ? (+p.s||0) : 100*c.sel/Math.max(1,c.tot); return c.sel; }
+function applyDistState(){ if (!lmap.getLayer("dist-fill") || !LDATA.nat || !LDATA.district) return; var vals=[];
+  LDATA.district.features.forEach(function(f){ var v=distVal(f.properties); vals.push(v); lmap.setFeatureState({source:"district",id:f.properties.id},{v:v}); });
+  LYR.dist.stops=qStops(vals); lmap.setPaintProperty("dist-fill","fill-color",gradExpr(LYR.dist.stops)); }
+function dongEst(p){ var c=distCount(p.did); if (!c || !c.tot) return null; var k=+p.k||0; return {est:k*c.sel/c.tot, share:c.sel/c.tot, c:c, k:k}; }
+function applyDongNState(){ if (!lmap.getLayer("dongn-fill") || !LDATA.nat || !LDATA.dong) return; var vals=[], m=LYR.dongn.metric;
+  LDATA.dong.features.forEach(function(f){ var p=f.properties, e=dongEst(p), v=e?(m==="d"?e.est/Math.max(0.01,+p.a||1):e.est):0; vals.push(v); lmap.setFeatureState({source:"dong",id:p.id},{v:v}); });
+  LYR.dongn.stops=qStops(vals); lmap.setPaintProperty("dongn-fill","fill-color",gradExpr(LYR.dongn.stops)); }
+function addDongN(){ addDong(); setVis("dong-fill", LYR.dong.on); if (lmap.getLayer("dongn-fill")) return;
+  lmap.addLayer({id:"dongn-fill",type:"fill",source:"dong",paint:{"fill-color":"rgba(0,0,0,0)","fill-opacity":["interpolate",["linear"],["zoom"],6,0.72,13,0.6],"fill-antialias":false}}, "dong-line"); }
+/* universities (MOE/KEDI 2026-04-01) */
+function uVal(u, S, pr){ if (!S) return pr<0 ? u.s : (u.bp[pr]||0); var v=0; u.nat.forEach(function(e){ if (S[e[0]]) v+= pr<0 ? e[1] : (e[2]?e[2][pr]:0); }); return v; }
+function uBase(u, pr){ return pr<0 ? u.s : (u.bp[pr]||0); }
+function uRanked(){ var U=LDATA.univ2; if (!U) return []; var S=selSet(LYR.univ.sel,U.c), pr=LYR.univ.prog;
+  return U.u.map(function(u){ var v=uVal(u,S,pr), b=uBase(u,pr); return {u:u, v:v, sh:b?v/b:0}; }).filter(function(x){return x.v>0}).sort(function(a,b){return b.v-a.v||b.sh-a.sh}); }
+function univFC(){ var R=uRanked(), mx=R.length?R[0].v:1, feats=[]; R.forEach(function(x,i){ var u=x.u; if (u.lat==null) return;
+  feats.push({type:"Feature",properties:{uid:u.id,en:u.en||u.n,v:x.v,rel:Math.sqrt(x.v/mx),rk:i+1},geometry:{type:"Point",coordinates:[u.lng,u.lat]}}); });
+  return {type:"FeatureCollection",features:feats}; }
+function addUniv(){ if (lmap.getSource("univ")) return;
+  lmap.addSource("univ",{type:"geojson",data:univFC()});
+  lmap.addLayer({id:"univ-c",type:"circle",source:"univ",paint:{"circle-color":"#12936f","circle-opacity":0.88,"circle-stroke-color":"#fff","circle-stroke-width":1.5,
+    "circle-radius":["interpolate",["linear"],["zoom"],5,["+",2.5,["*",7,["get","rel"]]],10,["+",4,["*",16,["get","rel"]]],15,["+",6,["*",24,["get","rel"]]]]}});
+  lmap.addLayer({id:"univ-l",type:"symbol",source:"univ",minzoom:10,layout:{"text-field":["get","en"],"text-font":["Noto Sans Regular"],"text-size":11,"text-offset":[0,1.3],"text-anchor":"top","text-max-width":9,"text-optional":true},paint:{"text-color":"#0b6b51","text-halo-color":"#fff","text-halo-width":1.4}}); }
+function uById(id){ var U=LDATA.univ2; if (!U) return null; for (var i=0;i<U.u.length;i++) if (U.u[i].id===id) return U.u[i]; return null; }
+function pctS(x){ return (x*100<1&&x>0) ? (x*100).toFixed(1)+"%" : Math.round(x*100)+"%"; }
+function openUnivList(){ loadData("univ2").then(function(){ var R=uRanked(), pr=LYR.univ.prog;
+  var hdr='<span class="badge2 g">UNIVERSITY RANKING</span><h2>'+esc(selLabelU())+'</h2><div class="sub">'+(pr<0?'All programmes':esc(PROGL[pr]))+' · '+fmt(R.length,0)+' campuses · tap a row to open it</div>';
+  var rows=R.map(function(x,i){ var u=x.u; return '<tr data-uid="'+esc(u.id)+'"><td class="rn">'+(i+1)+'</td><td>'+esc(u.en||u.n)+(u.lat==null?'<span class="nomap">not on map</span>':'')+'<span class="us">'+esc(u.n)+(u.cp&&u.cp.indexOf("본교")<0?' · '+esc(u.cp):'')+' · '+esc(u.city||u.sd)+'</span></td><td class="uv">'+fmt(x.v,0)+'<small>'+pctS(x.sh)+' of '+(pr<0?'its foreign students':esc(PROG[pr].toLowerCase())+' students')+'</small></td></tr>'; }).join("");
+  openInfo(hdr+'<table class="ulist">'+rows+'</table><div class="src">Source: Ministry of Education / KEDI, international students by campus, nationality and programme, reference date '+esc(LDATA.univ2.meta.ref)+'. Muslim-majority = students from 46 OIC countries with a Muslim-majority population (a nationality proxy, not religion). CIS = '+esc(LDATA.univ2.meta.cis_def)+'.</div>', null);
+  Array.prototype.forEach.call(document.querySelectorAll("#sc .ulist tr"), function(tr){ tr.onclick=function(){ var u=uById(tr.getAttribute("data-uid")); if (!u) return;
+    if (u.lat!=null){ closeSheet(); lmap.flyTo({center:[u.lng,u.lat],zoom:Math.max(lmap.getZoom(),13),duration:800}); setTimeout(function(){ univSheetU(u); },850); } else univSheetU(u); }; });
+}).catch(function(){}); }
+function univSheet(p, ll){ var u=uById(p.uid); if (u) univSheetU(u); }
+function univSheetU(u){ var U=LDATA.univ2, S=selSet(LYR.univ.sel,U.c), pr=LYR.univ.prog, v=uVal(u,S,pr), b=uBase(u,pr), R=uRanked(), rk=0;
+  for (var i=0;i<R.length;i++) if (R[i].u===u){ rk=i+1; break; }
+  var natRows=u.nat.map(function(e){ var c=U.c[e[0]]; return '<tr><td>'+esc(c[0])+(c[2]?' <span class="est" style="background:#e6f4ee;color:#0b6b51">M</span>':'')+'</td><td>'+fmt(e[1],0)+' · '+pctS(e[1]/u.s)+'</td></tr>'; });
+  var selRowsH=S ? u.nat.filter(function(e){return S[e[0]]}).map(function(e){ var c=U.c[e[0]], val=pr<0?e[1]:(e[2]?e[2][pr]:0); return [esc(c[0]), fmt(val,0)+' · '+pctS(b?val/b:0)]; }) : [];
+  var progRows=PROGL.map(function(n,i){ var sv=S?u.nat.reduce(function(a,e){ return a+(S[e[0]]&&e[2]?e[2][i]:0); },0):null; return [n, fmt(u.bp[i],0)+(S?' · selected '+fmt(sv,0):'')]; });
+  var html='<span class="badge2 g">UNIVERSITY</span>'+(rk?'<span class="rk" style="background:#12936f">#'+rk+' for '+esc(selLabelU())+'</span>':'')+'<h2>'+esc(u.en||u.n)+'</h2><div class="sub">'+esc(u.n)+(u.cp?' · '+esc(u.cp):'')+'<br>'+esc(u.city||u.sd)+(u.ty?' · '+esc(u.ty):'')+'</div>'+
+    (u.lat==null?'<div class="warn">Not on map: the campus location was not found, so it appears only in the ranking.</div>':'')+
+    '<div class="kp"><div><b>'+fmt(v,0)+'</b><span>'+esc(selLabelU())+(pr<0?'':' · '+esc(PROG[pr]))+'</span></div><div><b>'+pctS(b?v/b:0)+'</b><span>of '+(pr<0?'its foreign students':esc(PROG[pr].toLowerCase())+' students')+'</span></div><div><b>'+fmt(u.s,0)+'</b><span>foreign students</span></div></div>'+
+    rowsHtml([["From Muslim-majority countries",u.mm!=null?fmt(u.mm,0)+" · "+pctS(u.mm/u.s):null],["Foreign students a year earlier (2025-04)",u.pv!=null?+u.pv:null],["Nationalities",u.nat.length]])+
+    (selRowsH.length?'<div class="sec">Selected nationalities <em>'+(pr<0?'':esc(PROGL[pr])+' · ')+'count · share</em></div>'+rowsHtml(selRowsH):'')+
+    '<div class="sec">Programmes <em>all foreign students'+(S?' · selected nationalities':'')+'</em></div>'+rowsHtml(progRows)+
+    '<div class="sec">All nationalities <em>count · share of the campus</em></div><table class="unat">'+natRows.slice(0,15).join("")+'</table>'+
+    (natRows.length>15?'<table class="unat" id="unat-more" style="display:none">'+natRows.slice(15).join("")+'</table><button class="more" onclick="document.getElementById(\'unat-more\').style.display=\'\';this.remove()">Show all '+natRows.length+' nationalities</button>':'')+
+    (u.lat!=null?nearestHtml(u.lat,u.lng,"from the campus"):'')+
+    '<div class="src">Source: Ministry of Education / KEDI, international students in higher education by campus, nationality and programme (2026 edition, reference date '+esc(U.meta.ref)+'). Location: '+esc(u.gp||"not found")+'.'+(u.ens?' English name: common name, not verified.':'')+' "M" = Muslim-majority country (46 OIC countries; nationality proxy, not religion).</div>';
+  openInfo(html, u.lat!=null?{lng:u.lng,lat:u.lat}:null); }
+function dongNSheet(p, ll){
+  if (lmap.getLayer("dong-sel")) lmap.setFilter("dong-sel",["==",["get","id"],p.id]);
+  var e=dongEst(p), N=LDATA.nat, lat=p.cy||ll.lat, lon=p.cx||ll.lng, d=districtTop(p.did), E='<i class="est">est.</i>';
+  if (!e){ dongSheet(p, ll); return; }
+  var rows=(NSEL.p==="all" ? N.d[p.did][1] : e.c.list).slice(0,15).map(function(x){ var r=N.n[x[0]]; return [esc(r[0])+' '+E, fmt(e.k*x[1]/e.c.tot,0)+' <span style="color:#5b6577;font-weight:500">(district '+fmt(x[1],0)+')</span>']; });
+  var tb='<table>'+rows.map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'; }).join("")+'</table>';
+  openInfo('<span class="badge2">NEIGHBORHOOD · NATIONALITY ESTIMATE</span><h2>'+esc(p.n)+'</h2><div class="sub">'+esc(p.g)+' · '+esc(p.sd)+'</div>'+
+    '<div class="kp"><div><b>'+fmt(e.est,0)+'</b><span>'+esc(selLabel(NSEL,N.n))+' '+E+'</span></div><div><b>'+fmt(e.est/Math.max(0.01,+p.a||1),0)+'</b><span>per km² '+E+'</span></div><div><b>'+pctS(e.share)+'</b><span>of foreigners in the district</span></div></div>'+
+    '<div class="warn info"><b>Estimate.</b> '+fmt(e.k,0)+' foreign nationals live here (MOIS 2025-11). Nationality is published only per district, so each is split by the district mix (MOJ 2026-09): residents × district share. The real mix in this neighborhood can differ.</div>'+
+    '<div class="sec">By nationality <em>estimate here (district actual)</em></div>'+tb+
+    '<div class="sec">District '+esc(d?dname(d):(p.did||""))+' <em>— actual counts, MOJ 2026-09</em></div>'+rowsHtml([["All foreigners",e.c.tot],[esc(selLabel(NSEL,N.n)),e.c.sel]])+
+    rowsHtml([["Foreign residents (MOIS, incl. naturalized)",+p.f],["Foreign nationals (MOIS)",+p.k],["Area",(+p.a).toFixed(2)+" km²"]])+
+    nearestHtml(lat, lon)+
+    '<div class="src">Sources: Ministry of the Interior and Safety foreign-resident status by neighborhood (reference 2025-11-01); Ministry of Justice registered + residence-reported foreigners by nationality per district (2026-09-30); SGIS boundaries 2025-06-30. Colours use a logarithmic scale of the estimate.</div>', [lon,lat]); }
+function openNatPicker(o){ var el=document.getElementById("npk"); if (!el){ el=document.createElement("div"); el.id="npk"; document.body.appendChild(el); }
+  var rows=o.rows, cur={p:o.sel.p, idx:o.sel.idx.slice()};
+  var inSet=function(i){ var r=rows[i]; return cur.p==="all"||(cur.p==="cis"&&r[3])||(cur.p==="mus"&&r[2])||(cur.p==null&&cur.idx.indexOf(i)>=0); };
+  el.innerHTML='<div class="npb"><div class="nph"><div><b>'+esc(o.title)+'</b><small id="npc"></small></div><button id="npDone">Done</button></div><div class="npp">'+
+    [["all","All"],["cis","CIS total"],["mus","Muslim-majority"]].map(function(x){ return '<button data-p="'+x[0]+'">'+x[1]+'</button>'; }).join("")+'<button data-p="none">Clear</button></div>'+
+    '<input type="search" id="npq" placeholder="Search a country" autocomplete="off"><div class="npl">'+rows.map(function(r,i){ return '<label class="npr" data-s="'+esc((r[0]+" "+r[1]).toLowerCase())+'"><input type="checkbox" data-i="'+i+'"><span>'+esc(r[0])+(r[2]?'<em>Muslim-maj.</em>':'')+(r[3]?'<em class="c">CIS</em>':'')+'</span><b>'+fmt(r[4],0)+'</b></label>'; }).join("")+'</div></div>';
+  var boxes=el.querySelectorAll(".npl input");
+  var sync=function(){ Array.prototype.forEach.call(boxes,function(b){ b.checked=inSet(+b.getAttribute("data-i")); });
+    Array.prototype.forEach.call(el.querySelectorAll(".npp button"),function(b){ b.classList.toggle("on", b.getAttribute("data-p")===cur.p); });
+    var n=0; for (var i=0;i<rows.length;i++) if (inSet(i)) n++; document.getElementById("npc").textContent=(cur.p==="all"?"All":n)+" selected · "+o.unit; };
+  Array.prototype.forEach.call(boxes,function(b){ b.onchange=function(){ if (cur.p!=null){ var a=[]; for (var i=0;i<rows.length;i++) if (inSet(i)) a.push(i); cur.idx=a; cur.p=null; }
+    var i=+b.getAttribute("data-i"), k=cur.idx.indexOf(i); if (b.checked && k<0) cur.idx.push(i); if (!b.checked && k>=0) cur.idx.splice(k,1); sync(); }; });
+  Array.prototype.forEach.call(el.querySelectorAll(".npp button"),function(b){ b.onclick=function(){ var p=b.getAttribute("data-p"); if (p==="none"){ cur.p=null; cur.idx=[]; } else { cur.p=p; cur.idx=[]; } sync(); }; });
+  document.getElementById("npq").oninput=function(e){ var q=e.target.value.trim().toLowerCase(); Array.prototype.forEach.call(el.querySelectorAll(".npr"),function(l){ l.style.display=(!q||l.getAttribute("data-s").indexOf(q)>=0)?"":"none"; }); };
+  var done=function(){ if (cur.p==null && !cur.idx.length) cur.p="all"; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); el.classList.remove("open"); window.scrollTo(0,0); o.onDone(cur); };
+  document.getElementById("npDone").onclick=done; el.onclick=function(e){ if (e.target===el) done(); };
+  sync(); el.classList.add("open"); }
+function pickResidents(){ loadData("nat").then(function(){ openNatPicker({title:"Nationalities · residents", unit:"MOJ 2026-09, residents by nationality", rows:LDATA.nat.n, sel:NSEL, onDone:function(s){ NSEL=s; updNatBtns(); restyle("dist"); restyle("dongn"); updLegend(); }}); }).catch(function(){}); }
+function pickUniv(){ loadData("univ2").then(function(){ openNatPicker({title:"Nationalities · students", unit:"MOE/KEDI 2026-04, students by nationality", rows:LDATA.univ2.c, sel:LYR.univ.sel, onDone:function(s){ LYR.univ.sel=s; updNatBtns(); restyle("univ"); updLegend(); }}); }).catch(function(){}); }
+document.getElementById("nat-btn-dist").onclick=pickResidents; document.getElementById("nat-btn-dongn").onclick=pickResidents; document.getElementById("nat-btn-univ").onclick=pickUniv;
+document.getElementById("univ-list").onclick=function(){ toggleLP(false); openUnivList(); };
+segInit("seg-univ", function(v){ LYR.univ.prog=+v; restyle("univ"); updLegend(); });
+segInit("seg-dongn", function(v){ LYR.dongn.metric=v; restyle("dongn"); updLegend(); });
+updNatBtns();
+window.__LYR=LYR;
 buildChips(); render(true);
 window.__map = lmap;
+
+/* ===================== Mobile UI redesign (preview): collapsible filters + legend ===================== */
+(function(){
+  var body = document.body, btn = document.getElementById("fltBtn"), badge = document.getElementById("fltBadge");
+  var panel = document.getElementById("filters"), q = document.getElementById("q");
+  var phone = window.matchMedia("(max-width: 899px)");
+  function setFilters(on){
+    body.classList.toggle("filters-open", !!on);
+    btn.setAttribute("aria-expanded", on ? "true" : "false");
+    panel.setAttribute("aria-hidden", on ? "false" : "true");
+    if (!on && document.activeElement === q) q.blur();
+  }
+  setFilters(!phone.matches);            /* collapsed by default on phones */
+  btn.addEventListener("click", function(){ setFilters(!body.classList.contains("filters-open")); });
+  /* choosing a search result or tapping the map closes the panel on phones */
+  panel.addEventListener("click", function(e){ if (e.target.closest && e.target.closest("#results .it[data-i]") && phone.matches) setTimeout(function(){ setFilters(false); }, 0); });
+  lmap.on("click", function(){ if (phone.matches && body.classList.contains("filters-open")) setFilters(false); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && body.classList.contains("filters-open") && phone.matches) setFilters(false); });
+
+  /* active-filter badge + summary */
+  var MODE_NAME = {halal:"Halal", cis:"Russian/Uzbek", restaurants:"Restaurants"};
+  function updSummary(){
+    var parts = [], v = q.value.trim();
+    if (v) parts.push('Search: "' + v + '"');
+    if (mode !== "all") parts.push(MODE_NAME[mode] || mode);
+    if (province !== "All") parts.push(province);
+    badge.hidden = !parts.length; badge.textContent = parts.length;
+    btn.classList.toggle("hasf", parts.length > 0);
+    btn.setAttribute("aria-label", parts.length ? "Search and filters, " + parts.length + " active: " + parts.join(", ") : "Search and filters");
+  }
+  ["click","input","change"].forEach(function(ev){ document.addEventListener(ev, function(){ setTimeout(updSummary, 0); }, true); });
+  updSummary();
+
+  /* legend: small chip expands the full legend */
+  var lg = document.getElementById("legend"), lb = document.getElementById("lgBtn");
+  function syncLegend(){ var has = lg.classList.contains("on"); lb.classList.toggle("show", has);
+    if (!has && lg.classList.contains("lg-open")) { lg.classList.remove("lg-open"); lb.setAttribute("aria-expanded","false"); } }
+  new MutationObserver(syncLegend).observe(lg, {attributes:true, attributeFilter:["class"]});
+  lb.addEventListener("click", function(){ var on = !lg.classList.contains("lg-open"); lg.classList.toggle("lg-open", on); lb.setAttribute("aria-expanded", on ? "true" : "false"); });
+  syncLegend();
+})();
+
+/* ===================== Info sheet sizing (preview v2) ===================== */
+var sheetOpened = function(){}, keepPointVisible = function(){};
+(function(){
+  var body = document.body, sheet = document.getElementById("sheet"), fabs = document.getElementById("fabs");
+  var grab = document.getElementById("grab"), brand = document.getElementById("brandbar");
+  var wide = function(){ return window.matchMedia("(min-width: 768px)").matches; };
+  function placeFabs(){
+    if (!body.classList.contains("sheet-open")) { fabs.style.bottom = ""; fabs.style.right = ""; fabs.classList.remove("row"); return; }
+    var sr = sheet.getBoundingClientRect();
+    if (wide()) {
+      /* controls sit just left of the card, bottom-aligned with it */
+      fabs.classList.remove("row");
+      fabs.style.right = Math.round(window.innerWidth - sr.left + 12) + "px";
+      fabs.style.bottom = "16px";
+      return;
+    }
+    fabs.style.right = "";
+    var hdrB = brand.getBoundingClientRect().bottom;
+    var avail = sr.top - hdrB - 16;           /* free band between header and sheet */
+    fabs.classList.toggle("row", fabs.scrollHeight > avail && false);
+    var hCol = fabs.offsetHeight;
+    if (hCol > avail) fabs.classList.add("row"); else fabs.classList.remove("row");
+    var h = fabs.offsetHeight;
+    var bottom = window.innerHeight - sr.top + 10;           /* just above the sheet */
+    var maxBottom = window.innerHeight - hdrB - 8 - h;       /* never under the header */
+    fabs.style.bottom = Math.round(Math.max(8, Math.min(bottom, maxBottom))) + "px";
+  }
+  keepPointVisible = function(pt){
+    if (!pt) return;
+    var sr = sheet.getBoundingClientRect(), hdrB = brand.getBoundingClientRect().bottom;
+    var top = hdrB + 10, L = 10, R = window.innerWidth - 10, B = window.innerHeight - 10;
+    if (wide()) { if (sr.left > window.innerWidth/2) R = sr.left - 10; else B = sr.top - 10; }
+    else B = sr.top - 10;
+    var tx = (L + R)/2, ty = (top + B)/2, dx = 0, dy = 0;
+    if (pt.x < L + 30 || pt.x > R - 30) dx = pt.x - tx;
+    if (pt.y < top + 30 || pt.y > B - 30) dy = pt.y - ty;
+    if (dx || dy) lmap.panBy([dx, dy], {duration:300});
+  };
+  sheetOpened = function(){
+    body.classList.remove("sheet-tall");
+    placeFabs();
+    requestAnimationFrame(placeFabs);
+    setTimeout(placeFabs, 260);   /* after the slide-up transition */
+  };
+  var _close = closeSheet;
+  closeSheet = function(){ _close(); body.classList.remove("sheet-tall"); placeFabs(); };
+  /* optional: tap or drag the grab handle to expand the phone sheet (default stays half height) */
+  if (grab) {
+    var y0 = null, moved = false;
+    grab.addEventListener("touchstart", function(e){ y0 = e.touches[0].clientY; moved = false; }, {passive:true});
+    grab.addEventListener("touchmove", function(e){ if (y0 != null && Math.abs(e.touches[0].clientY - y0) > 12) moved = true; }, {passive:true});
+    grab.addEventListener("touchend", function(e){ if (y0 == null) return; var dy = e.changedTouches[0].clientY - y0; y0 = null;
+      if (moved) { if (dy < -20) body.classList.add("sheet-tall"); else if (dy > 20) { if (body.classList.contains("sheet-tall")) body.classList.remove("sheet-tall"); else { closeSheet(); return; } } }
+      setTimeout(placeFabs, 240); }, {passive:true});
+    grab.addEventListener("click", function(){ if (moved) { moved = false; return; } if (wide()) return; body.classList.toggle("sheet-tall"); setTimeout(placeFabs, 240); });
+  }
+  sheet.addEventListener("transitionend", function(){ placeFabs(); });
+  window.addEventListener("resize", function(){ if (body.classList.contains("sheet-open")) setTimeout(placeFabs, 50); });
+  if (window.visualViewport) visualViewport.addEventListener("resize", function(){ if (body.classList.contains("sheet-open")) setTimeout(placeFabs, 50); });
+  lmap.on("rotate", function(){ if (body.classList.contains("sheet-open")) setTimeout(placeFabs, 300); });
+  if (window.ResizeObserver) { new ResizeObserver(function(){ if (body.classList.contains("sheet-open")) placeFabs(); }).observe(sheet); }
+})();
 </script></body></html>

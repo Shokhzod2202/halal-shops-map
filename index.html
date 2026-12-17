@@ -253,12 +253,139 @@ body.sheet-open #legend,body.stats-open #legend,body.lp-open #legend{display:non
 .fx .src{font-size:12px;color:#5b6577;line-height:1.45;margin-top:12px}
 .fx .bar{height:6px;border-radius:3px;background:#eef3fb;margin-top:3px;overflow:hidden}.fx .bar i{display:block;height:100%;background:#063687}
 #legend .ramp2{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}#legend .ramp2 i{display:block;height:10px}#legend .ramp2 div:first-child i{border-radius:3px 0 0 3px}#legend .ramp2 div:last-child i{border-radius:0 3px 3px 0}#legend .ramp2 span{display:block;font-size:9.5px;color:#444;margin-top:2px;white-space:nowrap}
+
+/* ===================== Mobile UI redesign (preview) ===================== */
+:root{--navy:#063687;--navy-2:#0b4bb3;--ink:#14213d;--muted:#5b6577;--line:#e4e9f2;--cis:#7b2cbf;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+  --hdr:calc(54px + var(--sat));--glass:rgba(255,255,255,.95);
+  --sh-1:0 1px 2px rgba(10,25,60,.08),0 4px 14px rgba(10,25,60,.12);
+  --sh-2:0 2px 6px rgba(10,25,60,.10),0 12px 32px rgba(10,25,60,.18);
+  --ease:cubic-bezier(.2,.8,.2,1)}
+button{font-family:inherit;-webkit-appearance:none;appearance:none;cursor:pointer}
+
+/* ---- top bar: stuck to the top edge, slim ---- */
+#top{padding:0}
+#brandbar{height:var(--hdr);margin:0;padding:var(--sat) 8px 0 12px;gap:10px;border-radius:0 0 18px 18px;
+  background:var(--glass);box-shadow:0 1px 0 rgba(6,54,135,.08),0 6px 18px rgba(10,25,60,.12);position:relative;overflow:visible}
+#brandbar:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--navy),#2f6fd6 60%,var(--cis));opacity:.9;border-radius:0 0 18px 18px}
+#brandbar .blogo{height:34px;width:auto}
+#brandbar .bt b{font-size:16px;letter-spacing:-.015em;color:var(--navy);overflow:hidden;text-overflow:ellipsis}
+#brandbar .bt{flex:1 1 auto}
+#top{z-index:1001}
+#brandbar .bt span{font-size:11px;margin-top:1px;color:var(--muted)}
+#fltBtn{position:relative;flex:none;width:44px;height:44px;border-radius:14px;border:0;background:#eef3fb;color:var(--navy);display:flex;align-items:center;justify-content:center;padding:0;
+  transition:background-color .2s,color .2s,transform .12s var(--ease)}
+#fltBtn:active{transform:scale(.94)}
+#fltBtn[aria-expanded="true"]{background:var(--navy);color:#fff}
+#fltBtn .fb{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#e8590c;color:#fff;font-size:11px;font-weight:800;line-height:19px;text-align:center;box-shadow:0 0 0 2px #fff}
+#statsBtn{height:44px;padding:0 14px;border-radius:14px;font-size:14px;background:linear-gradient(180deg,#0a45a8,var(--navy));box-shadow:0 2px 6px rgba(6,54,135,.28);transition:transform .12s var(--ease)}
+#statsBtn:active{transform:scale(.96)}
+body.stats-open #fltBtn{display:none}
+body.stats-open #brandbar{border-radius:0}
+
+/* ---- collapsible filters panel (overlay; animates transform + opacity only) ---- */
+#filters{position:absolute;left:8px;right:8px;top:calc(var(--hdr) + 8px);z-index:1;pointer-events:none;
+  background:var(--glass);border-radius:20px;box-shadow:var(--sh-2);padding:10px;border:1px solid rgba(6,54,135,.06);
+  opacity:0;transform:translateY(-10px) scale(.98);transform-origin:top center;visibility:hidden;
+  transition:opacity .2s var(--ease),transform .24s var(--ease),visibility 0s linear .24s;
+  max-height:calc(100vh - var(--hdr) - 90px - var(--sab));max-height:calc(100dvh - var(--hdr) - 90px - var(--sab));overflow:auto;-webkit-overflow-scrolling:touch}
+body.filters-open #filters{pointer-events:auto;opacity:1;transform:none;visibility:visible;transition:opacity .2s var(--ease),transform .24s var(--ease),visibility 0s}
+body.stats-open #filters{display:none!important}
+#filters>*{pointer-events:auto}
+.fsum{display:none}
+#filters #bar{height:46px;border-radius:14px;background:#f1f4fa;box-shadow:none;padding:0 4px 0 14px;border:1px solid var(--line)}
+#filters #bar:focus-within{border-color:#9fb6e0;background:#fff;box-shadow:0 0 0 3px rgba(6,54,135,.10)}
+#filters #q{height:44px;font-size:16px;background:transparent}
+#filters #layers{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;padding:10px 0 0}
+#filters{display:flex;flex-direction:column}
+#filters #results{order:2}
+#filters #layers{order:3}
+#filters #chips{order:4}
+#filters #factors{order:5}
+#filters #chips{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;padding:10px 2px 2px;margin:10px -2px 0;border-top:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#filters #chips::-webkit-scrollbar{display:none}
+#filters #chips .chip{flex:none}
+#q::-webkit-search-cancel-button,#q::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+#filters #factors{padding:8px 0 0}
+#filters .chip{height:44px;min-height:44px;padding:0 14px;border-radius:22px;background:#fff;border:1px solid #d8e0ee;box-shadow:none;font-size:14px;color:var(--ink);transition:background-color .15s,color .15s,transform .12s var(--ease)}
+#filters .chip:active{transform:scale(.96)}
+#filters .chip.on{border-color:transparent;box-shadow:0 2px 6px rgba(6,54,135,.25)}
+#filters .chip.on.cis{box-shadow:0 2px 6px rgba(123,44,191,.28)}
+#filters #results{margin-top:10px;border-radius:14px;box-shadow:none;border:1px solid var(--line);max-height:38vh}
+
+/* ---- bottom-left dock: legend chip + count pill, stacked, never overlapping ---- */
+#dock{position:absolute;left:10px;bottom:calc(30px + var(--sab));z-index:900;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:calc(100% - 82px);pointer-events:none}
+#dock>*{pointer-events:auto}
+#cnt{position:static;max-width:100%;background:var(--glass);border-radius:12px;padding:6px 11px;font-size:12px;color:#2b3445;box-shadow:var(--sh-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid rgba(6,54,135,.06)}
+#lgBtn{display:none;align-items:center;gap:7px;height:44px;padding:0 12px 0 10px;border:1px solid rgba(6,54,135,.08);border-radius:14px;background:var(--glass);color:var(--navy);font-size:13.5px;font-weight:700;box-shadow:var(--sh-1);transition:transform .12s var(--ease)}
+#lgBtn:active{transform:scale(.96)}
+#lgBtn.show{display:flex}
+#lgBtn .lgsw{width:26px;height:10px;border-radius:5px;background:linear-gradient(90deg,#f7fcb9,#addd8e,#41b6c4,#253494,#4b0c6b)}
+#lgBtn .lgch{transition:transform .22s var(--ease)}
+#lgBtn[aria-expanded="true"] .lgch{transform:rotate(180deg)}
+#legend{position:static;max-width:min(280px,100%);background:var(--glass);border-radius:16px;box-shadow:var(--sh-2);padding:10px 12px;font-size:11.5px;color:#222;border:1px solid rgba(6,54,135,.06);
+  order:-1;transform-origin:bottom left}
+#legend.on{display:none}
+#legend.on.lg-open{display:block;animation:lgIn .22s var(--ease)}
+@keyframes lgIn{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+body.sheet-open #dock,body.stats-open #dock,body.lp-open #dock{display:none}
+body.sheet-open #cnt{display:block}
+
+/* ---- right-side controls ---- */
+.fabs{right:10px;gap:10px;bottom:calc(30px + var(--sab))}
+.fab,.compass{box-shadow:var(--sh-1);border:1px solid rgba(6,54,135,.06)}
+.zoom{box-shadow:var(--sh-1);border:1px solid rgba(6,54,135,.06)}
+.fab,.zoom button{color:var(--navy)}
+.maplibregl-ctrl-bottom-right{bottom:calc(var(--sab))!important}
+
+body.sheet-tall #fabs{display:none}
+#fabs.row{flex-direction:row-reverse;align-items:flex-end;gap:8px}
+#fabs.row .compass{margin-bottom:0}
+#fabs.row .zoom{flex-direction:row-reverse;border-radius:24px}
+#fabs.row .zoom button+button{border-top:0;border-right:1px solid #e3e3e3}
+/* ---- panels ---- */
+#stats{margin:8px 8px 0;border-radius:20px;box-shadow:var(--sh-2);max-height:calc(100vh - var(--hdr) - 16px - var(--sab));max-height:calc(100dvh - var(--hdr) - 16px - var(--sab))}
+#sheet{border-radius:22px 22px 0 0}
+#lp{border-radius:22px 22px 0 0}
+
+@media (max-width:359px){
+  #brandbar .bt span{display:none}
+  #brandbar .bt b{font-size:14.5px}
+  #statsBtn{padding:0 10px}
+}
+@media (min-width:900px){
+  #top{left:50%;right:auto;width:560px;margin-left:-280px}
+  #brandbar{border-radius:0 0 18px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  #filters,#lgBtn .lgch{transition:none}
+  #legend.on.lg-open{animation:none}
+}
+
+/* ===================== Info sheet sizing (preview v2) ===================== */
+/* Phones: bottom sheet capped at half the screen; content scrolls inside */
+#sheet{max-height:50vh;max-height:calc(50dvh - 0px);overscroll-behavior:contain}
+#grab{cursor:pointer;position:relative}
+#grab:before{content:"";position:absolute;left:-30px;right:-30px;top:-8px;bottom:-10px}
+body.sheet-tall #sheet{max-height:88vh;max-height:calc(100dvh - var(--hdr) - 12px)}
+#sheet{transition:transform .22s ease}
+/* Wide screens: compact floating card in the bottom-right corner */
+@media (min-width:768px){
+  #sheet{left:auto;right:16px;bottom:16px;width:400px;max-width:calc(100vw - 32px);max-height:48vh;max-height:48dvh;
+    border-radius:20px;box-shadow:0 2px 6px rgba(10,25,60,.12),0 14px 36px rgba(10,25,60,.22);padding:8px 18px 18px;
+    border:1px solid rgba(6,54,135,.06);transform:translateY(calc(100% + 24px))}
+  #sheet.open{transform:none}
+  body.sheet-tall #sheet{max-height:48vh;max-height:48dvh}
+  #sheet #grab{display:none}
+  #sheet{padding-top:14px}
+}
 </style></head>
 <body>
 <div id="map"></div>
 <div id="top">
-  <div id="brandbar"><img class="blogo" src="img/brand/haydar-mark-168.png" alt="Haydar Inc logo" width="46" height="42"><div class="bt"><b>Haydar Business Statistics</b><span>Halal &amp; Russian/Uzbek shops in Korea</span></div><button id="statsBtn" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-7"/></svg>Stats</button></div>
+  <div id="brandbar"><img class="blogo" src="img/brand/haydar-mark-168.png" alt="Haydar Inc logo" width="46" height="42"><div class="bt"><b>Haydar Business Statistics</b><span>Halal &amp; Russian/Uzbek shops in Korea</span></div><button id="fltBtn" type="button" aria-expanded="false" aria-controls="filters" aria-label="Search and filters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><span class="fb" id="fltBadge" hidden>0</span></button><button id="statsBtn" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-7"/></svg>Stats</button></div>
   <div id="stats"></div>
+  <div id="filters" aria-label="Search and filters"><div class="fsum" id="fsum"></div>
   <div id="bar">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#063687" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
     <input id="q" type="search" enterkeyhint="search" placeholder="Search shop name or address" autocomplete="off">
@@ -268,15 +395,15 @@ body.sheet-open #legend,body.stats-open #legend,body.lp-open #legend{display:non
   <div id="chips"></div>
   <div id="factors" style="display:none"></div>
   <div id="results"></div>
+  </div>
 </div>
-<div id="cnt"></div>
+<div id="dock"><button id="lgBtn" type="button" aria-expanded="false" aria-controls="legend"><span class="lgsw" aria-hidden="true"></span><span>Legend</span><svg class="lgch" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button><div id="legend"></div><div id="cnt"></div></div>
 <div class="fabs" id="fabs">
 <button class="compass" id="compass" aria-label="Reset map to north" aria-hidden="true" tabindex="-1"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#e3e8f0" stroke-width="1.5"/><path d="M17 3.5 L21.2 17 L12.8 17 Z" fill="#e03131"/><path d="M17 30.5 L21.2 17 L12.8 17 Z" fill="#063687"/><circle cx="17" cy="17" r="2.2" fill="#fff" stroke="#063687" stroke-width="1.2"/></svg></button>
   <button class="fab" id="layersBtn" aria-label="Map layers"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#063687" stroke-width="2.1" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
   <button class="fab" id="loc" aria-label="My location"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#063687" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
   <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button></div>
 </div>
-<div id="legend"></div>
 <div id="lp" aria-hidden="true">
   <div class="lph"><b>Map layers</b><button class="lpx" id="lpClose" aria-label="Close">&times;</button></div>
   <h4>Shops</h4>
@@ -482,11 +609,11 @@ function openSheet(p){
   document.getElementById("sc").innerHTML = p.t==="cis" ? cisHtml(p, phLinks, firstTel, kakao, google) : htmlH;
   document.getElementById("sheet").className = "open"+(p.t==="cis"?" cis":""); document.getElementById("sheet").scrollTop = 0;
   document.body.classList.add("sheet-open");
-  document.getElementById("fabs").style.bottom = "calc(" + Math.min(document.getElementById("sheet").offsetHeight, window.innerHeight*0.64) + "px + 14px)";
+  sheetOpened(null);
   setSel(p.id);
   // keep the pin visible above the sheet
-  var pt = lmap.project([p.lon,p.lat]), sTop = window.innerHeight - Math.min(document.getElementById("sheet").offsetHeight, window.innerHeight*0.64), bTop = 205, tgt = (bTop + sTop)/2;
-  if (pt.y > sTop - 30 || pt.y < bTop + 10) lmap.panBy([0, pt.y - tgt], {duration:300});
+  var pt = lmap.project([p.lon,p.lat]);
+  keepPointVisible(pt);
 }
 function closeSheet(){ if (window.clearFactorSel) clearFactorSel(); document.getElementById("sheet").className=""; document.body.classList.remove("sheet-open"); document.getElementById("fabs").style.bottom=""; setSel(null); }
 document.getElementById("cl").onclick = closeSheet;
@@ -682,10 +809,10 @@ function openInfo(html, lngLat){
   setSel(null);
   document.getElementById("sc").innerHTML='<div class="fx">'+html+'</div>';
   var sh=document.getElementById("sheet"); sh.className="open"; sh.scrollTop=0; document.body.classList.add("sheet-open");
-  document.getElementById("fabs").style.bottom="calc("+Math.min(sh.offsetHeight, window.innerHeight*0.64)+"px + 14px)";
+  sheetOpened(lngLat);
   Array.prototype.forEach.call(document.querySelectorAll("#sc tr.ns"), function(tr){ tr.style.cursor="pointer"; tr.onclick=function(){ var id=tr.getAttribute("data-id"); var p=[].concat(DATA.shops||[],DATA.cis||[]).filter(function(x){return String(x.id)===id})[0]; if(p) goTo(p); }; });
-  if (lngLat){ var pt=lmap.project(lngLat), sTop=window.innerHeight-Math.min(sh.offsetHeight, window.innerHeight*0.64), bTop=205, tgt=(bTop+sTop)/2;
-    if (pt.y > sTop-30 || pt.y < bTop+10) lmap.panBy([0, pt.y-tgt], {duration:300}); }
+  if (lngLat){ var pt=lmap.project(lngLat);
+    keepPointVisible(pt); }
 }
 function dname(d){ return (d.pc && String(d.n).indexOf(d.pc)!==0 ? d.pc+' ' : '')+d.n; }
 function districtTop(did){ var f=LDATA.district && LDATA.district.features.filter(function(x){return x.properties.id===did})[0]; return f ? f.properties : null; }
@@ -866,4 +993,108 @@ updNatBtns();
 window.__LYR=LYR;
 buildChips(); render(true);
 window.__map = lmap;
+
+/* ===================== Mobile UI redesign (preview): collapsible filters + legend ===================== */
+(function(){
+  var body = document.body, btn = document.getElementById("fltBtn"), badge = document.getElementById("fltBadge");
+  var panel = document.getElementById("filters"), q = document.getElementById("q");
+  var phone = window.matchMedia("(max-width: 899px)");
+  function setFilters(on){
+    body.classList.toggle("filters-open", !!on);
+    btn.setAttribute("aria-expanded", on ? "true" : "false");
+    panel.setAttribute("aria-hidden", on ? "false" : "true");
+    if (!on && document.activeElement === q) q.blur();
+  }
+  setFilters(!phone.matches);            /* collapsed by default on phones */
+  btn.addEventListener("click", function(){ setFilters(!body.classList.contains("filters-open")); });
+  /* choosing a search result or tapping the map closes the panel on phones */
+  panel.addEventListener("click", function(e){ if (e.target.closest && e.target.closest("#results .it[data-i]") && phone.matches) setTimeout(function(){ setFilters(false); }, 0); });
+  lmap.on("click", function(){ if (phone.matches && body.classList.contains("filters-open")) setFilters(false); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && body.classList.contains("filters-open") && phone.matches) setFilters(false); });
+
+  /* active-filter badge + summary */
+  var MODE_NAME = {halal:"Halal", cis:"Russian/Uzbek", restaurants:"Restaurants"};
+  function updSummary(){
+    var parts = [], v = q.value.trim();
+    if (v) parts.push('Search: "' + v + '"');
+    if (mode !== "all") parts.push(MODE_NAME[mode] || mode);
+    if (province !== "All") parts.push(province);
+    badge.hidden = !parts.length; badge.textContent = parts.length;
+    btn.classList.toggle("hasf", parts.length > 0);
+    btn.setAttribute("aria-label", parts.length ? "Search and filters, " + parts.length + " active: " + parts.join(", ") : "Search and filters");
+  }
+  ["click","input","change"].forEach(function(ev){ document.addEventListener(ev, function(){ setTimeout(updSummary, 0); }, true); });
+  updSummary();
+
+  /* legend: small chip expands the full legend */
+  var lg = document.getElementById("legend"), lb = document.getElementById("lgBtn");
+  function syncLegend(){ var has = lg.classList.contains("on"); lb.classList.toggle("show", has);
+    if (!has && lg.classList.contains("lg-open")) { lg.classList.remove("lg-open"); lb.setAttribute("aria-expanded","false"); } }
+  new MutationObserver(syncLegend).observe(lg, {attributes:true, attributeFilter:["class"]});
+  lb.addEventListener("click", function(){ var on = !lg.classList.contains("lg-open"); lg.classList.toggle("lg-open", on); lb.setAttribute("aria-expanded", on ? "true" : "false"); });
+  syncLegend();
+})();
+
+/* ===================== Info sheet sizing (preview v2) ===================== */
+var sheetOpened = function(){}, keepPointVisible = function(){};
+(function(){
+  var body = document.body, sheet = document.getElementById("sheet"), fabs = document.getElementById("fabs");
+  var grab = document.getElementById("grab"), brand = document.getElementById("brandbar");
+  var wide = function(){ return window.matchMedia("(min-width: 768px)").matches; };
+  function placeFabs(){
+    if (!body.classList.contains("sheet-open")) { fabs.style.bottom = ""; fabs.style.right = ""; fabs.classList.remove("row"); return; }
+    var sr = sheet.getBoundingClientRect();
+    if (wide()) {
+      /* controls sit just left of the card, bottom-aligned with it */
+      fabs.classList.remove("row");
+      fabs.style.right = Math.round(window.innerWidth - sr.left + 12) + "px";
+      fabs.style.bottom = "16px";
+      return;
+    }
+    fabs.style.right = "";
+    var hdrB = brand.getBoundingClientRect().bottom;
+    var avail = sr.top - hdrB - 16;           /* free band between header and sheet */
+    fabs.classList.toggle("row", fabs.scrollHeight > avail && false);
+    var hCol = fabs.offsetHeight;
+    if (hCol > avail) fabs.classList.add("row"); else fabs.classList.remove("row");
+    var h = fabs.offsetHeight;
+    var bottom = window.innerHeight - sr.top + 10;           /* just above the sheet */
+    var maxBottom = window.innerHeight - hdrB - 8 - h;       /* never under the header */
+    fabs.style.bottom = Math.round(Math.max(8, Math.min(bottom, maxBottom))) + "px";
+  }
+  keepPointVisible = function(pt){
+    if (!pt) return;
+    var sr = sheet.getBoundingClientRect(), hdrB = brand.getBoundingClientRect().bottom;
+    var top = hdrB + 10, L = 10, R = window.innerWidth - 10, B = window.innerHeight - 10;
+    if (wide()) { if (sr.left > window.innerWidth/2) R = sr.left - 10; else B = sr.top - 10; }
+    else B = sr.top - 10;
+    var tx = (L + R)/2, ty = (top + B)/2, dx = 0, dy = 0;
+    if (pt.x < L + 30 || pt.x > R - 30) dx = pt.x - tx;
+    if (pt.y < top + 30 || pt.y > B - 30) dy = pt.y - ty;
+    if (dx || dy) lmap.panBy([dx, dy], {duration:300});
+  };
+  sheetOpened = function(){
+    body.classList.remove("sheet-tall");
+    placeFabs();
+    requestAnimationFrame(placeFabs);
+    setTimeout(placeFabs, 260);   /* after the slide-up transition */
+  };
+  var _close = closeSheet;
+  closeSheet = function(){ _close(); body.classList.remove("sheet-tall"); placeFabs(); };
+  /* optional: tap or drag the grab handle to expand the phone sheet (default stays half height) */
+  if (grab) {
+    var y0 = null, moved = false;
+    grab.addEventListener("touchstart", function(e){ y0 = e.touches[0].clientY; moved = false; }, {passive:true});
+    grab.addEventListener("touchmove", function(e){ if (y0 != null && Math.abs(e.touches[0].clientY - y0) > 12) moved = true; }, {passive:true});
+    grab.addEventListener("touchend", function(e){ if (y0 == null) return; var dy = e.changedTouches[0].clientY - y0; y0 = null;
+      if (moved) { if (dy < -20) body.classList.add("sheet-tall"); else if (dy > 20) { if (body.classList.contains("sheet-tall")) body.classList.remove("sheet-tall"); else { closeSheet(); return; } } }
+      setTimeout(placeFabs, 240); }, {passive:true});
+    grab.addEventListener("click", function(){ if (moved) { moved = false; return; } if (wide()) return; body.classList.toggle("sheet-tall"); setTimeout(placeFabs, 240); });
+  }
+  sheet.addEventListener("transitionend", function(){ placeFabs(); });
+  window.addEventListener("resize", function(){ if (body.classList.contains("sheet-open")) setTimeout(placeFabs, 50); });
+  if (window.visualViewport) visualViewport.addEventListener("resize", function(){ if (body.classList.contains("sheet-open")) setTimeout(placeFabs, 50); });
+  lmap.on("rotate", function(){ if (body.classList.contains("sheet-open")) setTimeout(placeFabs, 300); });
+  if (window.ResizeObserver) { new ResizeObserver(function(){ if (body.classList.contains("sheet-open")) placeFabs(); }).observe(sheet); }
+})();
 </script></body></html>

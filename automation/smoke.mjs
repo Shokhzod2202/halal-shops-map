@@ -65,10 +65,17 @@ for (const [name, url] of pages) {
     await p.screenshot({ path: outDir + "/" + name + "-3-sheet.png" });
     await p.evaluate(() => document.getElementById("cl").click()); await p.waitForTimeout(400);
     if (exp.restaurants > 0) {
+      // New design (2026-12-17): on phones the search/filter panel is collapsed behind the header's filter button.
+      const flt = await p.$("#fltBtn");
+      if (flt && !(await p.$eval("#bRest", el => { const r = el.getBoundingClientRect(); if (!r.width || !r.height) return false; const cs = getComputedStyle(el.closest("#filters") || el); return cs.visibility !== "hidden" && cs.display !== "none" && Number(cs.opacity) > 0.1; })) && await flt.isVisible()) {
+        await flt.click(); await p.waitForTimeout(500);
+        check("filters_open_for_restaurants", await p.$eval("#bRest", el => { const r = el.getBoundingClientRect(); if (!r.width || !r.height) return false; const cs = getComputedStyle(el.closest("#filters") || el); return cs.visibility !== "hidden" && cs.display !== "none" && Number(cs.opacity) > 0.1; }));
+      }
       await p.click("#bRest"); await p.waitForTimeout(1500);
       const c = await p.evaluate(() => document.getElementById("cnt").textContent);
       check("restaurants_mode", c.includes(String(exp.restaurants)), c);
       await p.click("#bAll"); await p.waitForTimeout(800);
+      if (flt && await p.evaluate(() => document.body.classList.contains("filters-open")) && await flt.isVisible()) { await flt.click(); await p.waitForTimeout(400); }
     }
     if (await p.$("#layersBtn")) {   // research layers (v2 preview, and the main page since the 2026-12-14 promotion)
       const files = ["dong","district","gap","gap_area","univ","univ2","nat","zones"];
