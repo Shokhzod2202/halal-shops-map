@@ -270,7 +270,9 @@ button{font-family:inherit;-webkit-appearance:none;appearance:none;cursor:pointe
   background:var(--glass);box-shadow:0 1px 0 rgba(6,54,135,.08),0 6px 18px rgba(10,25,60,.12);position:relative;overflow:visible}
 #brandbar:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--navy),#2f6fd6 60%,var(--cis));opacity:.9;border-radius:0 0 18px 18px}
 #brandbar .blogo{height:34px;width:auto}
-#brandbar .bt b{font-size:16px;letter-spacing:-.015em;color:var(--navy)}
+#brandbar .bt b{font-size:16px;letter-spacing:-.015em;color:var(--navy);overflow:hidden;text-overflow:ellipsis}
+#brandbar .bt{flex:1 1 auto}
+#top{z-index:1001}
 #brandbar .bt span{font-size:11px;margin-top:1px;color:var(--muted)}
 #fltBtn{position:relative;flex:none;width:44px;height:44px;border-radius:14px;border:0;background:#eef3fb;color:var(--navy);display:flex;align-items:center;justify-content:center;padding:0;
   transition:background-color .2s,color .2s,transform .12s var(--ease)}
@@ -337,6 +339,11 @@ body.sheet-open #cnt{display:block}
 .fab,.zoom button{color:var(--navy)}
 .maplibregl-ctrl-bottom-right{bottom:calc(var(--sab))!important}
 
+body.sheet-tall #fabs{display:none}
+#fabs.row{flex-direction:row-reverse;align-items:flex-end;gap:8px}
+#fabs.row .compass{margin-bottom:0}
+#fabs.row .zoom{flex-direction:row-reverse;border-radius:24px}
+#fabs.row .zoom button+button{border-top:0;border-right:1px solid #e3e3e3}
 /* ---- panels ---- */
 #stats{margin:8px 8px 0;border-radius:20px;box-shadow:var(--sh-2);max-height:calc(100vh - var(--hdr) - 16px - var(--sab));max-height:calc(100dvh - var(--hdr) - 16px - var(--sab))}
 #sheet{border-radius:22px 22px 0 0}
@@ -354,6 +361,24 @@ body.sheet-open #cnt{display:block}
 @media (prefers-reduced-motion:reduce){
   #filters,#lgBtn .lgch{transition:none}
   #legend.on.lg-open{animation:none}
+}
+
+/* ===================== Info sheet sizing (preview v2) ===================== */
+/* Phones: bottom sheet capped at half the screen; content scrolls inside */
+#sheet{max-height:50vh;max-height:calc(50dvh - 0px);overscroll-behavior:contain}
+#grab{cursor:pointer;position:relative}
+#grab:before{content:"";position:absolute;left:-30px;right:-30px;top:-8px;bottom:-10px}
+body.sheet-tall #sheet{max-height:88vh;max-height:calc(100dvh - var(--hdr) - 12px)}
+#sheet{transition:transform .22s ease}
+/* Wide screens: compact floating card in the bottom-right corner */
+@media (min-width:768px){
+  #sheet{left:auto;right:16px;bottom:16px;width:400px;max-width:calc(100vw - 32px);max-height:48vh;max-height:48dvh;
+    border-radius:20px;box-shadow:0 2px 6px rgba(10,25,60,.12),0 14px 36px rgba(10,25,60,.22);padding:8px 18px 18px;
+    border:1px solid rgba(6,54,135,.06);transform:translateY(calc(100% + 24px))}
+  #sheet.open{transform:none}
+  body.sheet-tall #sheet{max-height:48vh;max-height:48dvh}
+  #sheet #grab{display:none}
+  #sheet{padding-top:14px}
 }
 </style></head>
 <body>
@@ -585,11 +610,11 @@ function openSheet(p){
   document.getElementById("sc").innerHTML = p.t==="cis" ? cisHtml(p, phLinks, firstTel, kakao, google) : htmlH;
   document.getElementById("sheet").className = "open"+(p.t==="cis"?" cis":""); document.getElementById("sheet").scrollTop = 0;
   document.body.classList.add("sheet-open");
-  document.getElementById("fabs").style.bottom = "calc(" + Math.min(document.getElementById("sheet").offsetHeight, window.innerHeight*0.64) + "px + 14px)";
+  sheetOpened(null);
   setSel(p.id);
   // keep the pin visible above the sheet
-  var pt = lmap.project([p.lon,p.lat]), sTop = window.innerHeight - Math.min(document.getElementById("sheet").offsetHeight, window.innerHeight*0.64), bTop = 205, tgt = (bTop + sTop)/2;
-  if (pt.y > sTop - 30 || pt.y < bTop + 10) lmap.panBy([0, pt.y - tgt], {duration:300});
+  var pt = lmap.project([p.lon,p.lat]);
+  keepPointVisible(pt);
 }
 function closeSheet(){ if (window.clearFactorSel) clearFactorSel(); document.getElementById("sheet").className=""; document.body.classList.remove("sheet-open"); document.getElementById("fabs").style.bottom=""; setSel(null); }
 document.getElementById("cl").onclick = closeSheet;
@@ -785,10 +810,10 @@ function openInfo(html, lngLat){
   setSel(null);
   document.getElementById("sc").innerHTML='<div class="fx">'+html+'</div>';
   var sh=document.getElementById("sheet"); sh.className="open"; sh.scrollTop=0; document.body.classList.add("sheet-open");
-  document.getElementById("fabs").style.bottom="calc("+Math.min(sh.offsetHeight, window.innerHeight*0.64)+"px + 14px)";
+  sheetOpened(lngLat);
   Array.prototype.forEach.call(document.querySelectorAll("#sc tr.ns"), function(tr){ tr.style.cursor="pointer"; tr.onclick=function(){ var id=tr.getAttribute("data-id"); var p=[].concat(DATA.shops||[],DATA.cis||[]).filter(function(x){return String(x.id)===id})[0]; if(p) goTo(p); }; });
-  if (lngLat){ var pt=lmap.project(lngLat), sTop=window.innerHeight-Math.min(sh.offsetHeight, window.innerHeight*0.64), bTop=205, tgt=(bTop+sTop)/2;
-    if (pt.y > sTop-30 || pt.y < bTop+10) lmap.panBy([0, pt.y-tgt], {duration:300}); }
+  if (lngLat){ var pt=lmap.project(lngLat);
+    keepPointVisible(pt); }
 }
 function dname(d){ return (d.pc && String(d.n).indexOf(d.pc)!==0 ? d.pc+' ' : '')+d.n; }
 function districtTop(did){ var f=LDATA.district && LDATA.district.features.filter(function(x){return x.properties.id===did})[0]; return f ? f.properties : null; }
@@ -1009,5 +1034,68 @@ window.__map = lmap;
   new MutationObserver(syncLegend).observe(lg, {attributes:true, attributeFilter:["class"]});
   lb.addEventListener("click", function(){ var on = !lg.classList.contains("lg-open"); lg.classList.toggle("lg-open", on); lb.setAttribute("aria-expanded", on ? "true" : "false"); });
   syncLegend();
+})();
+
+/* ===================== Info sheet sizing (preview v2) ===================== */
+var sheetOpened = function(){}, keepPointVisible = function(){};
+(function(){
+  var body = document.body, sheet = document.getElementById("sheet"), fabs = document.getElementById("fabs");
+  var grab = document.getElementById("grab"), brand = document.getElementById("brandbar");
+  var wide = function(){ return window.matchMedia("(min-width: 768px)").matches; };
+  function placeFabs(){
+    if (!body.classList.contains("sheet-open")) { fabs.style.bottom = ""; fabs.style.right = ""; fabs.classList.remove("row"); return; }
+    var sr = sheet.getBoundingClientRect();
+    if (wide()) {
+      /* controls sit just left of the card, bottom-aligned with it */
+      fabs.classList.remove("row");
+      fabs.style.right = Math.round(window.innerWidth - sr.left + 12) + "px";
+      fabs.style.bottom = "16px";
+      return;
+    }
+    fabs.style.right = "";
+    var hdrB = brand.getBoundingClientRect().bottom;
+    var avail = sr.top - hdrB - 16;           /* free band between header and sheet */
+    fabs.classList.toggle("row", fabs.scrollHeight > avail && false);
+    var hCol = fabs.offsetHeight;
+    if (hCol > avail) fabs.classList.add("row"); else fabs.classList.remove("row");
+    var h = fabs.offsetHeight;
+    var bottom = window.innerHeight - sr.top + 10;           /* just above the sheet */
+    var maxBottom = window.innerHeight - hdrB - 8 - h;       /* never under the header */
+    fabs.style.bottom = Math.round(Math.max(8, Math.min(bottom, maxBottom))) + "px";
+  }
+  keepPointVisible = function(pt){
+    if (!pt) return;
+    var sr = sheet.getBoundingClientRect(), hdrB = brand.getBoundingClientRect().bottom;
+    var top = hdrB + 10, L = 10, R = window.innerWidth - 10, B = window.innerHeight - 10;
+    if (wide()) { if (sr.left > window.innerWidth/2) R = sr.left - 10; else B = sr.top - 10; }
+    else B = sr.top - 10;
+    var tx = (L + R)/2, ty = (top + B)/2, dx = 0, dy = 0;
+    if (pt.x < L + 30 || pt.x > R - 30) dx = pt.x - tx;
+    if (pt.y < top + 30 || pt.y > B - 30) dy = pt.y - ty;
+    if (dx || dy) lmap.panBy([dx, dy], {duration:300});
+  };
+  sheetOpened = function(){
+    body.classList.remove("sheet-tall");
+    placeFabs();
+    requestAnimationFrame(placeFabs);
+    setTimeout(placeFabs, 260);   /* after the slide-up transition */
+  };
+  var _close = closeSheet;
+  closeSheet = function(){ _close(); body.classList.remove("sheet-tall"); placeFabs(); };
+  /* optional: tap or drag the grab handle to expand the phone sheet (default stays half height) */
+  if (grab) {
+    var y0 = null, moved = false;
+    grab.addEventListener("touchstart", function(e){ y0 = e.touches[0].clientY; moved = false; }, {passive:true});
+    grab.addEventListener("touchmove", function(e){ if (y0 != null && Math.abs(e.touches[0].clientY - y0) > 12) moved = true; }, {passive:true});
+    grab.addEventListener("touchend", function(e){ if (y0 == null) return; var dy = e.changedTouches[0].clientY - y0; y0 = null;
+      if (moved) { if (dy < -20) body.classList.add("sheet-tall"); else if (dy > 20) { if (body.classList.contains("sheet-tall")) body.classList.remove("sheet-tall"); else { closeSheet(); return; } } }
+      setTimeout(placeFabs, 240); }, {passive:true});
+    grab.addEventListener("click", function(){ if (moved) { moved = false; return; } if (wide()) return; body.classList.toggle("sheet-tall"); setTimeout(placeFabs, 240); });
+  }
+  sheet.addEventListener("transitionend", function(){ placeFabs(); });
+  window.addEventListener("resize", function(){ if (body.classList.contains("sheet-open")) setTimeout(placeFabs, 50); });
+  if (window.visualViewport) visualViewport.addEventListener("resize", function(){ if (body.classList.contains("sheet-open")) setTimeout(placeFabs, 50); });
+  lmap.on("rotate", function(){ if (body.classList.contains("sheet-open")) setTimeout(placeFabs, 300); });
+  if (window.ResizeObserver) { new ResizeObserver(function(){ if (body.classList.contains("sheet-open")) placeFabs(); }).observe(sheet); }
 })();
 </script></body></html>
