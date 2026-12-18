@@ -379,6 +379,37 @@ body.sheet-tall #sheet{max-height:88vh;max-height:calc(100dvh - var(--hdr) - 12p
   #sheet #grab{display:none}
   #sheet{padding-top:14px}
 }
+
+/* ===================== Mosques layer (preview-mosques) ===================== */
+.fx .badge2.mq{background:#0f766e}.fx .badge2.pr{background:#b8860b}
+.mk.mqmk{width:36px;height:36px}
+.mk.mqmk .pinw{width:36px;height:36px}
+.mk.mqmk .pinw .dot{width:36px;height:36px;border:2.5px solid #fff;background:linear-gradient(150deg,#15998d,#0b5f59);box-shadow:0 2px 7px rgba(0,0,0,.42)}
+.mk.mqmk .pinw .dot svg{width:20px;height:20px;display:block}
+.mk.mqmk .pinw.pr .dot{border-radius:11px;background:linear-gradient(150deg,#e0b13a,#b07d06)}
+.mk.mqmk .pinw.bank .dot{box-shadow:0 0 0 2.5px #e6b422,0 2px 7px rgba(0,0,0,.42)}
+.mk.mqmk .pinw.sel .dot{transform:scale(1.2);box-shadow:0 0 0 4px rgba(15,118,110,.38),0 2px 7px rgba(0,0,0,.42)}
+.mk.mqmk .pinw.pr.sel .dot{box-shadow:0 0 0 4px rgba(184,134,11,.4),0 2px 7px rgba(0,0,0,.42)}
+.mk.mqmk .pinw .lbl{top:40px;font-size:11.5px;max-width:160px}
+.mk.mqmk.cl .cl{position:static;transform:none;min-width:34px;height:34px;padding:0 8px;border-radius:17px;display:flex;align-items:center;justify-content:center;gap:4px;background:#0f766e;color:#fff;font-weight:800;font-size:13px;border:2.5px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.4)}
+.mk.mqmk.cl .cl svg{width:14px;height:14px}
+body.noshops .maplibregl-marker:not(.me):not(.mqmk){display:none!important}
+body.noshops .maplibregl-marker.mqmk{display:block!important}
+.fx .mqaddr{font-size:14px;color:#14213d;line-height:1.45}
+.fx .mqaddr small{display:block;color:#5b6577;font-size:12.5px;margin-top:2px}
+.fx .mqbank{border:1px solid #cfe5e1;background:#f3faf8;border-radius:14px;padding:10px 12px;margin:6px 0 8px}
+.fx .mqbank h3{margin:0 0 6px;font-size:13px;color:#0b5f59;letter-spacing:.02em}
+.fx .mqbank table td:first-child{color:#5b6577;font-weight:500;width:38%}
+.fx .mqbank table td:last-child{text-align:left;font-weight:600;word-break:break-word}
+.fx .mqbank .acct{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;letter-spacing:.02em;user-select:all}
+.fx .mqbank .cp{border:1px solid #0f766e;background:#fff;color:#0f766e;border-radius:8px;font-size:12px;font-weight:700;padding:3px 8px;margin-left:6px;cursor:pointer}
+.fx .mqdisc{font-size:12px;line-height:1.5;color:#5a4a12;background:#fff8e1;border:1px solid #f1dfa0;border-radius:12px;padding:9px 11px;margin-top:8px}
+.fx .mqdisc b{display:block;margin-bottom:2px}
+.fx .mqdisc .ko{display:block;margin-top:6px;color:#6b5a1e}
+.fx .mqlist{width:100%}
+.fx .mqlist td:last-child{text-align:right;font-weight:500;color:#5b6577;white-space:nowrap}
+.fx .mqlist tr{cursor:pointer}
+.lopts .mqseg{display:flex;flex-wrap:wrap;gap:6px}
 </style></head>
 <body>
 <div id="map"></div>
@@ -420,6 +451,8 @@ body.sheet-tall #sheet{max-height:88vh;max-height:calc(100dvh - var(--hdr) - 12p
   <h4>Places</h4>
   <div class="lrow"><div class="li" style="background:#12936f"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><div class="lt"><b>Universities</b><span>394 campuses (239 on map) · rank by nationality · MOE/KEDI 2026-04</span></div><label class="sw2"><input type="checkbox" id="tg-univ"><i></i></label></div>
   <div class="lopts" id="op-univ"><button class="natbtn" id="nat-btn-univ" type="button">Nationalities</button><div class="seg" id="seg-univ"><button data-v="-1" class="on">All</button><button data-v="0">Lang.</button><button data-v="1">Bach.</button><button data-v="2">Master</button><button data-v="3">PhD</button></div><button class="ulbtn" id="univ-list" type="button">Ranked list</button></div>
+  <div class="lrow"><div class="li" style="background:#0f766e"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M14.6 3.2a8.9 8.9 0 1 0 6.2 14.9A9.6 9.6 0 0 1 14.6 3.2z"/><path d="M18.3 4.2l.62 1.5 1.58.1-1.22 1 .4 1.53-1.38-.86-1.38.86.4-1.53-1.22-1 1.58-.1z"/></svg></div><div class="lt"><b>Mosques</b><span>217 places (194 mosques, 23 prayer rooms) · 5 with a published donation account</span></div><label class="sw2"><input type="checkbox" id="tg-mq"><i></i></label></div>
+  <div class="lopts" id="op-mq"><div class="seg" id="seg-mq"><button data-v="all" class="on">All</button><button data-v="mosque">Mosques</button><button data-v="prayer_room">Prayer rooms</button></div><label style="display:flex;align-items:center;gap:6px;font-size:13px;margin:6px 0"><input type="checkbox" id="mq-bank"> Only with donation account</label><button class="ulbtn" id="mq-list" type="button">List</button><div id="mq-count" style="font-size:12px;color:#5b6577;margin-top:6px"></div></div>
   <div class="lrow"><div class="li" style="background:#d9822b"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V6l6 3v12z"/></svg></div><div class="lt"><b>Industrial zones</b><span>94 complexes · KICOX 2026 Q2</span></div><label class="sw2"><input type="checkbox" id="tg-zone"><i></i></label></div>
   <div class="lrow"><div class="li" style="background:#d6336c"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="#fff"/></svg></div><div class="lt"><b>New store gaps</b><span id="gapSub">300 dense areas where most residents live 2+ km from a shop · 62 priority</span></div><label class="sw2"><input type="checkbox" id="tg-gap"><i></i></label></div>
   <p class="lnote"><b>How precise is this?</b> Neighborhood (dong) totals are the smallest public foreigner counts in Korea. Nationality is only published per district, so nationality numbers are district-level. Tap any area or icon on the map for its numbers.</p>
@@ -1097,4 +1130,115 @@ var sheetOpened = function(){}, keepPointVisible = function(){};
   lmap.on("rotate", function(){ if (body.classList.contains("sheet-open")) setTimeout(placeFabs, 300); });
   if (window.ResizeObserver) { new ResizeObserver(function(){ if (body.classList.contains("sheet-open")) placeFabs(); }).observe(sheet); }
 })();
+
+/* ===================== Mosques layer (preview-mosques) ===================== */
+var MQ = {on:false, data:null, load:null, type:"all", bankOnly:false, sc:null, markers:{}, sel:null, byId:{}};
+var MQ_CRESCENT = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M14.6 3.2a8.9 8.9 0 1 0 6.2 14.9A9.6 9.6 0 0 1 14.6 3.2z"/><path d="M18.3 4.2l.62 1.5 1.58.1-1.22 1 .4 1.53-1.38-.86-1.38.86.4-1.53-1.22-1 1.58-.1z"/></svg>';
+var MQ_ARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11.5C5 7.5 8 5.6 12 4c4 1.6 7 3.5 7 7.5V20"/><path d="M9.5 20v-4.5a2.5 2.5 0 0 1 5 0V20"/><path d="M3.5 20h17"/></svg>';
+function mqLoad(){ if (MQ.data) return Promise.resolve(MQ.data);
+  if (!MQ.load) MQ.load = fetch("mosques.json").then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){ MQ.data=j; j.mosques.forEach(function(m){ MQ.byId[m.id]=m; }); return j; });
+  return MQ.load; }
+function mqList(){ if (!MQ.data) return [];
+  return MQ.data.mosques.filter(function(m){ return (MQ.type==="all" || m.facilityType===MQ.type) && (!MQ.bankOnly || m.donationBankAccount); }); }
+function mqIsPrayer(m){ return m.facilityType==="prayer_room"; }
+function mqNameEn(m){ return m.nameEn || m.name || m.nameKo || "Mosque"; }
+function mqBuildIndex(){ var feats = mqList().map(function(m){ return {type:"Feature", properties:{id:m.id}, geometry:{type:"Point", coordinates:[m.lng,m.lat]}}; });
+  MQ.sc = new Supercluster({radius:44, maxZoom:13, minPoints:2}); MQ.sc.load(feats); }
+function mqClearMarkers(){ Object.keys(MQ.markers).forEach(function(k){ MQ.markers[k].remove(); }); MQ.markers = {}; }
+function mqMarkerEl(m){ var el=document.createElement("div"); el.className="mk mqmk";
+  el.innerHTML='<div class="pinw mq'+(mqIsPrayer(m)?' pr':'')+(m.donationBankAccount?' bank':'')+(MQ.sel===m.id?' sel':'')+'" data-mq="'+esc(m.id)+'"><div class="dot">'+(mqIsPrayer(m)?MQ_ARCH:MQ_CRESCENT)+'</div><span class="lbl">'+esc(mqNameEn(m))+'</span></div>';
+  el.setAttribute("title", mqNameEn(m));
+  el.addEventListener("click", function(e){ e.stopPropagation(); lastMarkerTap=Date.now(); mqSheet(m); });
+  return el; }
+function mqClusterEl(n, cid, c){ var el=document.createElement("div"); el.className="mk mqmk cl";
+  el.innerHTML='<div class="cl">'+MQ_CRESCENT+'<span>'+n+'</span></div>';
+  el.addEventListener("click", function(e){ e.stopPropagation(); lastMarkerTap=Date.now();
+    var ez=Math.min(MQ.sc.getClusterExpansionZoom(cid), 19); lmap.easeTo({center:c, zoom:Math.max(ez, lmap.getZoom()+1), duration:450}); });
+  return el; }
+function mqUpdate(){ if (!MQ.on || !MQ.sc) return;
+  var b=lmap.getBounds(), z=Math.floor(lmap.getZoom());
+  var dx=(b.getEast()-b.getWest())*0.35, dy=(b.getNorth()-b.getSouth())*0.35;
+  var feats=MQ.sc.getClusters([b.getWest()-dx, Math.max(-85,b.getSouth()-dy), b.getEast()+dx, Math.min(85,b.getNorth()+dy)], z), keep={};
+  feats.forEach(function(f){ var c=f.geometry.coordinates, key;
+    if (f.properties.cluster){ key="c"+f.properties.cluster_id;
+      if (!MQ.markers[key]) MQ.markers[key]=new maplibregl.Marker({element:mqClusterEl(f.properties.point_count, f.properties.cluster_id, c), anchor:"center"}).setLngLat(c).addTo(lmap);
+    } else { var m=MQ.byId[f.properties.id]; key="m"+m.id;
+      if (!MQ.markers[key]) MQ.markers[key]=new maplibregl.Marker({element:mqMarkerEl(m), anchor:"center"}).setLngLat(c).addTo(lmap); }
+    keep[key]=1; });
+  Object.keys(MQ.markers).forEach(function(k){ if (!keep[k]) { MQ.markers[k].remove(); delete MQ.markers[k]; } });
+  window.__mosqueMarkerCount = Object.keys(MQ.markers).length; }
+function mqMarkSel(id, on){ var mk=MQ.markers["m"+id]; if (!mk) return; var pw=mk.getElement().querySelector(".pinw"); if (pw) pw.classList.toggle("sel", on); mk.getElement().style.zIndex = on ? 11 : ""; }
+function mqSelect(id){ if (MQ.sel) mqMarkSel(MQ.sel, false); MQ.sel=id; if (id) mqMarkSel(id, true); }
+function mqRefresh(){ mqClearMarkers(); mqBuildIndex(); mqUpdate(); updLegend(); mqUpdCount(); }
+function mqUpdCount(){ var el=document.getElementById("mq-count"); if (!el || !MQ.data) return; var L=mqList(); el.textContent=L.length+" shown · "+L.filter(function(m){return m.donationBankAccount}).length+" with published donation account"; }
+function mqToggle(on){ var row=document.getElementById("tg-mq").closest(".lrow"), op=document.getElementById("op-mq");
+  MQ.on=on; op.classList.toggle("on", on);
+  if (!on){ mqClearMarkers(); MQ.sc=null; if (MQ.sel){ mqSelect(null); } updLegend(); return; }
+  row.classList.add("loading");
+  mqLoad().then(function(){ row.classList.remove("loading"); if (!MQ.on) return; mqRefresh(); })
+    .catch(function(){ row.classList.remove("loading"); MQ.on=false; document.getElementById("tg-mq").checked=false; op.classList.remove("on"); alert("Could not load the mosques layer. Check your connection and try again."); }); }
+document.getElementById("tg-mq").onchange=function(e){ mqToggle(e.target.checked); };
+lmap.on("moveend", mqUpdate);
+segInit("seg-mq", function(v){ MQ.type=v; if (MQ.on) mqRefresh(); });
+document.getElementById("mq-bank").onchange=function(e){ MQ.bankOnly=e.target.checked; if (MQ.on) mqRefresh(); };
+var _updLegendBase = updLegend;
+updLegend = function(){ _updLegendBase();
+  if (!MQ.on || !MQ.data) return;
+  var el=document.getElementById("legend"), L=mqList(), nm=L.filter(function(m){return !mqIsPrayer(m)}).length, np=L.length-nm, nb=L.filter(function(m){return m.donationBankAccount}).length;
+  var pts='<div class="pt"><i style="background:#0f766e"></i>Mosque ('+nm+')</div>'+(np?'<div class="pt"><i style="background:#c8961a;border-radius:3px"></i>Prayer room ('+np+')</div>':'')+(nb?'<div class="pt"><i style="background:#0f766e;box-shadow:0 0 0 2px #e6b422"></i>Published donation account ('+nb+')</div>':'');
+  var box=el.querySelector(".lg:not(:has(.ramp2)):not(:has(.grad))");
+  if (box && el.querySelector(".pt")) box.insertAdjacentHTML("beforeend", pts); else el.insertAdjacentHTML("beforeend", '<div class="lg">'+pts+'</div>');
+  el.classList.add("on"); };
+var _clearFactorSelBase = clearFactorSel;
+clearFactorSel = function(){ _clearFactorSelBase(); mqSelect(null); };
+var _setSelBase = setSel;
+setSel = function(id){ _setSelBase(id); if (id) mqSelect(null); };
+function mqLinks(m){ var a=[];
+  if (m.phone) String(m.phone).split(/[,;\/]/).map(function(s){return s.trim()}).filter(Boolean).forEach(function(t){ a.push('<a class="pill" href="tel:'+esc(t.replace(/[^0-9+]/g,""))+'">📞 '+esc(t)+'</a>'); });
+  if (m.website) a.push('<a class="pill" href="'+esc(m.website)+'" target="_blank" rel="noopener">'+esc(hostOf(m.website))+'</a>');
+  if (m.naver) a.push('<a class="pill" href="'+esc(m.naver)+'" target="_blank" rel="noopener">Naver Map</a>');
+  else if (m.addressKo) a.push('<a class="pill" href="https://map.naver.com/p/search/'+encodeURIComponent(m.addressKo)+'" target="_blank" rel="noopener">Naver Map</a>');
+  if (m.kakao) a.push('<a class="pill" href="'+esc(m.kakao)+'" target="_blank" rel="noopener">Kakao Map</a>');
+  if (m.instagram) a.push('<a class="pill" href="'+esc(m.instagram)+'" target="_blank" rel="noopener">Instagram</a>');
+  if (m.telegram) a.push('<a class="pill" href="'+esc(m.telegram)+'" target="_blank" rel="noopener">Telegram</a>');
+  return a.length ? '<div>'+a.join("")+'</div>' : ""; }
+function mqAcctRows(b){ var list=[["Bank", esc(b.bankName)+(b.bankNameKo?' <span style="color:#5b6577;font-weight:500">'+esc(b.bankNameKo)+'</span>':"")],
+    ["Account no.", '<span class="acct">'+esc(b.accountNumber)+'</span><button class="cp" type="button" data-copy="'+esc(b.accountNumber)+'">Copy</button>'],
+    ["Account holder", esc(b.accountHolder)+(b.accountHolderEn && b.accountHolderEn!==b.accountHolder?'<br><span style="color:#5b6577;font-weight:500">'+esc(b.accountHolderEn)+'</span>':"")],
+    ["SWIFT", b.swiftCode?esc(b.swiftCode):null], ["PayPal", b.paypal?esc(b.paypal):null], ["Purpose", b.purpose?esc(b.purpose):null],
+    ["Source", b.sourceUrl?'<a href="'+esc(b.sourceUrl)+'" target="_blank" rel="noopener">'+esc(hostOf(b.sourceUrl))+' ↗</a>':null],
+    ["Checked", b.verifiedAt?esc(b.verifiedAt):null]];
+  return '<table>'+list.filter(function(r){return r[1]}).map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'; }).join("")+'</table>'; }
+function mqBankHtml(m){ var b=m.donationBankAccount; if (!b) return ""; var D=MQ.data.bankDonationDisclaimer||{};
+  var h='<div class="sec">Official donation account</div><div class="mqbank">'+mqAcctRows(b)+'</div>';
+  var a=b.additionalOfficialAccount;
+  if (a) h+='<div class="mqbank"><h3>Also published: '+esc(a.organization||a.accountHolderEn||"")+'</h3>'+mqAcctRows(a)+'</div>';
+  h+='<div class="mqdisc"><b>Disclaimer</b>'+esc(D.en||"")+(D.ko?'<span class="ko">'+esc(D.ko)+'</span>':"")+'</div>';
+  return h; }
+function mqSheet(m){ mqSelect(m.id);
+  var en=mqNameEn(m), ko=m.nameKo && m.nameKo!==en ? m.nameKo : null, pr=mqIsPrayer(m);
+  var html='<span class="badge2 '+(pr?'pr':'mq')+'">'+(pr?'PRAYER ROOM · 기도실':'MOSQUE · 성원')+'</span>'+
+    (m.donationBankAccount?' <span class="badge2" style="background:#b8860b">DONATION ACCOUNT</span>':"")+
+    '<h2>'+esc(en)+'</h2>'+(ko?'<div class="sub" lang="ko" style="font-size:15px;color:#14213d">'+esc(ko)+'</div>':"")+
+    '<div class="sub">'+esc([m.districtKo, m.province].filter(Boolean).join(", "))+'</div>'+
+    '<div class="sec">Address</div><div class="mqaddr" lang="ko">'+esc(m.addressKo||"–")+(m.jibunAddressKo && m.jibunAddressKo!==m.addressKo?'<small>지번: '+esc(m.jibunAddressKo)+'</small>':"")+'</div>'+
+    mqLinks(m)+mqBankHtml(m)+
+    nearestHtml(m.lat, m.lng, "from this "+(pr?"prayer room":"mosque"))+
+    '<div class="src">Location verified '+esc(MQ.data.metadata.generatedAt||"")+'. Sources: '+esc((m.sources||[]).map(function(s){return {"muslim-vegukin":"Muslim Vegukin","kakao-local":"Kakao Local","official-web":"official mosque website / SNS"}[s]||s}).join(", "))+'.</div>';
+  openInfo(html, {lng:m.lng, lat:m.lat});
+  mqSelect(m.id);
+  Array.prototype.forEach.call(document.querySelectorAll("#sc .cp"), function(btn){ btn.onclick=function(){ var t=btn.getAttribute("data-copy");
+    var done=function(){ btn.textContent="Copied"; setTimeout(function(){ btn.textContent="Copy"; },1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function(){}); }; });
+}
+function mqOpenList(){ mqLoad().then(function(){ var L=mqList().slice().sort(function(a,b){ return (b.donationBankAccount?1:0)-(a.donationBankAccount?1:0) || String(a.province).localeCompare(b.province) || mqNameEn(a).localeCompare(mqNameEn(b)); });
+  var hdr='<span class="badge2 mq">MOSQUES &amp; PRAYER ROOMS</span><h2>'+L.length+' places in South Korea</h2><div class="sub">Tap a row to open it on the map · accounts listed first</div>';
+  var rows=L.map(function(m){ return '<tr class="mqr" data-mq="'+esc(m.id)+'"><td><span style="display:inline-block;width:10px;height:10px;border-radius:'+(mqIsPrayer(m)?"3px":"50%")+';background:'+(mqIsPrayer(m)?"#c8961a":"#0f766e")+';margin-right:6px'+(m.donationBankAccount?';box-shadow:0 0 0 2px #e6b422':"")+'"></span>'+esc(mqNameEn(m))+(m.nameKo && m.nameKo!==mqNameEn(m)?'<div style="font-size:12px;color:#5b6577;margin-left:16px">'+esc(m.nameKo)+'</div>':"")+'</td><td>'+esc(m.province)+'</td></tr>'; }).join("");
+  openInfo(hdr+'<table class="mqlist">'+rows+'</table><div class="src">Sources: '+esc((MQ.data.metadata.sources||[]).slice(0,4).join("; "))+'.</div>');
+  Array.prototype.forEach.call(document.querySelectorAll("#sc tr.mqr"), function(tr){ tr.onclick=function(){ var m=MQ.byId[tr.getAttribute("data-mq")]; if (!m) return;
+    if (!MQ.on){ document.getElementById("tg-mq").checked=true; mqToggle(true); }
+    closeSheet(); lmap.flyTo({center:[m.lng,m.lat], zoom:Math.max(lmap.getZoom(),14), duration:800}); setTimeout(function(){ mqSheet(m); },850); }; });
+}).catch(function(){ alert("Could not load the mosques list."); }); }
+document.getElementById("mq-list").onclick=function(){ toggleLP(false); mqOpenList(); };
+
 </script></body></html>
