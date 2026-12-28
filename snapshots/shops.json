@@ -20,7 +20,7 @@
   "Ulsan": 3,
   "Busan": 1
  },
- "fetched": "2026-12-20T22:36:16+0000",
+ "fetched": "2026-12-27T23:15:42+0000",
  "requests": 147,
  "records": [
   {
@@ -1535,8 +1535,8 @@
    "lat": 36.3605019331632,
    "lon": 127.352131677145,
    "hours_or_note": "",
-   "rating": 5.0,
-   "review_count": 1,
+   "rating": 3.0,
+   "review_count": 2,
    "category": "Shop",
    "photo_url": "https://vegukin-api.duckdns.org/Photos/647",
    "source_record": "https://vegukin-api.duckdns.org/api/place/647"
