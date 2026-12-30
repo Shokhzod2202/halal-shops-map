@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<title>Area statistics · Haydar Business Statistics</title>
+<meta name="description" content="Where people live and where halal and Russian/Uzbek shops are, district by district in South Korea.">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/brand/favicon-32.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:#111;background:#e9edf1}
+main{max-width:760px;margin:0 auto;padding:12px 12px calc(32px + env(safe-area-inset-bottom,0px))}
+header{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+header h1{font-size:19px;line-height:1.2;margin:0;color:#063687;flex:1}
+header a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#063687;color:#fff;font-weight:700;text-decoration:none}
+section{background:#fff;border-radius:16px;padding:14px;margin:0 0 12px}
+h2{font-size:16px;margin:0 0 4px;color:#063687}
+p{margin:0 0 10px;color:#4a5466;font-size:13.5px}
+#tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+#tiles div{background:#eef3fb;border-radius:12px;padding:10px}
+#tiles b{display:block;font-size:24px;line-height:1.1;color:#063687}
+#tiles span{display:block;font-size:12px;color:#4a5466;margin-top:3px}
+@media(min-width:620px){#tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.seg button{border:1px solid #cfd8e6;background:#f4f7fc;color:#063687;border-radius:20px;min-height:40px;padding:0 14px;font:600 13.5px/1.1 inherit;font-family:inherit}
+.seg button[aria-pressed=true]{background:#063687;color:#fff;border-color:#063687}
+#q{width:100%;height:44px;border:1px solid #cfd8e6;border-radius:12px;padding:0 12px;font:inherit;font-size:16px;margin:0 0 10px;background:#fff;color:#111}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11.5px;color:#5b6577;text-align:right;padding:4px;font-weight:700;vertical-align:bottom}
+th:first-child{text-align:left}
+td{padding:9px 4px;border-top:1px solid #eef0f4;text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
+td:first-child{text-align:left;width:46%}
+small{color:#5b6577;font-size:12px}
+td small{margin-left:6px}
+.bar{display:block;height:8px;margin-top:6px}
+.bar i{display:block;height:100%;min-width:2px;background:#063687;border-radius:0 4px 4px 0}
+#more{width:100%;min-height:44px;margin-top:10px;border:0;border-radius:12px;background:#eef3fb;color:#063687;font:700 14px/1 inherit;font-family:inherit}
+#gaps{list-style:none;margin:0 0 10px;padding:0}
+#gaps li{display:grid;grid-template-columns:minmax(0,1fr) auto 76px;gap:12px;padding:9px 4px;border-top:1px solid #eef0f4}
+#gaps small{display:block}#gaps .v{text-align:right;font-variant-numeric:tabular-nums}
+.empty{padding:16px 4px;margin:0}
+.empty button{border:0;background:none;color:#063687;font:inherit;font-weight:700;text-decoration:underline;min-height:44px;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7fa6e8;outline-offset:2px}
+</style></head>
+<body><main>
+<header><h1>Area statistics</h1><a href="../">Open the map</a></header>
+<section aria-label="In Korea"><div id="tiles"></div><p id="fresh" style="margin:0"></p></section>
+<section>
+  <h2>Compare areas</h2>
+  <div class="seg" id="level" role="group" aria-label="Districts or provinces"></div>
+  <div class="seg" id="group" role="group" aria-label="Who lives there"></div>
+  <div class="seg" id="sort" role="group" aria-label="Order"></div>
+  <input id="q" type="search" placeholder="Find a district or province" aria-label="Find a district or province" autocomplete="off">
+  <p id="what"></p>
+  <div id="list"><p class="empty">Loading…</p></div>
+  <button id="more" type="button" hidden></button>
+</section>
+<section>
+  <h2>Ten neighbourhoods to look at first</h2>
+  <p>The highest scores in the map's “New store gaps” layer. The score weighs how many people from Muslim-majority and CIS countries live there, how close together, and how far they are from a shop.</p>
+  <ol id="gaps"></ol>
+  <p id="gapnote" style="margin:0"></p>
+</section>
+<section>
+  <h2>How to read this</h2>
+  <p>People: Ministry of Justice, registered and residence-reported foreigners by nationality, 30 September 2026. “Muslim-majority countries” counts nationality, not religion. A person from Uzbekistan is in both groups.</p>
+  <p>Shops and restaurants: the Muslim Vegukin app, checked every week, and our own list of Russian/Uzbek shops. A place missing from both is not counted.</p>
+  <p style="margin:0">A district can look empty while a shop stands just over its border. Look at the map before you decide on a place.</p>
+</section>
+</main><script type="module" src="stats.js"></script></body></html>

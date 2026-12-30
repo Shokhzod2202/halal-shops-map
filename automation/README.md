@@ -75,3 +75,7 @@ The layer files are fixed snapshots built on our own machine from official downl
 Every build checks that each file listed in `config.json -> layer_data_files` exists and parses, and the smoke test checks that /v2/ can load them. The automation never writes `v2/data/`. When other v2 features change `v2/index.html` by hand, apply the same change to `automation/templates/v2.html`, or the next weekly rebuild will undo it.
 
 No API keys are needed for anything that currently runs.
+
+## Area statistics (/v2/stats/)
+
+A plain page that ranks the 256 districts (or the provinces) by people, shops and room for a shop. It reads `snapshots/*.json` and `v2/data/*.json` when it opens, so the weekly update refreshes it and nothing has to be rebuilt. Test: `node --test v2/stats/*.test.mjs`. The /v2/ map links to it at the end of Map layers.
